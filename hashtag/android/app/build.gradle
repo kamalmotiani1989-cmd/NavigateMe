@@ -14,9 +14,19 @@ android {
         applicationId "app.hashtag"
         minSdk 24
         targetSdk 34
-        versionCode 1
-        versionName "0.1"
+        versionCode((System.getenv("VERSION_CODE") ?: "1") as Integer)
+        versionName "0.1." + (System.getenv("VERSION_CODE") ?: "0")
     }
+    // A fixed testing key, so each new build installs over the last one. Not for a Play Store release.
+    signingConfigs {
+        testing {
+            storeFile file("$rootDir/testing.keystore")
+            storePassword "hashtag-testing"
+            keyAlias "hashtag-testing"
+            keyPassword "hashtag-testing"
+        }
+    }
+    buildTypes { debug { signingConfig signingConfigs.testing } }
     sourceSets { main { assets.srcDirs += webDir } }
     compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
 }
