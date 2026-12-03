@@ -25,6 +25,9 @@ database for the real backend is drafted in `supabase/schema.sql` and isn't conn
 | **Notifications** | Likes, comments, @mentions, follows, follow requests (confirm or delete), with an unread count. |
 | **Safety & privacy** | Private account (follow requests), block and unblock, report posts, comments and accounts. |
 | **Creator badges** | Earned automatically: First post, Community voice (first comment), Well loved (10 likes), Creator (10 posts). |
+| **Moments** | 24-hour photo stories: a row at the top of Home (unseen first, then people you follow), a full-screen viewer with progress bars, tap left or right, hold to pause, arrow keys, emoji reactions (sent as notifications), "Seen by" and delete on your own. Pulled forward from Phase 2; Close Friends and video come later. |
+| **Interests** | After sign-up, pick topics; For You leads with them and up to three matching creators are followed. Changeable in Settings. |
+| **Look** | Liquid glass in dark navy, and a light glass version. Settings → Appearance: Auto (follows the phone), Light or Dark. |
 | **Layout** | Phones get the five-tab bottom bar (Home, Explore, Create, Reels, Profile) with Notifications and Messages at the top. Computers get a left sidebar. |
 
 The sample creators and their photos are drawn by the app itself (vector scenes), so it needs no image hosting.

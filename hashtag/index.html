@@ -296,7 +296,7 @@ textarea.input{height:auto;min-height:96px;padding:12px 14px;resize:vertical;lin
 .edit-av{display:flex;flex-direction:column;align-items:center;gap:10px;padding:20px 0 10px}
 
 /* ============================================================ sheet ==== */
-.scrim{position:fixed;inset:0;z-index:60;background:rgba(2,6,18,.6);display:flex;align-items:flex-end;justify-content:center;animation:fade .15s}
+.scrim{position:fixed;inset:0;z-index:100;background:rgba(2,6,18,.6);display:flex;align-items:flex-end;justify-content:center;animation:fade .15s}
 @media (min-width:640px){ .scrim{align-items:center} }
 .sheet{width:100%;max-width:440px;max-height:82dvh;overflow:auto;background:var(--navy-850);border:1px solid var(--line-2);border-radius:22px 22px 0 0;padding:8px 0 calc(10px + var(--safe-b));animation:up .2s ease}
 @media (min-width:640px){ .sheet{border-radius:20px} }
@@ -306,7 +306,7 @@ textarea.input{height:auto;min-height:96px;padding:12px 14px;resize:vertical;lin
 .sheet .opt.red{color:#FF6B85}
 @keyframes fade{from{opacity:0}}
 @keyframes up{from{transform:translateY(30px);opacity:0}}
-.toast{position:fixed;left:50%;bottom:calc(var(--nav-h) + var(--safe-b) + 18px);transform:translateX(-50%) translateY(20px);opacity:0;z-index:80;background:var(--text);color:var(--navy-950);padding:10px 18px;border-radius:12px;font-weight:700;font-size:14px;transition:all .25s;pointer-events:none;max-width:calc(100% - 32px);text-align:center}
+.toast{position:fixed;left:50%;bottom:calc(var(--nav-h) + var(--safe-b) + 18px);transform:translateX(-50%) translateY(20px);opacity:0;z-index:110;background:var(--text);color:var(--navy-950);padding:10px 18px;border-radius:12px;font-weight:700;font-size:14px;transition:all .25s;pointer-events:none;max-width:calc(100% - 32px);text-align:center}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 .skeleton{animation:sk 1.2s ease-in-out infinite}
 @keyframes sk{50%{opacity:.6}}
@@ -356,6 +356,84 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 .composer{background:rgba(10,20,48,.45);backdrop-filter:var(--blur);-webkit-backdrop-filter:var(--blur);border-top-color:var(--glass-line)}
 .toast{background:rgba(255,255,255,.16);color:#fff;border:1px solid var(--glass-line);backdrop-filter:var(--blur);-webkit-backdrop-filter:var(--blur)}
 .switch i{background:var(--glass-3)}
+
+/* ============================================================ moments = */
+.moments{display:flex;gap:14px;overflow-x:auto;padding:14px 16px 6px;scrollbar-width:none}
+.moments::-webkit-scrollbar{display:none}
+.mo{flex:0 0 auto;width:70px;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px;color:var(--text-2);position:relative}
+.mo .n{max-width:72px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mo .ring{padding:3px}
+.mo .ring.seen{background:var(--line-2)}
+.mo .ring.none{background:transparent}
+.mo .plus{position:absolute;top:46px;left:46px;width:24px;height:24px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;border:2px solid var(--navy-950)}
+.mo .plus svg{width:14px;height:14px;stroke-width:3}
+.viewer{position:fixed;inset:0;z-index:90;background:#000;display:flex;align-items:center;justify-content:center;animation:fade .15s}
+.vstage{position:relative;width:100%;height:100%;max-width:min(480px,calc(100dvh * .5625));background:#000;overflow:hidden}
+@media (min-width:640px){ .vstage{height:min(92dvh,860px);border-radius:18px} }
+.vstage .vimg{width:100%;height:100%;object-fit:cover}
+.vbars{position:absolute;top:calc(10px + var(--safe-t));left:10px;right:10px;display:flex;gap:4px;z-index:2}
+.vbars i{flex:1;height:3px;border-radius:2px;background:rgba(255,255,255,.35);overflow:hidden}
+.vbars b{display:block;height:100%;width:0;background:#fff}
+.vhead{position:absolute;top:calc(22px + var(--safe-t));left:12px;right:4px;display:flex;align-items:center;gap:10px;z-index:2;color:#fff;font-weight:700;font-size:14px;text-shadow:0 1px 4px rgba(0,0,0,.5)}
+.vhead time{font-weight:500;opacity:.8}
+.vhead .sp{flex:1}
+.vhead .iconbtn{color:#fff}
+.vtap{position:absolute;inset:0;display:grid;grid-template-columns:1fr 2fr;z-index:1}
+.vfoot{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:30px 12px calc(16px + var(--safe-b));background:linear-gradient(transparent,rgba(0,0,0,.6));display:flex;gap:8px;justify-content:center;align-items:center;color:#fff}
+.vfoot .rx{width:46px;height:46px;border-radius:50%;font-size:23px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.24);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);transition:transform .12s}
+.vfoot .rx:active{transform:scale(1.25)}
+.vfoot .seen-by{flex:1;display:flex;align-items:center;gap:8px;font-weight:600;font-size:14px}
+.vfloat{position:absolute;bottom:90px;font-size:48px;z-index:3;animation:floatup 1s ease forwards;pointer-events:none}
+@keyframes floatup{to{transform:translateY(-240px) scale(1.4);opacity:0}}
+
+/* ============================================================ interests */
+.interests{max-width:660px;margin:0 auto;padding:calc(28px + var(--safe-t)) 18px 40px}
+.interests h1{font-size:30px;margin:14px 0 6px;letter-spacing:-.02em}
+.grid-i{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:22px 0}
+.int{position:relative;height:100px;border-radius:18px;overflow:hidden;border:2px solid var(--glass-line);text-align:left;transition:transform .12s}
+.int:active{transform:scale(.97)}
+.int img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.int span{position:absolute;left:10px;bottom:8px;color:#fff;font-weight:800;font-size:15px;text-shadow:0 1px 6px rgba(0,0,0,.6)}
+.int.on{border-color:var(--blue-2);box-shadow:0 0 0 3px var(--blue-soft)}
+.int .tick{position:absolute;top:8px;right:8px;width:24px;height:24px;border-radius:50%;background:rgba(0,0,0,.3);border:2px solid #fff;display:grid;place-items:center;color:#fff}
+.int.on .tick{background:var(--blue)}
+.int .tick svg{width:14px;height:14px;stroke-width:3;opacity:0}
+.int.on .tick svg{opacity:1}
+
+/* ============================================================ comment emojis */
+.emojis{display:flex;justify-content:space-between;width:100%;padding:0 4px 8px;font-size:22px}
+.emojis button{padding:2px 4px;transition:transform .1s}
+.emojis button:active{transform:scale(1.3)}
+.composer-inner{flex-wrap:wrap}
+.composer .input{flex:1;width:auto;min-width:0}
+.comments{padding-bottom:160px}
+
+/* ============================================================ light glass
+   Applied when the phone is in light mode (or Settings → Appearance → Light). */
+html.light{color-scheme:light;background:#EEF3FF;
+  --navy-950:#EEF3FF; --navy-900:#FFFFFF; --navy-850:#F5F8FF; --navy-800:#E9EFFC; --navy-700:#D6E1F8;
+  --text:#0A1630; --text-2:#45567E; --text-3:#6F7FA4; --blue-2:#1F5BFF; --blue-soft:rgba(31,91,255,.10);
+  --glass:rgba(255,255,255,.55); --glass-2:rgba(255,255,255,.75); --glass-3:rgba(255,255,255,.95);
+  --glass-line:rgba(255,255,255,.9); --glass-hi:0 1px 2px rgba(10,22,48,.05),0 10px 26px -16px rgba(10,22,48,.22);
+  --line:rgba(10,22,48,.08); --line-2:rgba(10,22,48,.16)}
+html.light body::before{background:
+  radial-gradient(42% 32% at 8% 6%, rgba(90,162,255,.45), transparent 70%),
+  radial-gradient(38% 30% at 96% 24%, rgba(160,130,255,.32), transparent 70%),
+  radial-gradient(48% 34% at 72% 98%, rgba(80,210,255,.28), transparent 70%),
+  radial-gradient(36% 30% at 0% 78%, rgba(120,170,255,.3), transparent 70%),
+  #EEF3FF}
+html.light .top{background:rgba(255,255,255,.5);border-bottom-color:rgba(10,22,48,.06)}
+html.light .nav{background:rgba(255,255,255,.62)}
+html.light .panel,html.light .sheet,html.light .composer{background:rgba(255,255,255,.72)}
+html.light .nav,html.light .post,html.light .panel,html.light .sheet,html.light .composer,html.light .input,html.light .chip,html.light .creator,html.light .set-group,html.light .btn.ghost,html.light .feed-tabs button,html.light .tabs2,html.light .bdg,html.light .drop,html.light .soon li,html.light .tag-ico,html.light .int{border-color:rgba(10,22,48,.08)}
+html.light .int.on{border-color:var(--blue-2)}
+html.light .feed-tabs button.on{background:var(--text);color:#fff}
+html.light .toast{background:rgba(10,22,48,.82);color:#fff}
+html.light .scrim{background:rgba(10,22,48,.25)}
+html.light .ring > .av,html.light .badge-dot,html.light .mo .plus{border-color:#fff}
+html.light .btn.danger{background:#FFE8EC;color:#C8143A}
+html.light .switch i{background:#C9D5EE}
+html.light .count-pill{color:#fff;background:rgba(10,22,48,.35)}
 </style>
 </head>
 <body>
@@ -449,7 +527,21 @@ const SESSION_KEY = "hashtag.session";
 const getSession = () => { try { return localStorage.getItem(SESSION_KEY); } catch { return null; } };
 const setSession = v => { try { v ? localStorage.setItem(SESSION_KEY, v) : localStorage.removeItem(SESSION_KEY); } catch {} };
 
-let S = null;          // { v, users:{}, posts:{}, notifs:[], reports:[] }
+/* Appearance: Auto follows the phone (or the host's data-theme), or a fixed Light / Dark. */
+const THEME_KEY = "hashtag.theme";
+const lightMQ = matchMedia("(prefers-color-scheme: light)");
+function themePref() { try { return localStorage.getItem(THEME_KEY) || "auto"; } catch { return "auto"; } }
+function applyTheme() {
+  const p = themePref(), attr = document.documentElement.getAttribute("data-theme");
+  const light = p === "light" || (p === "auto" && (attr ? attr === "light" : lightMQ.matches));
+  document.documentElement.classList.toggle("light", light);
+  $('meta[name="theme-color"]')?.setAttribute("content", light ? "#EEF3FF" : "#050C1F");
+}
+lightMQ.addEventListener?.("change", applyTheme);
+new MutationObserver(applyTheme).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+applyTheme();
+
+let S = null;          // { v, users:{}, posts:{}, moments:[], notifs:[], reports:[] }
 let me = null;         // current user object
 let saveT;
 function save() { clearTimeout(saveT); saveT = setTimeout(() => store.set("state", S), 150); }
@@ -650,7 +742,7 @@ const postsOf = uid_ => Object.values(S.posts).filter(p => p.userId === uid_).so
 function score(p) {
   const ageH = (now() - p.at) / H;
   let s = (Math.log10(1 + likeCount(p)) * 3 + p.comments.length * 0.8 + 2) / Math.pow(ageH + 2, 0.55);
-  if (p.tags.some(t => me.tags.includes(t))) s *= 1.8;
+  if (p.tags.some(t => me.tags.includes(t))) s *= 3;
   if (me.following.includes(p.userId)) s *= 1.25;
   return s;
 }
@@ -675,7 +767,7 @@ function notify(toId, type, extra = {}) {
 function toggleLike(p, force) {
   const i = p.likes.indexOf(me.id);
   if (i >= 0 && force !== true) p.likes.splice(i, 1);
-  else if (i < 0) { p.likes.push(me.id); notify(p.userId, "like", { post: p.id }); }
+  else if (i < 0) { p.likes.push(me.id); notify(p.userId, "like", { post: p.id }); try { navigator.vibrate?.(12); } catch {} }
   save();
 }
 function toggleSave(p) {
@@ -741,6 +833,105 @@ function earnBadges() {
   if (got.size !== me.badges.length) { const fresh = [...got].filter(b => !me.badges.includes(b)); me.badges = [...got]; save(); if (fresh.length) toast(`New creator badge: ${BADGES[fresh[0]][1]}`); }
 }
 const BADGES = { first: ["🚀", "First post"], creator: ["🎨", "Creator"], loved: ["💙", "Well loved"], community: ["💬", "Community voice"], rising: ["📈", "Rising star"], golden: ["🌅", "Golden hour"], explorer: ["🧭", "Explorer"] };
+
+/* ------------------------------------------------------------ moments
+   Photos that disappear after 24 hours. Sample creators get fresh ones each day. */
+const MOMENT_TTL = D;
+function refreshSeedMoments() {
+  S.moments ||= [];
+  S.moments = S.moments.filter(m => { const live = now() - m.at < MOMENT_TTL; if (!live && m.image.startsWith("img:")) store.del(m.image); return live; });
+  if (S.moments.some(m => S.users[m.userId]?.seed)) return;
+  const day = Math.floor(now() / D), r = rng("mo" + day);
+  Object.values(S.users).filter(u => u.seed).forEach((u, i) => {
+    if (r() < .25) return;
+    const n = 1 + Math.floor(r() * 3);
+    for (let j = 0; j < n; j++) S.moments.push({ id: uid(), userId: u.id, image: `art:${u.themes[(i + j) % u.themes.length]}:mo${u.username}${day}${j}`, at: now() - (r() * 20 + .3) * H, seen: [] });
+  });
+}
+function momentGroups() {
+  const by = new Map();
+  for (const m of S.moments.filter(m => now() - m.at < MOMENT_TTL).sort((a, b) => a.at - b.at)) {
+    const u = S.users[m.userId]; if (!u || isBlocked(me, u) || !canSee(me, u)) continue;
+    if (!by.has(u.id)) by.set(u.id, []); by.get(u.id).push(m);
+  }
+  const unseen = id => by.get(id).some(m => !m.seen.includes(me.id));
+  const latest = id => Math.max(...by.get(id).map(m => m.at));
+  const order = [...by.keys()].filter(id => id !== me.id).sort((a, b) => (unseen(b) - unseen(a)) || (me.following.includes(b) - me.following.includes(a)) || (latest(b) - latest(a)));
+  return { mine: by.get(me.id) || [], order, by, unseen };
+}
+function momentsRow() {
+  const g = momentGroups(), has = g.mine.length;
+  return `<div class="moments" aria-label="Moments">
+    <button class="mo" data-mo="${has ? me.id : "add"}" aria-label="${has ? "Your moment" : "Add a moment"}"><span class="ring ${has ? "" : "none"}">${av(me, 62)}</span><span class="plus" data-addmo>${ico("plus")}</span><span class="n">Your moment</span></button>
+    ${g.order.map(id => { const u = userOf(id); return `<button class="mo" data-mo="${id}"><span class="ring ${g.unseen(id) ? "" : "seen"}">${av(u, 62)}</span><span class="n">${esc(u.username)}</span></button>`; }).join("")}
+  </div><input type="file" accept="image/*" class="sr" id="mofile" aria-label="Choose a photo for your moment">`;
+}
+async function addMoment(file) {
+  if (!file) return;
+  const url = URL.createObjectURL(file);
+  try {
+    const ref = await putImage(await bake({ url, filter: "none" }, 9 / 16));
+    S.moments.push({ id: uid(), userId: me.id, image: ref, at: now(), seen: [] });
+    save(); toast("Moment shared for 24 hours"); viewHome();
+  } catch { toast("Couldn't open that photo"); }
+  URL.revokeObjectURL(url);
+}
+function openMoments(startId) {
+  const g = momentGroups();
+  const queue = startId === me.id ? [me.id] : g.order.slice(Math.max(0, g.order.indexOf(startId)));
+  const firstUnseen = ms => Math.max(0, ms.findIndex(m => !m.seen.includes(me.id)));
+  const DUR = 5000;
+  let ui = 0, mi = startId === me.id ? 0 : firstUnseen(g.by.get(queue[0]) || []), t0 = 0, elapsed = 0, paused = false, raf = 0, downAt = 0;
+  const el = document.createElement("div");
+  el.className = "viewer"; el.setAttribute("role", "dialog"); el.setAttribute("aria-label", "Moments");
+  document.body.appendChild(el); document.body.style.overflow = "hidden";
+  const list = () => g.by.get(queue[ui]) || [];
+  const close = () => { cancelAnimationFrame(raf); el.remove(); document.body.style.overflow = ""; removeEventListener("keydown", key); save(); route(); };
+  function show() {
+    const ms = list(); if (!ms[mi]) return close();
+    const m = ms[mi], u = userOf(m.userId), own = u.id === me.id;
+    if (!own && !m.seen.includes(me.id)) m.seen.push(me.id);
+    el.innerHTML = `<div class="vstage">${img(m.image, "vimg", "Moment by " + u.username)}
+      <div class="vbars">${ms.map((_, i) => `<i><b style="width:${i < mi ? 100 : 0}%"></b></i>`).join("")}</div>
+      <div class="vhead"><a href="#/u/${esc(u.username)}" data-v="profile">${av(u, 32)}</a><span>${esc(u.username)}</span><time>${ago(m.at)}</time><span class="sp"></span>${own ? `<button class="iconbtn" data-v="del" aria-label="Delete this moment">${ico("more")}</button>` : ""}<button class="iconbtn" data-v="close" aria-label="Close">${ico("close")}</button></div>
+      <div class="vtap"><button data-v="prev" aria-label="Previous"></button><button data-v="next" aria-label="Next"></button></div>
+      <div class="vfoot">${own ? `<span class="seen-by">${ico("sparkle")} Seen by ${plural(m.seen.length, "person").replace("persons", "people")}</span>` : ["❤️", "🔥", "😍", "😂", "😮", "👏"].map(x => `<button class="rx" data-rx="${x}" aria-label="React with ${x}">${x}</button>`).join("")}</div></div>`;
+    hydrate(el); elapsed = 0; t0 = performance.now();
+    cancelAnimationFrame(raf);
+    raf = requestAnimationFrame(function f(ts) {
+      if (!paused) { const p = Math.min(1, (elapsed + ts - t0) / DUR); const bar = $$(".vbars b", el)[mi]; if (bar) bar.style.width = p * 100 + "%"; if (p >= 1) return next(); }
+      raf = requestAnimationFrame(f);
+    });
+  }
+  function next() { mi++; if (mi >= list().length) { ui++; if (ui >= queue.length) return close(); mi = firstUnseen(list()); } show(); }
+  function prev() { if (mi > 0) mi--; else if (ui > 0) { ui--; mi = 0; } show(); }
+  function key(e) { if (e.key === "ArrowRight") next(); else if (e.key === "ArrowLeft") prev(); else if (e.key === "Escape") close(); }
+  addEventListener("keydown", key);
+  el.addEventListener("pointerdown", e => { if (!e.target.closest(".vtap")) return; downAt = performance.now(); paused = true; elapsed += downAt - t0; });
+  el.addEventListener("pointerup", () => { if (paused) { paused = false; t0 = performance.now(); } });
+  el.addEventListener("click", e => {
+    const v = e.target.closest("[data-v]")?.dataset.v, rx = e.target.closest("[data-rx]");
+    if ((v === "prev" || v === "next") && performance.now() - downAt > 300 && downAt) { downAt = 0; return; } // that was a hold, not a tap
+    downAt = 0;
+    if (v === "next") next(); else if (v === "prev") prev(); else if (v === "close") close();
+    else if (v === "profile") { cancelAnimationFrame(raf); el.remove(); document.body.style.overflow = ""; removeEventListener("keydown", key); save(); }
+    else if (v === "del") {
+      paused = true; elapsed += performance.now() - t0;
+      confirmSheet("Delete this moment?", "It will disappear for everyone.", "Delete", () => {
+        const m = list()[mi]; S.moments = S.moments.filter(x => x.id !== m.id); if (m.image.startsWith("img:")) store.del(m.image);
+        list().splice(mi, 1); save(); toast("Moment deleted"); if (!list().length) return close(); mi = Math.min(mi, list().length - 1); paused = false; show();
+      });
+      const s = $("#scrim"); s && s.addEventListener("click", ev => { if (ev.target === s || ev.target.closest('[data-a="n"]')) { paused = false; t0 = performance.now(); } });
+    }
+    else if (rx) {
+      const m = list()[mi]; notify(m.userId, "reaction", { text: rx.dataset.rx });
+      const f = document.createElement("span"); f.className = "vfloat"; f.textContent = rx.dataset.rx; f.style.left = (rx.offsetLeft + 4) + "px"; $(".vstage", el).appendChild(f); setTimeout(() => f.remove(), 1000);
+      try { navigator.vibrate?.(10); } catch {}
+      save();
+    }
+  });
+  show();
+}
 
 /* ------------------------------------------------------------ rich text */
 function richText(text) {
@@ -907,12 +1098,18 @@ function viewHome() {
   if (feedMode === "following") list = all.filter(p => p.userId === me.id || me.following.includes(p.userId)).sort((a, b) => b.at - a.at);
   else list = all.sort((a, b) => score(b) - score(a));
   const v = shell("home", null, `
+    ${momentsRow()}
     <div class="feed-tabs" role="tablist">
       <button role="tab" class="${feedMode === "foryou" ? "on" : ""}" data-mode="foryou" aria-selected="${feedMode === "foryou"}">For You</button>
       <button role="tab" class="${feedMode === "following" ? "on" : ""}" data-mode="following" aria-selected="${feedMode === "following"}">Following</button>
     </div>
     ${list.length ? list.map(p => postCard(p)).join("") : `<div class="empty"><div class="big">${ico("sparkle")}</div><h3>Your Following feed is quiet</h3><p>Follow people to see their posts here, or share your first photo.</p><p><a class="btn" href="#/explore">Find people</a></p></div>`}`);
-  v.addEventListener("click", e => { const b = e.target.closest("[data-mode]"); if (b) { feedMode = b.dataset.mode; viewHome(); scrollTo(0, 0); } });
+  v.addEventListener("click", e => {
+    const b = e.target.closest("[data-mode]"); if (b) { feedMode = b.dataset.mode; viewHome(); scrollTo(0, 0); return; }
+    if (e.target.closest("[data-addmo]") || e.target.closest('[data-mo="add"]')) { $("#mofile").click(); return; }
+    const m = e.target.closest("[data-mo]"); if (m) openMoments(m.dataset.mo);
+  });
+  $("#mofile", v).addEventListener("change", e => addMoment(e.target.files[0]));
   wirePosts(v); hydrate(v);
 }
 
@@ -931,7 +1128,7 @@ function viewPost(id) {
           <div class="meta"><span>${ago(c.at)}</span>${c.likes?.length ? `<span>${plural(c.likes.length, "like")}</span>` : ""}<button data-reply="${esc(cu.username)}">Reply</button>${c.userId === me.id || p.userId === me.id ? `<button data-del="${c.id}">Delete</button>` : `<button data-rep="${c.id}">Report</button>`}</div></div>
           <button class="iconbtn ${cl ? "liked" : ""}" data-cl="${c.id}" aria-label="Like comment" style="width:32px;height:32px">${ico("heart", cl, 'style="width:15px;height:15px"')}</button></div>`; }).join("")}
     </section>
-    <form class="composer" autocomplete="off"><div class="composer-inner">${av(me, 34)}<input class="input" name="c" maxlength="2200" placeholder="Add a comment for ${esc(a.username)}…" aria-label="Add a comment"><button class="post-it" disabled>Post</button></div></form>`);
+    <form class="composer" autocomplete="off"><div class="composer-inner"><div class="emojis">${["❤️", "🙌", "🔥", "👏", "😢", "😍", "😮", "😂"].map(x => `<button type="button" data-emo="${x}" aria-label="Add ${x}">${x}</button>`).join("")}</div>${av(me, 34)}<input class="input" name="c" maxlength="2200" placeholder="Add a comment for ${esc(a.username)}…" aria-label="Add a comment"><button class="post-it" disabled>Post</button></div></form>`);
   $(".post", v).dataset.full = "1";
   wirePosts(v); hydrate(v);
   const f = $(".composer", v), inp = f.c, btn = $(".post-it", f);
@@ -939,6 +1136,7 @@ function viewPost(id) {
   f.addEventListener("submit", e => { e.preventDefault(); addComment(p, inp.value); earnBadges(); viewPost(id); setTimeout(() => scrollTo(0, document.body.scrollHeight), 30); });
   v.addEventListener("click", e => {
     const r = e.target.closest("[data-reply]"); if (r) { inp.value = `@${r.dataset.reply} `; inp.focus(); btn.disabled = false; }
+    const em = e.target.closest("[data-emo]"); if (em) { inp.value += em.dataset.emo; inp.focus(); btn.disabled = false; }
     const d = e.target.closest("[data-del]"); if (d) { p.comments = p.comments.filter(c => c.id !== d.dataset.del); save(); viewPost(id); }
     const rp = e.target.closest("[data-rep]"); if (rp) reportSheet("comment", rp.dataset.rep);
     const cl = e.target.closest("[data-cl]"); if (cl) { const c = p.comments.find(x => x.id === cl.dataset.cl); c.likes ||= []; const i = c.likes.indexOf(me.id); i >= 0 ? c.likes.splice(i, 1) : c.likes.push(me.id); save(); viewPost(id); }
@@ -1136,7 +1334,7 @@ async function publish() {
 function viewActivity() {
   const mine = S.notifs.filter(n => n.to === me.id && S.users[n.from] && !isBlocked(me, S.users[n.from]));
   const reqs = me.requests.map(userOf).filter(Boolean);
-  const text = n => ({ like: "liked your photo.", comment: `commented: ${esc(n.text || "")}`, mention: `mentioned you: ${esc(n.text || "")}`, follow: "started following you.", request: "wants to follow you.", accepted: "accepted your follow request." }[n.type] || "");
+  const text = n => ({ like: "liked your photo.", comment: `commented: ${esc(n.text || "")}`, mention: `mentioned you: ${esc(n.text || "")}`, follow: "started following you.", request: "wants to follow you.", accepted: "accepted your follow request.", reaction: `reacted ${esc(n.text || "")} to your moment.` }[n.type] || "");
   const v = shell("activity", backTop("Notifications"), `
     ${reqs.length ? `<div class="section-h"><h2>Follow requests</h2></div>${reqs.map(u => `<div class="nt">${av(u, 44)}<div class="t"><b><a href="#/u/${esc(u.username)}">${esc(u.username)}</a></b><br><span class="dim">${esc(u.name)}</span></div><button class="btn sm" data-acc="${u.id}">Confirm</button><button class="btn sm ghost" data-dec="${u.id}">Delete</button></div>`).join("")}` : ""}
     ${mine.length ? mine.filter(n => n.type !== "request").map(n => { const u = S.users[n.from], p = n.post && S.posts[n.post];
@@ -1200,17 +1398,21 @@ function viewSettings() {
   const v = shell("settings", backTop("Settings"), `
     <div class="set-group">
       <label class="set-row"><span class="t">Private account<small>Only people you approve can see your photos and followers.</small></span><span class="switch"><input type="checkbox" id="priv" ${me.private ? "checked" : ""}><i></i></span></label>
+      <div class="set-row" style="display:block"><span class="t">Appearance<small>Auto follows your phone's light or dark mode.</small></span>
+        <div class="tabs2" role="radiogroup" style="grid-template-columns:repeat(3,1fr);margin:10px 0 0">${[["auto", "Auto"], ["light", "Light"], ["dark", "Dark"]].map(([k, l]) => `<button role="radio" data-th="${k}" class="${themePref() === k ? "on" : ""}" aria-checked="${themePref() === k}">${l}</button>`).join("")}</div></div>
+      <a class="set-row" href="#/welcome"><span class="t">Your interests<small>${me.tags.length ? me.tags.slice(0, 5).map(t => "#" + esc(t)).join(" ") : "Pick topics for your For You feed"}</small></span></a>
     </div>
     <div class="set-group">
       <a class="set-row" href="#/edit"><span class="t">Edit profile</span>${ico("back", false, 'style="transform:rotate(180deg);width:18px"')}</a>
       <button class="set-row" id="bl"><span class="t">Blocked accounts<small>${blocked.length ? plural(blocked.length, "account") : "None"}</small></span></button>
-      <a class="set-row" href="#/moments"><span class="t">Moments, Reels and Messages<small>Coming in Phase 2</small></span></a>
+      <a class="set-row" href="#/reels"><span class="t">Reels and Messages<small>Coming in Phase 2</small></span></a>
     </div>
     <div class="set-group">
       <button class="set-row" id="out"><span class="t" style="color:var(--blue-2);font-weight:700">Log out @${esc(me.username)}</span></button>
       <button class="set-row" id="reset"><span class="t" style="color:#FF6B85">Reset this device<small>Deletes every account, photo and post stored on this device.</small></span></button>
     </div>
     <p class="dim" style="text-align:center;font-size:12px">Hashtag · Phase 1 preview · Share Your World.</p>`);
+  v.addEventListener("click", e => { const t = e.target.closest("[data-th]"); if (t) { try { localStorage.setItem(THEME_KEY, t.dataset.th); } catch {} applyTheme(); viewSettings(); } });
   $("#priv", v).addEventListener("change", e => {
     me.private = e.target.checked;
     if (!me.private) { for (const id of me.requests) { const u = userOf(id); if (u) { u.following.push(me.id); me.followers.push(id); } } me.requests = []; }
@@ -1263,7 +1465,7 @@ async function submitAuth(e) {
     const u = newUser({ username: un, name: f.name.value.trim().slice(0, 40), salt, pw: await hashPw(pw, salt) });
     S.users[u.id] = u;
     welcome(u);
-    await store.set("state", S); signIn(u);
+    await store.set("state", S); signIn(u, "#/welcome");
   } else {
     const u = byName(un);
     if (!u || !u.pw || u.pw !== await hashPw(pw, u.salt)) return err.textContent = "Username or password is incorrect.";
@@ -1287,7 +1489,40 @@ async function demoLogin() {
   }
   signIn(u);
 }
-function signIn(u) { me = u; setSession(u.id); root.removeEventListener("click", authClicks); location.hash = "#/"; route(); }
+function signIn(u, to = "#/") { me = u; setSession(u.id); root.removeEventListener("click", authClicks); if (location.hash === to) route(); else location.hash = to; }
+
+/* After sign-up: pick topics, which shape For You and suggest creators to follow. */
+const INTERESTS = [["travel", "sunset"], ["nature", "forest"], ["coffee", "coffee"], ["architecture", "arch"], ["citylights", "city"], ["digitalart", "abstract"], ["ocean", "ocean"], ["aurora", "aurora"], ["desert", "desert"], ["goldenhour", "sunset"], ["design", "arch"], ["nightsky", "aurora"]];
+function viewWelcome() {
+  document.body.classList.remove("authed");
+  const pick = new Set(me.tags);
+  root.innerHTML = `<div class="interests">
+    <img src="icons/logo.svg" alt="" width="48" height="48">
+    <h1>What do you love, ${esc(me.name.split(" ")[0] || me.username)}?</h1>
+    <p class="muted" style="margin:0">Pick a few topics. Your For You feed will lead with them, and we'll suggest people to follow. You can change this in Settings.</p>
+    <div class="grid-i">${INTERESTS.map(([t, th]) => `<button class="int ${pick.has(t) ? "on" : ""}" data-t="${t}" aria-pressed="${pick.has(t)}">${img(`art:${th}:int${t}`, "", "")}<span>#${t}</span><i class="tick">${ico("check")}</i></button>`).join("")}</div>
+    <button class="btn block" id="go"></button>
+    <p style="text-align:center;margin:14px 0 0"><button class="dim" id="skip" style="font-weight:600">Skip for now</button></p></div>`;
+  const go = $("#go");
+  const label = () => { go.textContent = pick.size ? `Continue with ${pick.size} topic${pick.size > 1 ? "s" : ""}` : "Pick at least one topic"; go.disabled = !pick.size; };
+  label();
+  root.querySelector(".grid-i").addEventListener("click", e => {
+    const b = e.target.closest("[data-t]"); if (!b) return;
+    const t = b.dataset.t; pick.has(t) ? pick.delete(t) : pick.add(t);
+    b.classList.toggle("on", pick.has(t)); b.setAttribute("aria-pressed", pick.has(t)); label();
+  });
+  go.addEventListener("click", () => {
+    me.tags = [...pick];
+    // follow up to three creators who post about these topics
+    const fans = new Map();
+    for (const p of Object.values(S.posts)) if (p.userId !== me.id && p.tags.some(t => pick.has(t))) fans.set(p.userId, (fans.get(p.userId) || 0) + 1);
+    const add = [...fans.entries()].sort((a, b) => b[1] - a[1]).map(([id]) => userOf(id)).filter(u => u && !u.private && !me.following.includes(u.id)).slice(0, 3);
+    for (const u of add) { me.following.push(u.id); u.followers.push(me.id); }
+    save(); feedMode = "foryou"; location.hash = "#/";
+    toast(add.length ? `Following ${add.length} creators you'll like` : "Your feed is ready");
+  });
+  $("#skip").addEventListener("click", () => { location.hash = "#/"; });
+}
 
 /* ------------------------------------------------------------ router */
 function route() {
@@ -1309,6 +1544,7 @@ function route() {
     case "activity": viewActivity(); break;
     case "edit": viewEdit(); break;
     case "settings": viewSettings(); break;
+    case "welcome": viewWelcome(); break;
     default: viewHome();
   }
   if (prev !== h) scrollTo(0, 0);
@@ -1318,7 +1554,8 @@ addEventListener("hashchange", route);
 /* ------------------------------------------------------------ boot */
 (async function boot() {
   try { S = await store.get("state"); } catch { S = null; }
-  if (!S || S.v !== 1) { S = seedWorld(); store.set("state", S); }
+  if (!S || S.v !== 1) S = seedWorld();
+  refreshSeedMoments(); store.set("state", S);
   const sid = getSession();
   me = sid && S.users[sid] || null;
   route();
