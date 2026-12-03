@@ -1,7 +1,7 @@
 # Hashtag
 
 **Share Your World.** A social app for photos, people and the topics they love: a home feed, Explore, a
-creation studio, Reels and profiles, in dark navy and electric blue, with the combined **#H** logo.
+creation studio, Reels and profiles, in the Rustic Riverbed palette, with a ring-and-# app icon.
 
 Open `hashtag/index.html` through any static server (`python3 -m http.server` in this folder) and either sign up or
 tap **Look around with a demo account**.
@@ -51,6 +51,7 @@ Messages opens a "Coming in Phase 2" page that says what it will do.
 ## Files
 
 - `index.html`: the whole app (HTML, CSS and JavaScript, no build step).
-- `icons/logo.svg`: the #H logo: the H's stems lean like a hash, with a doubled crossbar.
+- `icons/logo.svg`: the app icon (home screen and browser tab): a cream ring around a # on a tile in the palette colours.
+- `icons/mark.svg`: the logo shown inside the app: a # filled with the diagonal palette stripes.
 - `manifest.webmanifest`: makes it installable as a home-screen app.
 - `supabase/schema.sql`: the Phase 1 database draft, with row-level security (private accounts, blocks).

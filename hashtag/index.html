@@ -137,7 +137,7 @@ textarea.input{height:auto;min-height:96px;padding:12px 14px;resize:vertical;lin
   box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 30px 70px -30px rgba(15,32,39,.55)}
 .auth-logo{display:flex;flex-direction:column;align-items:center;text-align:center;margin-bottom:20px}
 .auth-logo .badge{width:72px;height:72px;border-radius:50%;background:#17323B;display:grid;place-items:center;box-shadow:0 0 0 4px rgba(255,255,255,.55),0 14px 30px -10px rgba(15,32,39,.6)}
-.auth-logo .badge img{width:46px;height:46px}
+.auth-logo .badge img{width:72px;height:72px;border-radius:50%}
 .auth-logo h1{margin:16px 0 2px;font-size:32px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#17323B}
 .auth-logo p{margin:0;color:var(--text-2);font-size:16px;font-weight:600}
 .auth-card .panel{background:none;border:0;padding:0;backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:none}
@@ -1246,12 +1246,12 @@ function shell(active, topHtml, mainHtml) {
     ["profile", `#/u/${me.username}`, "Profile", img(avatarRef(me), "mini-av av", "")],
   ];
   root.innerHTML = `
-    <header class="top">${topHtml ?? `<a class="brand" href="#/" aria-label="Hashtag home"><img src="icons/logo.svg" alt=""><b>Hashtag</b></a>
+    <header class="top">${topHtml ?? `<a class="brand" href="#/" aria-label="Hashtag home"><img src="icons/mark.svg" alt=""><b>Hashtag</b></a>
       <a class="iconbtn" href="#/activity" aria-label="Notifications${n ? `, ${n} new` : ""}">${ico("heart")}${n ? `<span class="badge-dot">${n > 9 ? "9+" : n}</span>` : ""}</a>
       <a class="iconbtn" href="#/messages" aria-label="Messages">${ico("msg")}</a>`}</header>
     <main id="view">${mainHtml}</main>
     <nav class="nav" aria-label="Main">
-      <a class="nav-brand" href="#/"><img src="icons/logo.svg" alt=""><b>Hashtag</b></a>
+      <a class="nav-brand" href="#/"><img src="icons/mark.svg" alt=""><b>Hashtag</b></a>
       ${items.map(([k, h, l, i]) => `<a href="${h}" class="${active === k ? "on" : ""}" aria-label="${l}"${active === k ? ' aria-current="page"' : ""}>${i}<span>${l}</span></a>`).join("")}
       <a href="#/activity" class="nav-extra ${active === "activity" ? "on" : ""}">${ico("heart")}<span>Notifications${n ? ` (${n})` : ""}</span></a>
       <a href="#/messages" class="nav-extra ${active === "messages" ? "on" : ""}">${ico("msg")}<span>Messages</span></a>
@@ -1924,7 +1924,7 @@ function viewAuth() {
   <div class="auth">
     <div class="stripes" aria-hidden="true">${["#2B4D59", "#39998E", "#FFDC7C", "#FFAA67", "#DA674A"].map(() => `<i></i>`).join("")}</div>
     <div class="auth-card">
-    <div class="auth-logo"><span class="badge"><img src="icons/logo.svg" alt=""></span><h1>Hashtag</h1><p>Share Your World.</p></div>
+    <div class="auth-logo"><span class="badge"><img src="icons/mark.svg" alt=""></span><h1>Hashtag</h1><p>Share Your World.</p></div>
     <div class="panel">
       <div class="tabs2" role="tablist"><button role="tab" class="${authMode === "signup" ? "on" : ""}" data-m="signup">Sign up</button><button role="tab" class="${authMode === "login" ? "on" : ""}" data-m="login">Log in</button></div>
       <form id="af" autocomplete="on" novalidate>
@@ -1991,7 +1991,7 @@ function viewWelcome() {
   document.body.classList.remove("authed");
   const pick = new Set(me.tags);
   root.innerHTML = `<div class="interests">
-    <img src="icons/logo.svg" alt="" width="48" height="48">
+    <img src="icons/mark.svg" alt="" width="48" height="48">
     <h1>What do you love, ${esc(me.name.split(" ")[0] || me.username)}?</h1>
     <p class="muted" style="margin:0">Pick a few topics. Your For You feed will lead with them, and we'll suggest people to follow. You can change this in Settings.</p>
     <div class="grid-i">${INTERESTS.map(([t, th]) => `<button class="int ${pick.has(t) ? "on" : ""}" data-t="${t}" aria-pressed="${pick.has(t)}">${img(`art:${th}:int${t}`, "", "")}<span>#${t}</span><i class="tick">${ico("check")}</i></button>`).join("")}</div>

@@ -1,21 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96">
-  <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#2B4D59"/>
-      <stop offset="1" stop-color="#14303A"/>
-    </linearGradient>
-    <linearGradient id="mark" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#FFDC7C"/>
-      <stop offset=".55" stop-color="#FFAA67"/>
-      <stop offset="1" stop-color="#DA674A"/>
-    </linearGradient>
-  </defs>
-  <rect width="96" height="96" rx="22" fill="url(#bg)"/>
-  <!-- #H: the H's two stems lean like a hash; its crossbar is doubled and runs past the stems -->
-  <g fill="url(#mark)">
-    <path d="M33 18h11l-9 60H24z"/>
-    <path d="M61 18h11l-9 60H52z"/>
-    <rect x="17" y="37" width="64" height="9" rx="4.5" fill="#39998E"/>
-    <rect x="14" y="52" width="64" height="9" rx="4.5"/>
-  </g>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+  <clipPath id="st"><rect width="512" height="512" rx="116"/></clipPath>
+  <linearGradient id="sbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#17404C"/><stop offset="1" stop-color="#0D2A33"/></linearGradient>
+  <linearGradient id="scream" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFDF6"/><stop offset="1" stop-color="#FFE6C2"/></linearGradient>
+  <filter id="ssh" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="14" stdDeviation="12" flood-color="#061A20" flood-opacity=".45"/></filter>
+  <linearGradient id="sg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#39998E"/><stop offset=".45" stop-color="#FFDC7C"/><stop offset=".72" stop-color="#FFAA67"/><stop offset="1" stop-color="#DA674A"/></linearGradient>
+</defs>
+<g clip-path="url(#st)"><rect width="512" height="512" fill="url(#sbg)"/><rect width="512" height="512" fill="url(#sg)"/><circle cx="256" cy="256" r="168" fill="#0D2A33" filter="url(#ssh)"/><circle cx="256" cy="256" r="192" fill="none" stroke="url(#scream)" stroke-width="26"/><g transform="translate(256 256) scale(0.6) translate(-256 -256) translate(34 0) skewX(-11) translate(-8 0)"><rect x="168" y="96" width="70" height="320" rx="22" fill="url(#scream)"/><rect x="292" y="96" width="70" height="320" rx="22" fill="url(#scream)"/><rect x="96" y="176" width="338" height="62" rx="22" fill="url(#scream)"/><rect x="96" y="278" width="338" height="62" rx="22" fill="url(#scream)"/></g></g></svg>
