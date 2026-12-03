@@ -15,6 +15,8 @@ database for the real backend is drafted in `supabase/schema.sql` and isn't conn
 | Area | What works |
 | --- | --- |
 | **Accounts** | Sign up (name, username, password of 8+ characters, the "13 or older" tick), log in, log out. Passwords are stored salted and hashed. |
+| **Own your hashtag** | Every hashtag can have one owner. Claim an unclaimed one (up to 3): your name goes on top with a crown, your posts there carry an "Owner" tag, and you can edit its description and rules. Post in it at least every 14 days, or anyone can take it over. Starting a new hashtag makes you its owner. Discover lists hashtags open to claim. |
+| **Battles** | The Battle tab shows two posts from one hashtag with names hidden: tap the better one. Ratings move like chess ratings, each hashtag has a **Ladder** (rank, wins, losses), the post on top at midnight is crowned that day's champion and joins the **Hall of fame**. Judging earns titles (Rookie judge to Legend judge). A new post plays a few opening battles against sample opponents so it has a rank at once. Profiles show crowns, hashtags owned and the battle record. |
 | **Today** | The home screen is a short daily digest, not an endless feed: a greeting with how many posts are new, then one block per community you joined (cover, "N new", a sideways strip of its latest posts and reels, **Open**), then "From people you follow", and an end card ("That's everything for now"). New accounts see a three-step "How Hashtag works" card. With no communities yet, Today offers some to join in one tap, starter packs and "Popular right now". |
 | **Posting** | Post starts with "Where are you posting?": pick a community first, then a photo or a video; the tag is filled in for you. |
 | **Photo posts** | Choose up to 10 photos (a carousel), then **Post Studio** filters (Electric, Navy, Glow, Warm, Fade, Mono, Noir), a caption, and suggested hashtags. Photos are cropped to between 4:5 and 1.91:1 and saved at 1080 px. |
@@ -34,7 +36,7 @@ database for the real backend is drafted in `supabase/schema.sql` and isn't conn
 | **Community rules & top voices** | Each community shows pinned rules. The three most-liked creators in a community get a "Top voice" tag on their posts there. Your first post in a community gets a welcome comment from a sample member. |
 | **Saved (collections)** | Its own tab: everything you save is sorted into one board per community, private to you. The profile Saved tab can also be filtered by community. |
 | **Look** | The Rustic Riverbed palette (#2B4D59 slate, #39998E teal, #FFDC7C sun, #FFAA67 apricot, #DA674A clay) in liquid glass, dark and light. The sign-in screen is the palette card itself: five stripes, solid above and melting into each other below, under a frosted card. Settings → Appearance: Auto (follows the phone), Light or Dark. |
-| **Layout** | Phones get a five-tab bottom bar with words under each icon: **Today, Discover, Post, Saved, You**. Notifications (bell) and Messages sit at the top. Reels open from Discover and from each community. Computers get a left sidebar. |
+| **Layout** | Phones get a five-tab bottom bar with words under each icon: **Today, Battle, Post, Discover, You** (Saved opens from You). Notifications (bell) and Messages sit at the top. Reels open from Discover and from each community. Computers get a left sidebar. |
 
 The sample creators and their photos are drawn by the app itself (vector scenes), so it needs no image hosting.
 **Settings → Reset this device** deletes everything and starts the sample world again.

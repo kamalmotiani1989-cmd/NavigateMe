@@ -755,6 +755,56 @@ html.light{--like:#C77A00}
 .where>b{display:block;font-size:16px;margin-bottom:10px}
 .where .qjoin{margin-bottom:8px}
 .where small{display:block;font-size:13px}
+
+/* ============================================================ ownership + battles === */
+.crowns{display:flex;flex-direction:column;gap:3px;margin:0 0 12px;font-size:13.5px;font-weight:600}
+.crowns a{color:#FFDC7C;font-weight:800}
+.voice.own{background:linear-gradient(135deg,#FFDC7C,#FFAA67)}
+.trophies{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0}
+.tro{display:inline-flex;align-items:center;gap:5px;height:30px;padding:0 11px;border-radius:15px;background:var(--glass-2);border:1px solid var(--glass-line);font-size:13px;font-weight:700;color:var(--text)}
+.tro.gold{background:linear-gradient(135deg,#FFDC7C,#FFAA67);color:#17323B;border-color:transparent}
+.playcard{display:flex;align-items:center;gap:12px;margin:14px 12px 4px;padding:16px;border-radius:20px;color:#fff;background:linear-gradient(135deg,#2B4D59,#39998E 55%,#DA674A);border:1px solid rgba(255,255,255,.3);box-shadow:0 14px 30px -16px rgba(218,103,74,.9)}
+.playcard .em{font-size:30px}
+.playcard .t{flex:1;min-width:0;line-height:1.3}
+.playcard .t b{display:block;font-size:17px}
+.playcard .t small{opacity:.9;font-size:13px}
+.playcard .go{height:36px;padding:0 16px;border-radius:12px;background:#FFDC7C;color:#17323B;font-weight:800;display:grid;place-items:center}
+.claimline{display:block;margin:8px 12px 0;padding:11px 14px;border-radius:16px;background:var(--glass);border:1px dashed var(--line-2);font-size:14px;font-weight:700;color:var(--text)}
+.claimline small{display:block;font-weight:500;color:var(--text-2);font-size:13px}
+.jscore{font-size:12.5px;font-weight:800;padding:6px 11px;border-radius:14px;background:var(--glass-2);border:1px solid var(--glass-line);white-space:nowrap}
+.arenas{padding-top:12px}
+.duel{position:relative;display:flex;flex-direction:column;gap:8px;padding:10px 12px 0;height:calc(100dvh - var(--top-h) - var(--safe-t) - var(--nav-h) - var(--safe-b) - 62px);min-height:430px}
+.dq{display:flex;align-items:baseline;justify-content:space-between;padding:0 4px}
+.dq b{font-size:19px;letter-spacing:-.01em}
+.dq a{font-weight:800;font-size:14.5px}
+.dpick{position:relative;flex:1;min-height:0;border-radius:22px;overflow:hidden;border:3px solid var(--glass-line);background:var(--glass);transition:transform .15s,opacity .25s,border-color .2s}
+.dpick:active{transform:scale(.985)}
+.dpick img{width:100%;height:100%;object-fit:cover;display:block}
+.dpick .res{position:absolute;left:0;right:0;bottom:0;padding:26px 14px 12px;text-align:left;color:#fff;background:linear-gradient(transparent,rgba(10,30,36,.9));opacity:0;transition:opacity .25s;line-height:1.3}
+.dpick .res b{display:block;font-size:15.5px}
+.dpick .res small{font-size:13px;opacity:.92}
+.dpick.win{border-color:#FFDC7C;box-shadow:0 0 0 4px rgba(255,220,124,.35)}
+.dpick.lose{opacity:.55}
+.dpick.win .res,.dpick.lose .res{opacity:1}
+.dpick.win .res b{color:#FFDC7C}
+.vs{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:#17323B;color:#FFDC7C;font-weight:900;font-size:14px;border:3px solid #FFDC7C;pointer-events:none;margin-top:-8px}
+.dfoot{display:flex;align-items:center;gap:10px;padding:0 4px 8px}
+.dfoot small{flex:1;color:var(--text-2);font-size:12.5px}
+@media (min-width:720px){ .duel{flex-direction:row;flex-wrap:wrap;height:auto} .dq,.dfoot{flex:0 0 100%} .dpick{aspect-ratio:4/5} .vs{margin-top:0} }
+.lrow{display:flex;align-items:center;gap:12px;padding:8px 16px;color:var(--text)}
+.lrow i{flex:none;width:28px;text-align:center;font-style:normal;font-weight:800;color:var(--text-2)}
+.lrow img{width:54px;height:54px;border-radius:12px;object-fit:cover;flex:none}
+.lrow .t{flex:1;min-width:0;line-height:1.3}
+.lrow .t b{display:block;font-size:14.5px}
+.lrow .t small{color:var(--text-3);font-size:12.5px}
+.lrow em{font-style:normal;font-weight:800;font-size:15px;color:var(--c1)}
+.lrow.first{background:color-mix(in srgb,#FFDC7C 14%,transparent)}
+.fame{gap:10px}
+.famer{flex:0 0 96px;display:flex;flex-direction:column;gap:2px;color:var(--text);font-size:12.5px}
+.famer img{width:96px;height:96px;border-radius:16px;object-fit:cover;border:2px solid #FFDC7C}
+.famer b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.famer small{color:var(--text-3)}
+.dcard .own{font-size:12px;font-weight:700;color:var(--text-2)}
 </style>
 </head>
 <body>
@@ -819,6 +869,7 @@ const P = {
   sparkle: '<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/>',
   camera: '<path d="M3 8a2 2 0 0 1 2-2h2l2-2h6l2 2h2a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><circle cx="12" cy="13" r="4"/>',
   hash: '<path d="M5 9h15M4 15h15M10 3 8 21M16 3l-2 18"/>',
+  trophy: '<path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8.500 20h7"/>',
   bell: '<path d="M6 9a6 6 0 0 1 12 0c0 6 2.5 7 2.5 8h-17C3.500 16 6 15 6 9z"/><path d="M10 20a2 2 0 0 0 4 0"/>',
 };
 const FILLED = { heart: '<path d="M12 3.2l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17.2l-5.4 2.9 1-6.1L3.2 9.7l6.1-.9z"/>', bookmark: P.bookmark, home: P.homeF, play: '<path d="M7 4.5v15a1 1 0 0 0 1.5.86l13-7.5a1 1 0 0 0 0-1.72l-13-7.5A1 1 0 0 0 7 4.5z"/>' };
@@ -1167,7 +1218,7 @@ function earnBadges() {
   if (Object.values(S.posts).some(p => p.comments.some(c => c.userId === me.id))) got.add("community");
   if (got.size !== me.badges.length) { const fresh = [...got].filter(b => !me.badges.includes(b)); me.badges = [...got]; save(); if (fresh.length) toast(`New creator badge: ${BADGES[fresh[0]][1]}`); }
 }
-const BADGES = { first: ["🚀", "First post"], creator: ["🎨", "Creator"], loved: ["💙", "Well loved"], community: ["💬", "Community voice"], rising: ["📈", "Rising star"], golden: ["🌅", "Golden hour"], explorer: ["🧭", "Explorer"] };
+const BADGES = { first: ["🚀", "First post"], creator: ["🎨", "Creator"], loved: ["💙", "Well loved"], community: ["💬", "Community voice"], rising: ["📈", "Rising star"], golden: ["🌅", "Golden hour"], explorer: ["🧭", "Explorer"], owner: ["👑", "Hashtag owner"], judge: ["⚖️", "Sharp eye"] };
 
 /* ------------------------------------------------------------ moments
    Photos that disappear after 24 hours. Sample creators get fresh ones each day. */
@@ -1330,7 +1381,7 @@ function postCard(p, opts = {}) {
   return `<article class="post" data-post="${p.id}">
     <header class="post-h">
       <a href="#/u/${esc(a.username)}" aria-label="${esc(a.username)}">${av(a, 36, true)}</a>
-      <div class="who">${ct ? `<a class="ctitle ${tc(ct)}" href="#/t/${encodeURIComponent(ct)}">#${esc(ct)}</a>` : `<a href="#/u/${esc(a.username)}">${esc(a.username)}</a>`}${opts.voices?.has(a.id) ? `<span class="voice">Top voice</span>` : ""}<div class="sub">${ct ? `by <a href="#/u/${esc(a.username)}">${esc(a.username)}</a>` : ""}${a.badges.includes("creator") ? ` <span title="Creator" style="color:var(--blue-2)">◆</span>` : ""}${ct ? " · " : ""}${ago(p.at)}</div></div>
+      <div class="who">${ct ? `<a class="ctitle ${tc(ct)}" href="#/t/${encodeURIComponent(ct)}">#${esc(ct)}</a>` : `<a href="#/u/${esc(a.username)}">${esc(a.username)}</a>`}${ct && S.own[ct]?.by === a.id ? `<span class="voice own">👑 Owner</span>` : ""}${opts.voices?.has(a.id) ? `<span class="voice">Top voice</span>` : ""}<div class="sub">${ct ? `by <a href="#/u/${esc(a.username)}">${esc(a.username)}</a>` : ""}${a.badges.includes("creator") ? ` <span title="Creator" style="color:var(--blue-2)">◆</span>` : ""}${ct ? " · " : ""}${ago(p.at)}${ct && p.elo != null ? ` · ⚔️ #${rankIn(ct, p)}` : ""}</div></div>
       ${a.id !== me.id && !me.following.includes(a.id) && !opts.noFollow ? `<button class="btn sm ghost" data-act="follow">${followLabel(a)[0]}</button>` : ""}
       <button class="iconbtn" data-act="menu" aria-label="More options">${ico("more")}</button>
     </header>
@@ -1403,9 +1454,9 @@ function shell(active, topHtml, mainHtml) {
   const n = unread();
   const items = [
     ["home", "#/", "Today", ico("home", active === "home")],
-    ["explore", "#/explore", "Discover", ico("search")],
+    ["battle", "#/battle", "Battle", ico("trophy")],
     ["create", "#/create", "Post", `<span class="create-btn">${ico("plus")}</span>`],
-    ["collections", "#/collections", "Saved", ico("bookmark", active === "collections")],
+    ["explore", "#/explore", "Discover", ico("search")],
     ["profile", `#/u/${me.username}`, "You", img(avatarRef(me), "mini-av av", "")],
   ];
   root.innerHTML = `
@@ -1460,10 +1511,12 @@ function viewHome() {
   }).join("");
   const fol = visiblePosts().filter(p => me.following.includes(p.userId) && !shown.has(p.id)).sort((a, b) => b.at - a.at).slice(0, 8);
   const popular = me.tags.length ? [] : visiblePosts().filter(p => p.userId !== me.id).sort((a, b) => score(b) - score(a)).slice(0, 8);
-  const more = suggestComms(4);
+  const more = suggestComms(4), waiting = battlesWaiting();
   const v = shell("home", null, `
     <div class="today"><h1>Good ${part}, ${first}</h1><p>${!me.tags.length ? "Join a few communities to fill this page." : totalNew ? `${plural(totalNew, "new post")} in your ${plural(me.tags.length, "community").replace("communitys", "communities").replace(/^\d+ /, m => m)}` : "You're up to date in all your communities."}</p></div>
-    ${me.introDone ? "" : `<div class="howto"><b>How Hashtag works</b><ol><li><i>1</i><span>Join communities for the things you love.</span></li><li><i>2</i><span>Open <b>Today</b> to see what's new in each one.</span></li><li><i>3</i><span>Tap <b>Post</b> and share into a community, so the right people see it.</span></li></ol><button class="btn sm ghost" data-gotit>Got it</button></div>`}
+    ${me.introDone ? "" : `<div class="howto"><b>How Hashtag works</b><ol><li><i>1</i><span><b>Join hashtags</b> for the things you love.</span></li><li><i>2</i><span><b>Battle:</b> see two posts, pick the better one.</span></li><li><i>3</i><span><b>Post</b> yours and watch it climb the ladder to champion.</span></li><li><i>4</i><span><b>Claim a hashtag</b> and put your name on top.</span></li></ol><button class="btn sm ghost" data-gotit>Got it</button></div>`}
+    ${waiting ? `<a class="playcard" href="#/battle"><span class="em">⚔️</span><span class="t"><b>${waiting} battle${waiting > 1 ? "s" : ""} waiting</b><small>Two posts. Pick the better one. Crown today's champions.</small></span><span class="go">Play</span></a>` : ""}
+    ${me.tags.length && !ownedBy(me.id).length ? `<a class="claimline" href="#/communities">👑 Own a hashtag<small>${allComms().filter(claimable).length} are unclaimed. Put your name on one.</small></a>` : ""}
     ${momentsRow()}
     ${me.tags.length ? blocks : commRail() + packsRow()}
     ${popular.length ? `<section class="dblock"><div class="dhead"><span class="t"><b>Popular right now</b><small>From across Hashtag</small></span></div><div class="dstrip">${popular.map(digestCard).join("")}</div></section>` : ""}
@@ -1561,9 +1614,10 @@ function viewProfile(name) {
       ${u.bio ? `<p class="bio">${richText(u.bio)}</p>` : ""}
       ${!self && u.following.includes(me.id) ? `<p class="dim" style="font-size:13px;margin:4px 0 0">Follows you</p>` : ""}
       ${u.badges.length ? `<div class="badges" aria-label="Creator badges">${u.badges.filter(b => BADGES[b]).map(b => `<span class="bdg"><i>${BADGES[b][0]}</i>${BADGES[b][1]}</span>`).join("")}</div>` : ""}
+      ${see ? trophies(u) : ""}
       ${see && u.tags.length ? `<div class="pcomms" aria-label="Communities">${u.tags.slice(0, 6).map(t => `<a class="chip ${tc(t)}" href="#/t/${encodeURIComponent(t)}">#${esc(t)}</a>`).join("")}${u.tags.length > 6 ? `<span class="dim" style="font-size:13px">+${u.tags.length - 6}</span>` : ""}</div>` : ""}
       <div class="prof-actions">
-        ${self ? `<a class="btn ghost sm" href="#/edit">Edit profile</a><button class="btn ghost sm" data-shareprof>Share profile</button>`
+        ${self ? `<a class="btn ghost sm" href="#/edit">Edit profile</a><a class="btn ghost sm" href="#/collections">Saved</a><button class="btn ghost sm" data-shareprof>Share profile</button>`
           : blocked ? `<button class="btn ghost sm" data-unblock>Unblock</button>`
           : theyBlocked ? "" : `<button class="btn sm ${flc}" data-follow>${fl}</button><a class="btn ghost sm" href="#/messages">Message</a>`}
       </div>
@@ -1636,7 +1690,7 @@ const COMMS = {
 const commItems = tag => [...visiblePosts(), ...visibleReels()].filter(p => p.tags.includes(tag));
 function commInfo(tag) {
   const c = S.comms[tag], k = COMMS[tag];
-  return { tag, about: c?.about || k?.[0] || `Everything tagged #${tag}.`, custom: !!c, by: c?.by };
+  return { tag, about: S.own[tag]?.about || c?.about || k?.[0] || `Everything tagged #${tag}.`, custom: !!c, by: c?.by };
 }
 function commCover(tag) {
   if (COMMS[tag]) return `art:${COMMS[tag][1]}:comm${tag}`;
@@ -1678,20 +1732,21 @@ function viewTag(tag) {
   const joined = me.tags.includes(tag);
   if (joined) { (me.seen ||= {})[tag] = now(); save(); }
   const creators = topCreators(tag), related = relatedComms(tag), mem = commMembers(tag), extra = memberBase(tag);
-  const tabs = [["feed", "Latest"], ["top", "Top"], ["reels", "Reels"], ["members", "Members"]];
+  const tabs = [["feed", "Latest"], ["top", "Ladder"], ["reels", "Reels"], ["members", "Members"]];
   let body;
   if (commTab === "members") body = `${mem.map(u => `<a class="list-item" href="#/u/${esc(u.username)}">${av(u, 44)}<span class="t"><b>${esc(u.username)}${u.id === me.id ? " (you)" : ""}</b><small>${esc(u.name)}</small></span>${u.id !== me.id && !me.following.includes(u.id) ? `<span class="btn sm" data-f="${u.id}">Follow</span>` : ""}</a>`).join("")}
       ${extra ? `<p class="dim" style="text-align:center;padding:14px;margin:0;font-size:13.5px">and ${fmt(extra)} more ${mem.length ? "members" : "members in this sample community"}</p>` : mem.length ? "" : `<div class="empty"><h3>No members yet</h3><p>Join and be the first.</p></div>`}`;
   else if (commTab === "reels") body = reels.length ? reelGrid(reels) : `<div class="empty"><div class="big">${ico("reels")}</div><h3>No reels yet</h3><p>Post the first reel in #${esc(tag)}.</p></div>`;
   else if (!posts.length) body = `<div class="empty"><div class="big">${ico("camera")}</div><h3>No posts yet</h3><p>Be the first to post in #${esc(tag)}.</p></div>`;
-  else if (commTab === "top") body = `<div class="grid">${[...posts].sort((a, b) => likeCount(b) - likeCount(a)).map(p => `<a href="#/p/${p.id}">${img(p.images[0], "", "")}<span class="ov"><span>${ico("heart", true)} ${fmt(likeCount(p))}</span></span></a>`).join("")}</div>`;
+  else if (commTab === "top") body = ladderHtml(tag);
   else { const voices = topVoiceIds(tag); body = [...posts].sort((a, b) => b.at - a.at).map(p => postCard(p, { voices })).join(""); }
   const v = shell("explore", backTop("#" + esc(tag), `<button class="iconbtn" data-cshare aria-label="Share community">${ico("send")}</button>`), `
     <section class="chead">${img(commCover(tag), "", "")}
       <h1>#${esc(tag)}</h1>
-      <div class="meta">${plural(memberCount(tag), "member")} · ${plural(posts.length + reels.length, "post")}${info.by && userOf(info.by) ? ` · started by @${esc(userOf(info.by).username)}` : ""}</div>
+      <div class="meta">${plural(memberCount(tag), "member")} · ${plural(posts.length + reels.length, "post")}</div>
       <p>${esc(info.about)}</p>
-      <div class="acts"><button class="btn sm ${joined ? "ghost" : ""}" data-join>${joined ? "Joined ✓" : "Join community"}</button><button class="btn sm ghost" data-posthere>${ico("plus")} Post here</button></div>
+      ${crownLines(tag)}
+      <div class="acts"><button class="btn sm ${joined ? "ghost" : ""}" data-join>${joined ? "Joined ✓" : "Join community"}</button><button class="btn sm ghost" data-posthere>${ico("plus")} Post here</button><a class="btn sm ghost" href="#/battle/${encodeURIComponent(tag)}">⚔️ Battle</a>${ownerBtns(tag)}</div>
     </section>
     <details class="crules"><summary>📌 Community rules</summary><ol>${commRules(tag).map(r => `<li>${esc(r)}</li>`).join("")}</ol></details>
     ${creators.length ? `<div class="section-h"><h2>Top voices</h2><span class="dim" style="font-size:12.5px">by stars in #${esc(tag)}</span></div>
@@ -1703,6 +1758,8 @@ function viewTag(tag) {
     const t = e.target.closest("[data-ctab]"); if (t) { commTab = t.dataset.ctab; const y = scrollY; viewTag(tag); scrollTo(0, y); return; }
     if (e.target.closest("[data-join]")) { if (joined) confirmSheet(`Leave #${tag}?`, "Its posts will stop showing in your Communities feed. You can join again any time.", "Leave", () => { leaveComm(tag); viewTag(tag); }); else { joinComm(tag); viewTag(tag); } return; }
     if (e.target.closest("[data-posthere]")) { postInto = tag; draft = null; location.hash = "#/create"; return; }
+    if (e.target.closest("[data-claim]")) { claimTag(tag); viewTag(tag); return; }
+    if (e.target.closest("[data-ownedit]")) { ownerSheet(tag, () => viewTag(tag)); return; }
     const f = e.target.closest("[data-f]"); if (f) { e.preventDefault(); follow(userOf(f.dataset.f)); f.textContent = "Following"; f.classList.add("ghost"); f.removeAttribute("data-f"); }
   });
   $("[data-cshare]")?.addEventListener("click", () => { const url = location.href.split("#")[0] + "#/t/" + encodeURIComponent(tag); (navigator.share ? navigator.share({ title: "#" + tag + " on Hashtag", url }) : navigator.clipboard.writeText(url).then(() => toast("Community link copied"))).catch(() => toast("Couldn't share from here")); });
@@ -1710,7 +1767,7 @@ function viewTag(tag) {
 }
 
 /* ---- community rules, starter packs, guidelines, account deletion ---- */
-const commRules = tag => S.comms[tag]?.rules?.length ? S.comms[tag].rules : [`Stay on topic: posts here are about #${tag}.`, "Be kind. No hate, harassment or bullying.", "Post your own work, and credit others when you share theirs."];
+const commRules = tag => S.own[tag]?.rules?.length ? S.own[tag].rules : S.comms[tag]?.rules?.length ? S.comms[tag].rules : [`Stay on topic: posts here are about #${tag}.`, "Be kind. No hate, harassment or bullying.", "Post your own work, and credit others when you share theirs."];
 const topVoiceIds = tag => new Set(topCreators(tag, 3).map(([u]) => u.id));
 const PACKS = [
   ["Photo walks", "sunset", ["sunset", "goldenhour", "landscape", "travel"]],
@@ -1770,10 +1827,191 @@ function deleteAccount() {
   S.notifs = S.notifs.filter(n => n.to !== id && n.from !== id);
   for (const t of Object.keys(S.comms)) if (S.comms[t].by === id) delete S.comms[t].by;
   if (me.avatar?.startsWith("img:")) store.del(me.avatar);
+  for (const t of Object.keys(S.own)) if (S.own[t].by === id) delete S.own[t];
   delete S.users[id];
   store.set("state", S); setSession(null); me = null; location.hash = "#/"; route(); toast("Your account was deleted");
 }
 let savedTag = "";
+
+/* ============================================================ own your hashtag + battles ==== */
+const OWN_MAX = 3, OWN_IDLE = 14 * D;
+const dayNo = () => Math.floor(now() / D);
+const ownerOf = tag => { const o = S.own[tag]; return o && userOf(o.by) ? o : null; };
+const ownedBy = id => Object.keys(S.own).filter(t => S.own[t].by === id);
+const lastPostIn = (tag, id) => Math.max(0, ...[...Object.values(S.posts), ...Object.values(S.reels)].filter(p => p.userId === id && p.tags.includes(tag)).map(p => p.at));
+const ownerLapsed = tag => { const o = ownerOf(tag); return !!o && now() - Math.max(o.at, lastPostIn(tag, o.by)) > OWN_IDLE; };
+const claimable = tag => !ownerOf(tag) || (ownerLapsed(tag) && S.own[tag].by !== me.id);
+function claimTag(tag) {
+  if (!claimable(tag)) return toast("This hashtag already has an active owner");
+  if (ownedBy(me.id).length >= OWN_MAX) return toast(`You can own up to ${OWN_MAX} hashtags. Give one up first.`);
+  const old = ownerOf(tag);
+  if (old) S.notifs.unshift({ id: uid(), to: old.by, from: me.id, type: "takeover", at: now(), read: false, tag });
+  S.own[tag] = { by: me.id, at: now() };
+  joinComm(tag, true);
+  if (!me.badges.includes("owner")) me.badges.push("owner");
+  save(); toast(`👑 #${tag} is yours`);
+}
+function ownerSheet(tag, done) {
+  const o = S.own[tag];
+  const s = sheet(`<h3>👑 Your hashtag: #${esc(tag)}</h3><div style="padding:0 16px 8px">
+    <label class="field"><span>What is it about?</span><textarea class="input" id="oa" maxlength="140">${esc(commInfo(tag).about)}</textarea></label>
+    <label class="field"><span>Rules (one per line, up to 5)</span><textarea class="input" id="or" rows="4" maxlength="500">${esc(commRules(tag).join("\n"))}</textarea></label>
+    <button class="btn block" data-osave>Save</button>
+    <button class="opt red" data-orel style="margin-top:8px">Give up ownership</button></div>`, e => {
+    if (e.target.closest("[data-osave]")) {
+      o.about = $("#oa", s).value.trim().slice(0, 140);
+      o.rules = $("#or", s).value.split("\n").map(x => x.trim().slice(0, 120)).filter(Boolean).slice(0, 5);
+      save(); closeSheet(); toast("Saved"); done();
+    }
+    if (e.target.closest("[data-orel]")) confirmSheet(`Give up #${tag}?`, "Anyone will be able to claim it.", "Give up", () => { delete S.own[tag]; save(); toast(`#${tag} is unclaimed again`); done(); });
+  });
+}
+const ownerBtns = tag => S.own[tag]?.by === me.id && ownerOf(tag) ? `<button class="btn sm ghost" data-ownedit>✏️ Edit</button>`
+  : claimable(tag) ? `<button class="btn sm" data-claim>👑 ${ownerOf(tag) ? "Take over" : "Claim it"}</button>` : "";
+function crownLines(tag) {
+  const o = ownerOf(tag), l = ladder(tag), champ = l.length > 1 ? l[0] : null, mine = o?.by === me.id;
+  return `<div class="crowns">
+    <span>👑 ${!o ? "No owner yet. It could be you." : mine ? "You own this hashtag" : `Owned by <a href="#/u/${esc(userOf(o.by).username)}">@${esc(userOf(o.by).username)}</a>${ownerLapsed(tag) ? " (inactive, open for takeover)" : ""}`}</span>
+    ${champ ? `<span>🏆 Champion: <a href="#/p/${champ.id}">@${esc(userOf(champ.userId).username)}</a></span>` : ""}</div>`;
+}
+const unclaimedRow = () => {
+  const free = allComms().filter(claimable).sort((a, b) => memberCount(b) - memberCount(a)).slice(0, 12);
+  return free.length ? `<div class="section-h"><h2>👑 Claim a hashtag</h2><span class="dim" style="font-size:12.5px">${ownedBy(me.id).length}/${OWN_MAX} owned</span></div>
+    <div class="hscroll">${free.map(t => `<a class="chip ${tc(t)}" href="#/t/${encodeURIComponent(t)}">${ownerOf(t) ? "⏳" : "👑"} #${esc(t)}</a>`).join("")}</div>
+    <p class="dim" style="margin:6px 16px 0;font-size:13px">Own a hashtag: your name goes on top and you set its rules. Post in it at least every 14 days, or someone can take it over.</p>` : "";
+};
+
+/* ---- battles: two posts, pick the better one. Ratings move like in chess. ---- */
+const eloOf = p => p.elo ?? 1000;
+const ladder = tag => visiblePosts().filter(p => p.tags.includes(tag)).sort((a, b) => eloOf(b) - eloOf(a) || b.at - a.at);
+const rankIn = (tag, p) => ladder(tag).findIndex(x => x.id === p.id) + 1;
+const duelKey = (a, b) => [a.id, b.id].sort().join("|");
+function openPairs(tag) {
+  const l = ladder(tag).filter(p => p.userId !== me.id), seen = new Set(me.duels || []), out = [];
+  for (let i = 0; i < l.length; i++) for (let j = i + 1; j < l.length; j++) if (!seen.has(duelKey(l[i], l[j]))) out.push([l[i], l[j]]);
+  return out;
+}
+const arenas = () => allComms().filter(t => ladder(t).length > 1).sort((a, b) => me.tags.includes(b) - me.tags.includes(a));
+const battlesWaiting = () => new Set(arenas().flatMap(t => openPairs(t).map(([a, b]) => duelKey(a, b)))).size;
+function nextPair(tag) {
+  const pairs = openPairs(tag); if (!pairs.length) return null;
+  // closest ratings make the best battles; a little chance keeps it fresh
+  const scored = pairs.map(([a, b]) => [Math.abs(eloOf(a) - eloOf(b)) + Math.random() * 90, a, b]).sort((x, y) => x[0] - y[0])[0];
+  return Math.random() < .5 ? [scored[1], scored[2]] : [scored[2], scored[1]];
+}
+function rate(w, l) {
+  const exp = 1 / (1 + 10 ** ((eloOf(l) - eloOf(w)) / 400)), d = Math.max(1, Math.round(32 * (1 - exp)));
+  w.elo = eloOf(w) + d; l.elo = eloOf(l) - d; w.bw = (w.bw || 0) + 1; l.bl = (l.bl || 0) + 1;
+  return d;
+}
+const JUDGE = [[150, "Legend judge"], [75, "Head judge"], [30, "Tastemaker"], [10, "Sharp eye"], [0, "Rookie judge"]];
+const judgeTitle = n => JUDGE.find(([k]) => n >= k)[1];
+function voteDuel(w, l) {
+  const d = rate(w, l);
+  (me.duels ||= []).push(duelKey(w, l)); me.duels = me.duels.slice(-3000);
+  me.judged = (me.judged || 0) + 1;
+  if (me.judged >= 10 && !me.badges.includes("judge")) { me.badges.push("judge"); toast("⚖️ New badge: Sharp eye"); }
+  save(); return d;
+}
+// a new post meets a few sample opponents straight away, so it has a place on the ladder
+function enterLadder(p, tag) {
+  p.elo = 1000; p.bw = 0; p.bl = 0;
+  const others = Object.values(S.posts).filter(x => x.id !== p.id && x.tags.includes(tag));
+  if (!others.length) return;
+  const r = rng(p.id);
+  for (let i = 0; i < Math.min(5, others.length); i++) {
+    const o = others[Math.floor(r() * others.length)], exp = 1 / (1 + 10 ** ((eloOf(o) - eloOf(p)) / 400));
+    r() < exp * .6 + .25 ? rate(p, o) : rate(o, p);
+  }
+  S.notifs.unshift({ id: uid(), to: me.id, from: me.id, type: "ladder", at: now(), read: false, post: p.id, tag, rank: rankIn(tag, p) });
+}
+// sample world: ratings, owners and a short hall of fame; and crown yesterday's champions on a new day
+function seedGame() {
+  S.own ||= {}; S.fame ||= {};
+  for (const p of Object.values(S.posts)) if (p.elo == null) {
+    const h = hashStr("e" + p.id), n = 6 + h % 18, strength = Math.min(.9, .25 + Math.log10(1 + likeCount(p)) / 5);
+    p.elo = Math.round(880 + strength * 300 + h % 40); p.bw = Math.round(n * strength); p.bl = n - p.bw;
+  }
+  const raw = tag => Object.values(S.posts).filter(p => p.tags.includes(tag) && userOf(p.userId)).sort((a, b) => eloOf(b) - eloOf(a));
+  const today = dayNo();
+  if (!S.gv) {
+    const seeds = Object.values(S.users).filter(u => u.seed);
+    for (const tag of Object.keys(COMMS)) {
+      const posts = raw(tag), k = hashStr("o" + tag) % 5;
+      S.fame[tag] = posts.slice(0, 3).map((p, i) => ({ day: today - 1 - i, post: p.id, user: p.userId }));
+      if (k === 0 || !seeds.length) continue;                                   // left unclaimed, for you
+      const poster = posts[0] && userOf(posts[0].userId), idle = seeds.find(u => !posts.some(p => p.userId === u.id));
+      const by = k === 1 && idle ? idle : poster;                               // k === 1: an owner who never posts here, open for takeover
+      if (by) S.own[tag] = { by: by.id, at: now() - 60 * D };
+    }
+    S.fameDay = today; S.gv = 1;
+  }
+  if (S.fameDay < today) {
+    const tags = new Set(Object.values(S.posts).flatMap(p => p.tags));
+    for (const tag of tags) {
+      const l = raw(tag); if (l.length < 2) continue;
+      (S.fame[tag] ||= []).unshift({ day: today - 1, post: l[0].id, user: l[0].userId }); S.fame[tag] = S.fame[tag].slice(0, 30);
+      if (!S.users[l[0].userId].seed) S.notifs.unshift({ id: uid(), to: l[0].userId, from: l[0].userId, type: "champion", at: now(), read: false, post: l[0].id, tag });
+    }
+    S.fameDay = today;
+  }
+}
+const crownsOf = id => Object.values(S.fame).flat().filter(f => f.user === id).length;
+function trophies(u) {
+  const own = ownedBy(u.id), cr = crownsOf(u.id), ps = Object.values(S.posts).filter(p => p.userId === u.id);
+  const w = ps.reduce((s, p) => s + (p.bw || 0), 0), l = ps.reduce((s, p) => s + (p.bl || 0), 0);
+  if (!own.length && !cr && !w && !l && !(u.id === me.id && me.judged)) return "";
+  return `<div class="trophies">
+    ${own.map(t => `<a class="tro gold" href="#/t/${encodeURIComponent(t)}">👑 Owns #${esc(t)}</a>`).join("")}
+    ${cr ? `<span class="tro gold">🏆 ${cr} champion crown${cr > 1 ? "s" : ""}</span>` : ""}
+    ${w + l ? `<span class="tro">⚔️ ${w} wins · ${l} losses</span>` : ""}
+    ${u.id === me.id && me.judged ? `<span class="tro">⚖️ ${judgeTitle(me.judged)} · ${me.judged} judged</span>` : ""}</div>`;
+}
+function ladderHtml(tag) {
+  const l = ladder(tag), fame = (S.fame[tag] || []).filter(f => S.posts[f.post] && userOf(f.user)).slice(0, 7), today = dayNo();
+  if (!l.length) return `<div class="empty"><div class="big">${ico("trophy")}</div><h3>No ladder yet</h3><p>Post in #${esc(tag)} to start it.</p></div>`;
+  return `${fame.length ? `<div class="section-h"><h2>Hall of fame</h2><span class="dim" style="font-size:12.5px">Daily champions</span></div>
+      <div class="hscroll fame">${fame.map(f => `<a href="#/p/${f.post}" class="famer">${img(S.posts[f.post].images[0], "", "")}<b>@${esc(userOf(f.user).username)}</b><small>${today - f.day === 1 ? "Yesterday" : `${today - f.day} days ago`}</small></a>`).join("")}</div>` : ""}
+    <div class="section-h"><h2>Ladder</h2><a href="#/battle/${encodeURIComponent(tag)}">⚔️ Judge battles</a></div>
+    ${l.map((p, i) => { const a = userOf(p.userId); return `<a class="lrow ${i === 0 ? "first" : ""}" href="#/p/${p.id}"><i>${i === 0 ? "🏆" : i + 1}</i>${img(p.images[0], "", "")}<span class="t"><b>@${esc(a.username)}${p.userId === me.id ? " (you)" : ""}</b><small>${p.bw || 0} wins · ${p.bl || 0} losses</small></span><em>${eloOf(p)}</em></a>`; }).join("")}
+    <p class="dim" style="text-align:center;font-size:13px;padding:10px 16px 20px;margin:0">Posts move up when they win battles. Whoever is on top at midnight is crowned that day's champion.</p>`;
+}
+
+let arena = "all";
+function viewBattle(tag) {
+  if (tag) arena = decodeURIComponent(tag).toLowerCase();
+  const list = arenas();
+  if (arena !== "all" && !list.includes(arena) && ladder(arena).length < 2) arena = "all";
+  const open = list.filter(t => openPairs(t).length), mineOpen = open.filter(t => me.tags.includes(t));
+  const pool = arena !== "all" ? [arena] : mineOpen.length && Math.random() < .6 ? mineOpen : open;   // your hashtags come up more often
+  const t = pool.length ? pool[Math.floor(Math.random() * pool.length)] : null;
+  const pair = t && nextPair(t), n = me.judged || 0;
+  const chips = `<div class="hscroll arenas"><button class="chip ${arena === "all" ? "on" : ""}" data-arena="all">All hashtags</button>${list.filter(x => me.tags.includes(x) || x === arena).map(x => `<button class="chip ${tc(x)} ${arena === x ? "on" : ""}" data-arena="${esc(x)}">#${esc(x)}</button>`).join("")}</div>`;
+  const side = (p, k) => `<button class="dpick" data-pick="${k}" aria-label="Choose this post">${img(p.images[0], "", "")}<span class="res"></span></button>`;
+  const v = shell("battle", `<div class="title">Battle</div><span class="jscore" title="Battles you have judged">⚖️ ${judgeTitle(n)} · ${n}</span>`, `
+    ${chips}
+    ${pair ? `<div class="duel"><div class="dq"><b>Which one is better?</b><a class="${tc(t)}" href="#/t/${encodeURIComponent(t)}">#${esc(t)}</a></div>
+        ${side(pair[0], 0)}<span class="vs">VS</span>${side(pair[1], 1)}
+        <div class="dfoot"><small>Names stay hidden until you choose, so every post gets a fair chance.</small><button class="btn sm ghost" data-skip>Skip</button></div></div>`
+      : `<div class="empty"><div class="big">${ico("trophy")}</div><h3>${list.length ? "You've judged every battle here" : "No battles yet"}</h3><p>${list.length ? "New posts bring new battles. Post one yourself and watch it climb." : "Join a few hashtags and battles will appear."}</p><p><a class="btn" href="${list.length ? "#/create" : "#/communities"}">${list.length ? "Post and enter the ladder" : "Find hashtags"}</a></p></div>`}`);
+  let done = false, timer = 0;
+  v.addEventListener("click", e => {
+    const a = e.target.closest("[data-arena]"); if (a) { clearTimeout(timer); arena = a.dataset.arena; viewBattle(); return; }
+    if (e.target.closest("[data-skip]") || e.target.closest("[data-next]")) { clearTimeout(timer); viewBattle(); return; }
+    const b = e.target.closest("[data-pick]"); if (!b || done || !pair) return;
+    done = true;
+    const w = pair[+b.dataset.pick], l = pair[1 - +b.dataset.pick], d = voteDuel(w, l);
+    $$(".dpick", v).forEach((el, i) => {
+      const p = pair[i], won = p === w, a = userOf(p.userId);
+      el.classList.add(won ? "win" : "lose");
+      $(".res", el).innerHTML = `<b>${won ? "★ Winner" : "Runner-up"} · @${esc(a.username)}</b><small>${won ? "+" : "−"}${d} points · now #${rankIn(t, p)} in #${esc(t)}</small>`;
+    });
+    $(".dfoot", v).innerHTML = `<small>Judged ${me.judged}. ${battlesWaiting()} more waiting.</small><button class="btn sm" data-next>Next battle</button>`;
+    $(".jscore").textContent = `⚖️ ${judgeTitle(me.judged)} · ${me.judged}`;
+    timer = setTimeout(() => { if (location.hash.startsWith("#/battle") && document.body.contains(v)) viewBattle(); }, 2200);
+  });
+  hydrate(v);
+}
 
 let commQ = "";
 function viewCommunities() {
@@ -1787,11 +2025,11 @@ function viewCommunities() {
     const mine = me.tags.filter(hit);
     const rest = allComms().filter(t => !me.tags.includes(t) && hit(t)).sort((a, b) => memberCount(b) - memberCount(a)).slice(0, s ? 60 : 24);
     out.innerHTML = `
-      ${s ? "" : packsRow()}
+      ${s ? "" : unclaimedRow() + packsRow()}
       ${mine.length ? `<div class="section-h"><h2>Your communities</h2><span class="dim" style="font-size:13px">${mine.length}</span></div>
         ${mine.map(t => { const n = newCount(t); return `<a class="list-item" href="#/t/${encodeURIComponent(t)}">${img(commCover(t), "cthumb", "")}<span class="t"><b>#${esc(t)}</b><small>${plural(memberCount(t), "member")}${n ? ` · ${n} new` : ""}</small></span>${n ? `<span class="badge-new">${n > 9 ? "9+" : n}</span>` : ""}</a>`; }).join("")}` : ""}
       ${rest.length ? `<div class="section-h"><h2>${s ? "More communities" : "Discover"}</h2></div>
-        <div class="dgrid">${rest.map(t => `<div class="dcard"><a class="cv" href="#/t/${encodeURIComponent(t)}" aria-label="#${esc(t)}">${img(commCover(t), "", "")}</a><div class="bd"><a href="#/t/${encodeURIComponent(t)}"><b>#${esc(t)}</b></a><small>${plural(memberCount(t), "member")}</small><p>${esc(commInfo(t).about)}</p><button class="btn sm" data-join="${esc(t)}">Join</button></div></div>`).join("")}</div>` : ""}
+        <div class="dgrid">${rest.map(t => `<div class="dcard"><a class="cv" href="#/t/${encodeURIComponent(t)}" aria-label="#${esc(t)}">${img(commCover(t), "", "")}</a><div class="bd"><a href="#/t/${encodeURIComponent(t)}"><b>#${esc(t)}</b></a><small>${plural(memberCount(t), "member")}</small><span class="own">${ownerOf(t) && !ownerLapsed(t) ? "👑 @" + esc(userOf(ownerOf(t).by).username) : "👑 Unclaimed"}</span><p>${esc(commInfo(t).about)}</p><button class="btn sm" data-join="${esc(t)}">Join</button></div></div>`).join("")}</div>` : ""}
       ${!mine.length && !rest.length ? `<div class="empty"><h3>No community called "${esc(commQ.trim())}"</h3><p>Start it yourself. It takes ten seconds.</p><p><button class="btn" data-start>Start #${esc(s.replace(/[^\p{L}\p{N}_]/gu, "").slice(0, 40))}</button></p></div>` : ""}`;
     hydrate(out);
   };
@@ -1816,6 +2054,7 @@ function startCommunity(name) {
     if (!/^[\p{L}\p{N}_]{2,40}$/u.test(tag)) return err("Use 2 to 40 letters or numbers, with no spaces.");
     if (allComms().includes(tag)) { closeSheet(); joinComm(tag); location.hash = "#/t/" + encodeURIComponent(tag); return; }
     S.comms[tag] = { about: about.slice(0, 140), by: me.id, at: now() };
+    if (ownedBy(me.id).length < OWN_MAX) { S.own[tag] = { by: me.id, at: now() }; if (!me.badges.includes("owner")) me.badges.push("owner"); }
     joinComm(tag, true); closeSheet(); toast(`#${tag} is live`); commTab = "feed"; location.hash = "#/t/" + encodeURIComponent(tag);
   });
 }
@@ -1916,7 +2155,7 @@ async function publish() {
     S.posts[p.id] = p;
     for (const m of caption.matchAll(MENTION_RE)) { const u = byName(m[1]); if (u) notify(u.id, "mention", { post: p.id, text: caption.slice(0, 80) }); }
     draft.items.forEach(i => URL.revokeObjectURL(i.url)); draft = null;
-    const into = p.tags[0]; if (into) { joinComm(into, true); welcomeReply(p, into); }
+    const into = p.tags[0]; if (into) { joinComm(into, true); welcomeReply(p, into); enterLadder(p, into); }
     save(); earnBadges(); feedMode = into ? "comms" : "following";
     location.hash = "#/"; toast(into ? `Shared in #${into}` : "Shared to your feed");
   } catch (e) { console.error(e); toast("Couldn't share. Try a smaller photo."); btn.disabled = false; btn.textContent = "Share"; }
@@ -1925,11 +2164,11 @@ async function publish() {
 function viewActivity() {
   const mine = S.notifs.filter(n => n.to === me.id && S.users[n.from] && !isBlocked(me, S.users[n.from]));
   const reqs = me.requests.map(userOf).filter(Boolean);
-  const text = n => ({ like: "starred your post.", comment: `commented: ${esc(n.text || "")}`, mention: `mentioned you: ${esc(n.text || "")}`, follow: "started following you.", request: "wants to follow you.", accepted: "accepted your follow request.", reaction: `reacted ${esc(n.text || "")} to your moment.` }[n.type] || "");
+  const text = n => ({ like: "starred your post.", takeover: `took over #${esc(n.tag || "")}, which you had left inactive.`, ladder: `Your post entered the #${esc(n.tag || "")} ladder at #${n.rank || "?"}.`, champion: `Your post was crowned champion of #${esc(n.tag || "")} 🏆`, comment: `commented: ${esc(n.text || "")}`, mention: `mentioned you: ${esc(n.text || "")}`, follow: "started following you.", request: "wants to follow you.", accepted: "accepted your follow request.", reaction: `reacted ${esc(n.text || "")} to your moment.` }[n.type] || "");
   const v = shell("activity", backTop("Notifications"), `
     ${reqs.length ? `<div class="section-h"><h2>Follow requests</h2></div>${reqs.map(u => `<div class="nt">${av(u, 44)}<div class="t"><b><a href="#/u/${esc(u.username)}">${esc(u.username)}</a></b><br><span class="dim">${esc(u.name)}</span></div><button class="btn sm" data-acc="${u.id}">Confirm</button><button class="btn sm ghost" data-dec="${u.id}">Delete</button></div>`).join("")}` : ""}
     ${mine.length ? mine.filter(n => n.type !== "request").map(n => { const u = S.users[n.from], p = n.post && itemOf(n.post);
-      return `<div class="nt ${n.read ? "" : "unread"}"><a href="#/u/${esc(u.username)}">${av(u, 44)}</a><div class="t"><b><a href="#/u/${esc(u.username)}">${esc(u.username)}</a></b> ${text(n)} <time>${ago(n.at)}</time></div>${p ? `<a href="#/p/${p.id}">${img(coverOf(p), "th", "")}</a>` : n.type === "follow" && !me.following.includes(u.id) ? `<button class="btn sm" data-fb="${u.id}">Follow back</button>` : ""}</div>`; }).join("")
+      return `<div class="nt ${n.read ? "" : "unread"}"><a href="#/u/${esc(u.username)}">${av(u, 44)}</a><div class="t">${n.type === "ladder" || n.type === "champion" ? "" : `<b><a href="#/u/${esc(u.username)}">${esc(u.username)}</a></b> `}${text(n)} <time>${ago(n.at)}</time></div>${p ? `<a href="#/p/${p.id}">${img(coverOf(p), "th", "")}</a>` : n.type === "follow" && !me.following.includes(u.id) ? `<button class="btn sm" data-fb="${u.id}">Follow back</button>` : ""}</div>`; }).join("")
       : !reqs.length ? `<div class="empty"><div class="big">${ico("bell")}</div><h3>Activity on your posts</h3><p>When people star or comment on your posts, or follow you, you'll see it here.</p></div>` : ""}`);
   v.addEventListener("click", e => {
     const a = e.target.closest("[data-acc]"), d = e.target.closest("[data-dec]"), fb = e.target.closest("[data-fb]");
@@ -2324,7 +2563,7 @@ function viewSettings() {
     e => { const b = e.target.closest("[data-ub]"); if (b) { me.blocked = me.blocked.filter(x => x !== b.dataset.ub); save(); closeSheet(); viewSettings(); toast("Unblocked"); } }));
   $("#delacct", v).addEventListener("click", () => confirmSheet(`Delete @${me.username}?`, "Your profile, posts, reels, Moments, comments and likes will be deleted for good. This cannot be undone.", "Delete account", deleteAccount));
   $("#out", v).addEventListener("click", () => { setSession(null); me = null; location.hash = "#/"; route(); });
-  $("#reset", v).addEventListener("click", () => confirmSheet("Reset this device?", "Every account, photo and post saved on this device will be deleted.", "Reset", async () => { await store.clear(); setSession(null); imgCache.clear(); S = seedWorld(); S.reels = seedReels(); refreshSeedMoments(); seedMembers(); await store.set("state", S); me = null; location.hash = "#/"; route(); }));
+  $("#reset", v).addEventListener("click", () => confirmSheet("Reset this device?", "Every account, photo and post saved on this device will be deleted.", "Reset", async () => { await store.clear(); setSession(null); imgCache.clear(); S = seedWorld(); S.reels = seedReels(); refreshSeedMoments(); seedMembers(); seedGame(); await store.set("state", S); me = null; location.hash = "#/"; route(); }));
 }
 
 /* ------------------------------------------------------------ welcome / auth */
@@ -2456,6 +2695,7 @@ function route() {
     case "settings": viewSettings(); break;
     case "welcome": viewWelcome(); break;
     case "collections": viewCollections(b); break;
+    case "battle": viewBattle(b); break;
     case "rules": viewRules(); break;
     default: viewHome();
   }
@@ -2467,7 +2707,7 @@ addEventListener("hashchange", route);
 (async function boot() {
   try { S = await store.get("state"); } catch { S = null; }
   if (!S || S.v !== 1) S = seedWorld();
-  S.reels ||= seedReels(); refreshSeedMoments(); seedMembers(); store.set("state", S);
+  S.reels ||= seedReels(); refreshSeedMoments(); seedMembers(); seedGame(); store.set("state", S);
   const sid = getSession();
   me = sid && S.users[sid] || null;
   route();
