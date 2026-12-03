@@ -1,0 +1,52 @@
+# Hashtag
+
+**Share Your World.** A social app for photos, people and the topics they love: a home feed, Explore, a
+creation studio, Reels and profiles, in dark navy and electric blue, with the combined **#H** logo.
+
+Open `hashtag/index.html` through any static server (`python3 -m http.server` in this folder) and either sign up or
+tap **Look around with a demo account**.
+
+## What's built: Phase 1 (working now)
+
+This version runs entirely in the browser. Accounts, posts and photos are saved on the device (IndexedDB); the
+database for the real backend is drafted in `supabase/schema.sql` and isn't connected yet.
+
+| Area | What works |
+| --- | --- |
+| **Accounts** | Sign up (name, username, password of 8+ characters, the "13 or older" tick), log in, log out. Passwords are stored salted and hashed. |
+| **Home feed** | **For You** (ranked by likes, comments, how recent it is, people you follow and the hashtags you've joined) and **Following** (newest first). |
+| **Photo posts** | Choose up to 10 photos (a carousel), then **Post Studio** filters (Electric, Navy, Glow, Warm, Fade, Mono, Noir), a caption, and suggested hashtags. Photos are cropped to between 4:5 and 1.91:1 and saved at 1080 px. |
+| **Likes** | Heart button, or double-tap the photo for the heart burst. |
+| **Comments** | Comment, reply (pre-fills `@name`), like a comment, delete your own (or any comment on your post), report. |
+| **Sharing & saving** | Share uses the phone's share sheet (or copies the link). Saved posts go to a private tab on your profile. |
+| **Profiles** | Username, photo, bio, posts, followers and following (lists), posts grid, saved posts, creator badges, edit profile, share profile. |
+| **Explore** | Search people and #hashtags, Daily Spotlight, trending hashtags, popular creators, trending posts. |
+| **HashTags communities** | Every #tag has its own page; **Join community** boosts that topic in your For You feed. |
+| **Notifications** | Likes, comments, @mentions, follows, follow requests (confirm or delete), with an unread count. |
+| **Safety & privacy** | Private account (follow requests), block and unblock, report posts, comments and accounts. |
+| **Creator badges** | Earned automatically: First post, Community voice (first comment), Well loved (10 likes), Creator (10 posts). |
+| **Layout** | Phones get the five-tab bottom bar (Home, Explore, Create, Reels, Profile) with Notifications and Messages at the top. Computers get a left sidebar. |
+
+The sample creators and their photos are drawn by the app itself (vector scenes), so it needs no image hosting.
+**Settings → Reset this device** deletes everything and starts the sample world again.
+
+Reels, Moments and Messages each open a "Coming in Phase 2" page that says what they'll do.
+
+## Roadmap (from the concept document)
+
+- **Phase 1 (this version):** accounts, profiles, home feed, photo posts, likes and comments.
+  Next step: connect the backend (Supabase Auth, the tables in `supabase/schema.sql`, photo storage) so
+  accounts work across devices and people see each other.
+- **Phase 2:** Moments (24-hour stories, reactions, Close Friends), Explore upgrades, Messages (chats, groups,
+  photos, voice), Hashtag Reels (vertical video, editing, captions, filters, licensed music).
+- **Phase 3:** Creator badges (expanded), Profile Themes (colours, backgrounds, layouts), Daily Spotlight
+  (curated), the full Post Studio (stickers, layouts, AI-assisted tools).
+- **Phase 4:** creator analytics, community groups, live streaming, advanced video editing, post scheduling,
+  collaboration tools.
+
+## Files
+
+- `index.html`: the whole app (HTML, CSS and JavaScript, no build step).
+- `icons/logo.svg`: the #H logo: the H's stems lean like a hash, with a doubled crossbar.
+- `manifest.webmanifest`: makes it installable as a home-screen app.
+- `supabase/schema.sql`: the Phase 1 database draft, with row-level security (private accounts, blocks).

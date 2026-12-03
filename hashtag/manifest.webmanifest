@@ -1,0 +1,13 @@
+{
+  "name": "Hashtag",
+  "short_name": "Hashtag",
+  "description": "Share Your World. Photos, people and the topics you love.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#050C1F",
+  "theme_color": "#050C1F",
+  "icons": [
+    { "src": "icons/logo.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}
