@@ -15,9 +15,10 @@ database for the real backend is drafted in `supabase/schema.sql` and isn't conn
 | Area | What works |
 | --- | --- |
 | **Accounts** | Sign up (name, username, password of 8+ characters, the "13 or older" tick), log in, log out. Passwords are stored salted and hashed. |
-| **Home feed** | Opens with **Your communities** (cards showing what is new in each) and three tabs: **Communities** (posts from the topics you joined, ending in "You're all caught up"), **For You** (ranked by likes, comments, how recent it is, people you follow and your communities) and **Following** (newest first). With no communities yet, Home offers some to join in one tap. |
+| **Today** | The home screen is a short daily digest, not an endless feed: a greeting with how many posts are new, then one block per community you joined (cover, "N new", a sideways strip of its latest posts and reels, **Open**), then "From people you follow", and an end card ("That's everything for now"). New accounts see a three-step "How Hashtag works" card. With no communities yet, Today offers some to join in one tap, starter packs and "Popular right now". |
+| **Posting** | Post starts with "Where are you posting?": pick a community first, then a photo or a video; the tag is filled in for you. |
 | **Photo posts** | Choose up to 10 photos (a carousel), then **Post Studio** filters (Electric, Navy, Glow, Warm, Fade, Mono, Noir), a caption, and suggested hashtags. Photos are cropped to between 4:5 and 1.91:1 and saved at 1080 px. |
-| **Likes** | Heart button, or double-tap the photo for the heart burst. |
+| **Stars** | Posts are starred, not liked: a **Star** button with the count in words, or double-tap the photo. Buttons on a post carry words (Stars, comment count, Save). The post title is its community, with the author underneath. |
 | **Comments** | Comment, reply (pre-fills `@name`), like a comment, delete your own (or any comment on your post), report. |
 | **Sharing & saving** | Share uses the phone's share sheet (or copies the link). Saved posts go to a private tab on your profile. |
 | **Profiles** | Username, photo, bio, posts, followers and following (lists), posts grid, saved posts, creator badges, edit profile, share profile. |
@@ -27,13 +28,13 @@ database for the real backend is drafted in `supabase/schema.sql` and isn't conn
 | **Safety & privacy** | Private account (follow requests), block and unblock, report posts, comments and accounts. **Community Guidelines** page (linked at sign-up and in Settings) including the child-safety rule. **Delete my account** in Settings removes the profile, posts, reels, Moments, comments and likes. |
 | **Creator badges** | Earned automatically: First post, Community voice (first comment), Well loved (10 likes), Creator (10 posts). |
 | **Reels** | A full-screen vertical feed with snap scrolling: tap to pause, double-tap to like, comments in a sheet, save, share, follow, sound on or off, view counts and a progress bar. Make one in Create: a video up to 90 seconds and 100 MB, Post Studio filters, text on the video, a caption with hashtags; the cover is taken from the clip. Reels show on profiles (their own tab), in Saved and in Explore. Sample creators have animated scenes drawn by the app. Pulled forward from Phase 2; trimming, music and captions-from-speech come later. |
-| **Moments** | 24-hour photo stories: a row at the top of Home (unseen first, then people you follow), a full-screen viewer with progress bars, tap left or right, hold to pause, arrow keys, emoji reactions (sent as notifications), "Seen by" and delete on your own. Pulled forward from Phase 2; Close Friends and video come later. |
+| **Moments** | 24-hour photo stories: a row of small picture cards on Today (unseen first, then people you follow), a full-screen viewer with progress bars, tap left or right, hold to pause, arrow keys, emoji reactions (sent as notifications), "Seen by" and delete on your own. Pulled forward from Phase 2; Close Friends and video come later. |
 | **First run** | After sign-up, pick communities to join; Home is built from them and up to three matching creators are followed. Posting with a #tag joins you to that community. Profiles show the communities a person is in. |
 | **Starter packs** | One tap joins a themed set of communities and follows their top voice (on the first-run screen and in the directory). |
 | **Community rules & top voices** | Each community shows pinned rules. The three most-liked creators in a community get a "Top voice" tag on their posts there. Your first post in a community gets a welcome comment from a sample member. |
-| **Collections** | The Saved tab can be filtered by community, so saves work as personal collections per topic. |
+| **Saved (collections)** | Its own tab: everything you save is sorted into one board per community, private to you. The profile Saved tab can also be filtered by community. |
 | **Look** | The Rustic Riverbed palette (#2B4D59 slate, #39998E teal, #FFDC7C sun, #FFAA67 apricot, #DA674A clay) in liquid glass, dark and light. The sign-in screen is the palette card itself: five stripes, solid above and melting into each other below, under a frosted card. Settings → Appearance: Auto (follows the phone), Light or Dark. |
-| **Layout** | Phones get the five-tab bottom bar (Home, Explore, Create, Reels, Profile) with Notifications and Messages at the top. Computers get a left sidebar. |
+| **Layout** | Phones get a five-tab bottom bar with words under each icon: **Today, Discover, Post, Saved, You**. Notifications (bell) and Messages sit at the top. Reels open from Discover and from each community. Computers get a left sidebar. |
 
 The sample creators and their photos are drawn by the app itself (vector scenes), so it needs no image hosting.
 **Settings → Reset this device** deletes everything and starts the sample world again.
