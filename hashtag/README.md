@@ -1,7 +1,8 @@
 # Hashtag
 
-**Share Your World.** A social app for photos, people and the topics they love: a home feed, Explore, a
-creation studio, Reels and profiles, in the Rustic Riverbed palette, with a ring-and-# app icon.
+**Share Your World.** A social app built around topic communities: follow what you love, not just who you know.
+Every #hashtag is a community with its own feed, members and top voices. Also: Moments, Reels, Explore, a creation
+studio and profiles, in the Rustic Riverbed palette, with a ring-and-# app icon.
 
 Open `hashtag/index.html` through any static server (`python3 -m http.server` in this folder) and either sign up or
 tap **Look around with a demo account**.
@@ -14,20 +15,20 @@ database for the real backend is drafted in `supabase/schema.sql` and isn't conn
 | Area | What works |
 | --- | --- |
 | **Accounts** | Sign up (name, username, password of 8+ characters, the "13 or older" tick), log in, log out. Passwords are stored salted and hashed. |
-| **Home feed** | **For You** (ranked by likes, comments, how recent it is, people you follow and the hashtags you've joined) and **Following** (newest first). |
+| **Home feed** | Opens with **Your communities** (cards showing what is new in each) and three tabs: **Communities** (posts from the topics you joined, ending in "You're all caught up"), **For You** (ranked by likes, comments, how recent it is, people you follow and your communities) and **Following** (newest first). With no communities yet, Home offers some to join in one tap. |
 | **Photo posts** | Choose up to 10 photos (a carousel), then **Post Studio** filters (Electric, Navy, Glow, Warm, Fade, Mono, Noir), a caption, and suggested hashtags. Photos are cropped to between 4:5 and 1.91:1 and saved at 1080 px. |
 | **Likes** | Heart button, or double-tap the photo for the heart burst. |
 | **Comments** | Comment, reply (pre-fills `@name`), like a comment, delete your own (or any comment on your post), report. |
 | **Sharing & saving** | Share uses the phone's share sheet (or copies the link). Saved posts go to a private tab on your profile. |
 | **Profiles** | Username, photo, bio, posts, followers and following (lists), posts grid, saved posts, creator badges, edit profile, share profile. |
 | **Explore** | Search people and #hashtags, Daily Spotlight, trending hashtags, popular creators, trending posts. |
-| **HashTags communities** | Every #tag has its own page; **Join community** boosts that topic in your For You feed. |
+| **Communities** | The centre of the app. Every #tag is a community with a cover, a one-line description, members, a **Latest** feed, **Top** posts, **Reels**, a **Members** list, **Top voices** (ranked by likes in that community) and related communities. **Join** or leave, **Post here** (starts a post with the tag filled in), share the link. A directory (`#/communities`) lists yours with "new" counts, lets you search and discover, and **Start one** creates a new community with a name and a description. Sample communities start with a sample member count, the same way sample posts start with sample likes. |
 | **Notifications** | Likes, comments, @mentions, follows, follow requests (confirm or delete), with an unread count. |
 | **Safety & privacy** | Private account (follow requests), block and unblock, report posts, comments and accounts. |
 | **Creator badges** | Earned automatically: First post, Community voice (first comment), Well loved (10 likes), Creator (10 posts). |
 | **Reels** | A full-screen vertical feed with snap scrolling: tap to pause, double-tap to like, comments in a sheet, save, share, follow, sound on or off, view counts and a progress bar. Make one in Create: a video up to 90 seconds and 100 MB, Post Studio filters, text on the video, a caption with hashtags; the cover is taken from the clip. Reels show on profiles (their own tab), in Saved and in Explore. Sample creators have animated scenes drawn by the app. Pulled forward from Phase 2; trimming, music and captions-from-speech come later. |
 | **Moments** | 24-hour photo stories: a row at the top of Home (unseen first, then people you follow), a full-screen viewer with progress bars, tap left or right, hold to pause, arrow keys, emoji reactions (sent as notifications), "Seen by" and delete on your own. Pulled forward from Phase 2; Close Friends and video come later. |
-| **Interests** | After sign-up, pick topics; For You leads with them and up to three matching creators are followed. Changeable in Settings. |
+| **First run** | After sign-up, pick communities to join; Home is built from them and up to three matching creators are followed. Posting with a #tag joins you to that community. Profiles show the communities a person is in. |
 | **Look** | The Rustic Riverbed palette (#2B4D59 slate, #39998E teal, #FFDC7C sun, #FFAA67 apricot, #DA674A clay) in liquid glass, dark and light. The sign-in screen is the palette card itself: five stripes, solid above and melting into each other below, under a frosted card. Settings → Appearance: Auto (follows the phone), Light or Dark. |
 | **Layout** | Phones get the five-tab bottom bar (Home, Explore, Create, Reels, Profile) with Notifications and Messages at the top. Computers get a left sidebar. |
 

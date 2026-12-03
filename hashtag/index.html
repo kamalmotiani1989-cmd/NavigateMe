@@ -605,6 +605,61 @@ body.reels-mode main{max-width:none;padding:0}
 .filters button:not(:has(img))::before{content:"";display:block;width:74px;height:74px;border-radius:12px;margin-bottom:5px;background:var(--ring)}
 .create-choice{display:grid;gap:14px}
 @media (min-width:640px){ .create-choice{grid-template-columns:1fr 1fr} }
+
+/* ============================================================ communities === */
+.section-h a{font-size:13.5px;font-weight:700;color:var(--blue-2)}
+.crail{display:flex;gap:10px;overflow-x:auto;padding:0 16px 6px;scrollbar-width:none}
+.crail::-webkit-scrollbar{display:none}
+.ccard{position:relative;flex:0 0 118px;height:142px;border-radius:18px;overflow:hidden;border:1px solid var(--glass-line);color:#fff;display:flex;flex-direction:column;justify-content:flex-end;padding:10px;background:var(--glass);box-shadow:var(--glass-hi)}
+.ccard img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ccard::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 30%,rgba(10,30,36,.85))}
+.ccard b,.ccard small,.ccard .new,.ccard .plus{position:relative;z-index:1}
+.ccard b{font-size:14px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ccard small{font-size:11.5px;opacity:.88}
+.ccard .new{align-self:flex-start;font-size:11px;font-weight:800;padding:2px 8px;border-radius:9px;background:#FFDC7C;color:#17323B;margin-top:3px}
+.ccard.add{align-items:center;justify-content:center;text-align:center;color:var(--text);border-style:dashed;border-color:var(--line-2)}
+.ccard.add::after{display:none}
+.ccard.add .plus{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--grad);color:var(--on-warm);margin-bottom:8px}
+.ccard.add small{color:var(--text-3)}
+.chero,.caught{margin:14px 12px 6px;padding:20px 18px;border-radius:22px;background:var(--glass);border:1px solid var(--glass-line);box-shadow:var(--glass-hi)}
+.chero h2{margin:0 0 4px;font-size:21px;letter-spacing:-.01em}
+.chero p,.caught p{margin:0 0 12px;color:var(--text-2);font-size:14.5px}
+.qjoin{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.caught{text-align:center;margin-bottom:26px}
+.caught b{display:block;font-size:17px;margin:8px 0 2px}
+.caught .ok{width:48px;height:48px;border-radius:50%;display:inline-grid;place-items:center;background:var(--blue-soft);color:var(--c0)}
+.caught .qjoin{margin:0}
+.cpill{font-weight:700}
+.chead{position:relative;margin:10px 10px 0;border-radius:22px;overflow:hidden;min-height:230px;display:flex;flex-direction:column;justify-content:flex-end;padding:18px 16px 16px;color:#fff;border:1px solid var(--glass-line)}
+.chead>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.chead::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(10,30,36,.1),rgba(10,30,36,.9))}
+.chead>*:not(img){position:relative;z-index:1}
+.chead h1{margin:0;font-size:30px;letter-spacing:-.02em;overflow-wrap:anywhere}
+.chead .meta{font-size:13.5px;opacity:.9;margin:2px 0 6px}
+.chead p{margin:0 0 12px;font-size:14.5px}
+.chead .acts{display:flex;gap:8px;flex-wrap:wrap}
+.chead .btn svg{width:16px;height:16px}
+.chead .btn.ghost,html.light .chead .btn.ghost{background:rgba(255,255,255,.18);color:#fff;border-color:rgba(255,255,255,.42)}
+.creator{position:relative}
+.creator .rank{position:absolute;top:8px;left:8px;width:22px;height:22px;border-radius:50%;background:#FFDC7C;color:#17323B;font-style:normal;font-weight:800;font-size:12px;display:grid;place-items:center}
+.list-item .btn{flex:none}
+.cthumb{width:48px;height:48px;border-radius:14px;object-fit:cover;flex:none}
+.badge-new{min-width:22px;height:22px;padding:0 6px;border-radius:11px;background:#FFDC7C;color:#17323B;font-size:12px;font-weight:800;display:grid;place-items:center}
+.dgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:10px;padding:0 12px 24px}
+.dcard{border-radius:18px;overflow:hidden;background:var(--glass);border:1px solid var(--glass-line);box-shadow:var(--glass-hi);display:flex;flex-direction:column;color:var(--text)}
+.dcard .cv{display:block;aspect-ratio:16/10}
+.dcard .cv img{width:100%;height:100%;object-fit:cover;display:block}
+.dcard .bd{padding:10px 12px 12px;display:flex;flex-direction:column;gap:3px;flex:1}
+.dcard b{font-size:15px;color:var(--text);overflow-wrap:anywhere}
+.dcard small{color:var(--text-3);font-size:12.5px}
+.dcard p{margin:2px 0 0;font-size:13px;color:var(--text-2);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;flex:1}
+.dcard .btn{margin-top:8px}
+.pcomms{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:12px 0 0}
+.pcomms .chip{height:28px;padding:0 10px;font-size:13px}
+.posting-to{display:flex;align-items:center;justify-content:center;gap:8px;margin:0 0 14px;font-size:14.5px}
+.feed-tabs{overflow-x:auto;scrollbar-width:none}
+.feed-tabs::-webkit-scrollbar{display:none}
+.feed-tabs button{flex:none}
 </style>
 </head>
 <body>
@@ -905,6 +960,17 @@ function seedWorld() {
   return S0;
 }
 function username(u) { return u.username; }
+// sample creators are members of the communities they post in
+function seedMembers() {
+  S.comms ||= {};
+  if (S.cv) return;
+  for (const u of Object.values(S.users)) if (u.seed && !u.tags.length) {
+    const c = new Map();
+    for (const p of Object.values(S.posts)) if (p.userId === u.id) p.tags.forEach(t => c.set(t, (c.get(t) || 0) + 1));
+    u.tags = [...c.entries()].sort((a, b) => b[1] - a[1]).slice(0, 5).map(([t]) => t);
+  }
+  S.cv = 1;
+}
 
 /* ------------------------------------------------------------ selectors */
 const canSee = (viewer, author) => !author.private || author.id === viewer.id || author.followers.includes(viewer.id);
@@ -1166,7 +1232,7 @@ function postCard(p, opts = {}) {
   return `<article class="post" data-post="${p.id}">
     <header class="post-h">
       <a href="#/u/${esc(a.username)}" aria-label="${esc(a.username)}">${av(a, 36, true)}</a>
-      <div class="who"><a href="#/u/${esc(a.username)}">${esc(a.username)}</a>${a.badges.includes("creator") ? ` <span title="Creator" style="color:var(--blue-2)">◆</span>` : ""}<div class="sub">${p.tags.length ? "#" + esc(p.tags[0]) + " · " : ""}${ago(p.at)}</div></div>
+      <div class="who"><a href="#/u/${esc(a.username)}">${esc(a.username)}</a>${a.badges.includes("creator") ? ` <span title="Creator" style="color:var(--blue-2)">◆</span>` : ""}<div class="sub">${commPill(p)}${ago(p.at)}</div></div>
       ${a.id !== me.id && !me.following.includes(a.id) && !opts.noFollow ? `<button class="btn sm ghost" data-act="follow">${followLabel(a)[0]}</button>` : ""}
       <button class="iconbtn" data-act="menu" aria-label="More options">${ico("more")}</button>
     </header>
@@ -1253,6 +1319,7 @@ function shell(active, topHtml, mainHtml) {
     <nav class="nav" aria-label="Main">
       <a class="nav-brand" href="#/"><img src="icons/mark.svg" alt=""><b>Hashtag</b></a>
       ${items.map(([k, h, l, i]) => `<a href="${h}" class="${active === k ? "on" : ""}" aria-label="${l}"${active === k ? ' aria-current="page"' : ""}>${i}<span>${l}</span></a>`).join("")}
+      <a href="#/communities" class="nav-extra">${ico("hash")}<span>Communities</span></a>
       <a href="#/activity" class="nav-extra ${active === "activity" ? "on" : ""}">${ico("heart")}<span>Notifications${n ? ` (${n})` : ""}</span></a>
       <a href="#/messages" class="nav-extra ${active === "messages" ? "on" : ""}">${ico("msg")}<span>Messages</span></a>
       <a href="#/settings" class="nav-extra ${active === "settings" ? "on" : ""}">${ico("gear")}<span>Settings</span></a>
@@ -1264,21 +1331,39 @@ const backTop = (title, right = "") => `<button class="iconbtn" data-back aria-l
 root.addEventListener("click", e => { if (e.target.closest("[data-back]")) { history.length > 1 ? history.back() : (location.hash = "#/"); } });
 
 /* ------------------------------------------------------------ views */
-let feedMode = "foryou";
+let feedMode = "comms";
+function commRail() {
+  if (!me.tags.length) {
+    return `<div class="chero"><h2>Follow what you love</h2><p>Hashtag is built around communities. Join a few topics and your home fills with them.</p>
+      <div class="qjoin">${suggestComms(8).map(t => `<button class="chip ${tc(t)}" data-qjoin="${esc(t)}">+ #${esc(t)}</button>`).join("")}</div>
+      <a class="btn sm" href="#/communities">Browse all communities</a></div>`;
+  }
+  return `<div class="section-h"><h2>Your communities</h2><a href="#/communities">See all</a></div>
+    <div class="crail">${me.tags.map(t => { const n = newCount(t); return `<a class="ccard" href="#/t/${encodeURIComponent(t)}">${img(commCover(t), "", "")}<b>#${esc(t)}</b>${n ? `<span class="new">${n > 9 ? "9+" : n} new</span>` : `<small>${plural(memberCount(t), "member")}</small>`}</a>`; }).join("")}
+      <a class="ccard add" href="#/communities"><span class="plus">${ico("plus")}</span><b>Discover</b><small>Find more topics</small></a></div>`;
+}
 function viewHome() {
   const all = visiblePosts();
+  const mode = feedMode === "comms" && !me.tags.length ? "foryou" : feedMode;
   let list;
-  if (feedMode === "following") list = all.filter(p => p.userId === me.id || me.following.includes(p.userId)).sort((a, b) => b.at - a.at);
+  if (mode === "following") list = all.filter(p => p.userId === me.id || me.following.includes(p.userId)).sort((a, b) => b.at - a.at);
+  else if (mode === "comms") list = all.filter(p => p.tags.some(t => me.tags.includes(t))).sort((a, b) => score(b) - score(a));
   else list = all.sort((a, b) => score(b) - score(a));
+  const tab = (k, l) => `<button role="tab" class="${mode === k ? "on" : ""}" data-mode="${k}" aria-selected="${mode === k}">${l}</button>`;
+  const more = suggestComms(4);
+  const empty = mode === "following"
+    ? `<div class="empty"><div class="big">${ico("sparkle")}</div><h3>Your Following feed is quiet</h3><p>Follow people to see their posts here, or share your first photo.</p><p><a class="btn" href="#/explore">Find people</a></p></div>`
+    : `<div class="empty"><div class="big">${ico("hash")}</div><h3>Nothing here yet</h3><p>Be the first to post in one of your communities.</p><p><a class="btn" href="#/create">Create a post</a></p></div>`;
   const v = shell("home", null, `
+    ${commRail()}
     ${momentsRow()}
-    <div class="feed-tabs" role="tablist">
-      <button role="tab" class="${feedMode === "foryou" ? "on" : ""}" data-mode="foryou" aria-selected="${feedMode === "foryou"}">For You</button>
-      <button role="tab" class="${feedMode === "following" ? "on" : ""}" data-mode="following" aria-selected="${feedMode === "following"}">Following</button>
-    </div>
-    ${list.length ? list.map(p => postCard(p)).join("") : `<div class="empty"><div class="big">${ico("sparkle")}</div><h3>Your Following feed is quiet</h3><p>Follow people to see their posts here, or share your first photo.</p><p><a class="btn" href="#/explore">Find people</a></p></div>`}`);
+    <div class="feed-tabs" role="tablist">${me.tags.length ? tab("comms", "Communities") : ""}${tab("foryou", "For You")}${tab("following", "Following")}</div>
+    ${list.length ? list.map(p => postCard(p)).join("") : empty}
+    ${mode === "comms" && list.length ? `<div class="caught"><span class="ok">${ico("check")}</span><b>You're all caught up</b><p>That's everything new in your communities.</p>
+      ${more.length ? `<div class="qjoin" style="justify-content:center">${more.map(t => `<a class="chip ${tc(t)}" href="#/t/${encodeURIComponent(t)}">#${esc(t)}</a>`).join("")}</div>` : ""}</div>` : ""}`);
   v.addEventListener("click", e => {
     const b = e.target.closest("[data-mode]"); if (b) { feedMode = b.dataset.mode; viewHome(); scrollTo(0, 0); return; }
+    const q = e.target.closest("[data-qjoin]"); if (q) { joinComm(q.dataset.qjoin); feedMode = "comms"; viewHome(); return; }
     if (e.target.closest("[data-addmo]") || e.target.closest('[data-mo="add"]')) { $("#mofile").click(); return; }
     const m = e.target.closest("[data-mo]"); if (m) openMoments(m.dataset.mo);
   });
@@ -1343,6 +1428,7 @@ function viewProfile(name) {
       ${u.bio ? `<p class="bio">${richText(u.bio)}</p>` : ""}
       ${!self && u.following.includes(me.id) ? `<p class="dim" style="font-size:13px;margin:4px 0 0">Follows you</p>` : ""}
       ${u.badges.length ? `<div class="badges" aria-label="Creator badges">${u.badges.filter(b => BADGES[b]).map(b => `<span class="bdg"><i>${BADGES[b][0]}</i>${BADGES[b][1]}</span>`).join("")}</div>` : ""}
+      ${see && u.tags.length ? `<div class="pcomms" aria-label="Communities">${u.tags.slice(0, 6).map(t => `<a class="chip ${tc(t)}" href="#/t/${encodeURIComponent(t)}">#${esc(t)}</a>`).join("")}${u.tags.length > 6 ? `<span class="dim" style="font-size:13px">+${u.tags.length - 6}</span>` : ""}</div>` : ""}
       <div class="prof-actions">
         ${self ? `<a class="btn ghost sm" href="#/edit">Edit profile</a><button class="btn ghost sm" data-shareprof>Share profile</button>`
           : blocked ? `<button class="btn ghost sm" data-unblock>Unblock</button>`
@@ -1370,7 +1456,7 @@ function viewProfile(name) {
 let exploreQ = "";
 function viewExplore() {
   const v = shell("explore", `<div class="title">Explore</div>`, `
-    <div class="search">${ico("search")}<input class="input" id="q" type="search" placeholder="Search people and #hashtags" value="${esc(exploreQ)}" aria-label="Search"></div>
+    <div class="search">${ico("search")}<input class="input" id="q" type="search" placeholder="Search people and #communities" value="${esc(exploreQ)}" aria-label="Search"></div>
     <div id="xres"></div>`);
   const q = $("#q", v), out = $("#xres", v);
   const render = () => {
@@ -1388,7 +1474,7 @@ function viewExplore() {
       const pool = visiblePosts().filter(p => p.userId !== me.id).sort((a, b) => score(b) - score(a));
       out.innerHTML = `
         ${spot ? `<a class="spot" href="#/p/${spot.id}">${img(spot.images[0], "", "Daily Spotlight")}<span class="lbl"><small>Daily Spotlight</small><b>@${esc(userOf(spot.userId).username)}</b><span class="muted" style="font-size:13px">${esc(spot.caption.replace(TAG_RE, "").trim().slice(0, 70))}</span></span></a>` : ""}
-        <div class="section-h"><h2>Trending hashtags</h2></div>
+        <div class="section-h"><h2>Trending communities</h2><a href="#/communities">See all</a></div>
         <div class="hscroll">${trendingTags().map(t => `<a class="chip ${tc(t)} ${me.tags.includes(t) ? "on" : ""}" href="#/t/${encodeURIComponent(t)}">#${esc(t)} <small>${tagPostCount(t)}</small></a>`).join("")}</div>
         ${creators.length ? `<div class="section-h"><h2>Popular creators</h2></div><div class="creators">${creators.map(u => `<a class="creator" href="#/u/${esc(u.username)}">${av(u, 64, true)}<b>${esc(u.username)}</b><small>${plural(u.followers.length, "follower")}</small><span class="btn sm" data-f="${u.id}" style="width:100%">Follow</span></a>`).join("")}</div>` : ""}
         ${reelsRow()}
@@ -1402,18 +1488,133 @@ function viewExplore() {
   render();
 }
 
+/* ---- communities: every #tag is a community ---- */
+const COMMS = {
+  travel: ["Places worth the trip, near and far.", "sunset"], sunset: ["The sky showing off, every evening, somewhere.", "sunset"],
+  goldenhour: ["That soft light just after sunrise and before sunset.", "desert"], nature: ["Forests, mountains, rivers and quiet mornings.", "forest"],
+  forest: ["Life among the trees.", "forest"], ocean: ["Waves, salt air and every shade of blue.", "ocean"],
+  citylights: ["Cities after dark.", "city"], nightphotography: ["Long exposures and late nights.", "city"],
+  architecture: ["Lines, light and the buildings we love.", "arch"], design: ["Shapes, colour and things made with care.", "arch"],
+  aurora: ["Northern lights chasers.", "aurora"], nightsky: ["Stars, moons and dark skies.", "aurora"],
+  desert: ["Dunes, heat and endless horizons.", "desert"], coffee: ["Beans, brews and latte art.", "coffee"],
+  digitalart: ["Art made with pixels.", "abstract"], abstract: ["Colour, form and experiments.", "abstract"], landscape: ["Wide views and big skies.", "sunset"],
+};
+const commItems = tag => [...visiblePosts(), ...visibleReels()].filter(p => p.tags.includes(tag));
+function commInfo(tag) {
+  const c = S.comms[tag], k = COMMS[tag];
+  return { tag, about: c?.about || k?.[0] || `Everything tagged #${tag}.`, custom: !!c, by: c?.by };
+}
+function commCover(tag) {
+  if (COMMS[tag]) return `art:${COMMS[tag][1]}:comm${tag}`;
+  const top = commItems(tag).sort((a, b) => likeCount(b) - likeCount(a))[0];
+  return top ? coverOf(top) : `art:abstract:comm${tag}`;
+}
+const commMembers = tag => Object.values(S.users).filter(u => u.tags.includes(tag) && !isBlocked(me, u));
+// sample communities start with a sample crowd, the same way sample posts start with sample likes
+const memberBase = tag => S.comms[tag] ? 0 : COMMS[tag] ? 180 + hashStr("m" + tag) % 4600 : commItems(tag).length ? 12 + hashStr("m" + tag) % 240 : 0;
+const memberCount = tag => commMembers(tag).length + memberBase(tag);
+const newCount = tag => { const since = me.seen?.[tag] ?? now() - 2 * D; return commItems(tag).filter(p => p.userId !== me.id && p.at > since).length; };
+function allComms() {
+  const set = new Set([...Object.keys(COMMS), ...Object.keys(S.comms)]);
+  for (const p of visiblePosts()) p.tags.forEach(t => set.add(t));
+  for (const r of visibleReels()) r.tags.forEach(t => set.add(t));
+  return [...set];
+}
+const suggestComms = n => allComms().filter(t => !me.tags.includes(t)).sort((a, b) => (COMMS[b] ? 1 : 0) - (COMMS[a] ? 1 : 0) || memberCount(b) - memberCount(a)).slice(0, n);
+function joinComm(tag, quiet) { if (me.tags.includes(tag)) return; me.tags.push(tag); (me.seen ||= {})[tag] = now() - 2 * D; save(); quiet || toast(`Joined #${tag}`); }
+function leaveComm(tag) { me.tags = me.tags.filter(t => t !== tag); save(); }
+function topCreators(tag, n = 8) {
+  const m = new Map();
+  for (const p of commItems(tag)) m.set(p.userId, (m.get(p.userId) || 0) + likeCount(p) + 1);
+  return [...m.entries()].sort((a, b) => b[1] - a[1]).slice(0, n).map(([id, likes]) => [userOf(id), likes - 0]);
+}
+function relatedComms(tag, n = 8) {
+  const m = new Map();
+  for (const p of commItems(tag)) for (const t of p.tags) if (t !== tag) m.set(t, (m.get(t) || 0) + 1);
+  return [...m.entries()].sort((a, b) => b[1] - a[1]).slice(0, n).map(([t]) => t);
+}
+const commPill = p => { const t = p.tags.find(t => me.tags.includes(t)) || p.tags[0]; return t ? `<a class="cpill ${tc(t)}" href="#/t/${encodeURIComponent(t)}">#${esc(t)}</a> · ` : ""; };
+let postInto = null;
+let commTab = "feed";
 function viewTag(tag) {
-  tag = decodeURIComponent(tag).toLowerCase();
+  tag = decodeURIComponent(tag).toLowerCase().replace(/^#/, "");
+  const info = commInfo(tag);
   const posts = visiblePosts().filter(p => p.tags.includes(tag));
-  const top = [...posts].sort((a, b) => likeCount(b) - likeCount(a));
+  const reels = visibleReels().filter(r => r.tags.includes(tag)).sort((a, b) => b.at - a.at);
   const joined = me.tags.includes(tag);
-  const v = shell("explore", backTop("#" + esc(tag)), `
-    <div class="tag-head"><span class="tag-ico ${tc(tag)}">#</span><div><h1>#${esc(tag)}</h1><div class="muted">${plural(posts.length, "post")} · ${plural(Object.values(S.users).filter(u => u.tags.includes(tag)).length, "member")}</div>
-      <button class="btn sm ${joined ? "ghost" : ""}" data-join style="margin-top:10px">${joined ? "Joined ✓" : "Join community"}</button></div></div>
-    <p class="dim" style="padding:0 16px 10px;font-size:13px;margin:0">${joined ? "Posts tagged #" + esc(tag) + " get a boost in your For You feed." : "Join to see more #" + esc(tag) + " in your For You feed."}</p>
-    ${posts.length ? `<div class="grid">${top.map(p => `<a href="#/p/${p.id}">${img(p.images[0], "", "")}</a>`).join("")}</div>` : `<div class="empty"><h3>No posts yet</h3><p>Be the first to post with #${esc(tag)}.</p></div>`}`);
-  $("[data-join]", v).addEventListener("click", () => { if (joined) me.tags = me.tags.filter(t => t !== tag); else { me.tags.push(tag); toast(`Joined #${tag}`); } save(); viewTag(tag); });
-  hydrate(v);
+  if (joined) { (me.seen ||= {})[tag] = now(); save(); }
+  const creators = topCreators(tag), related = relatedComms(tag), mem = commMembers(tag), extra = memberBase(tag);
+  const tabs = [["feed", "Latest"], ["top", "Top"], ["reels", "Reels"], ["members", "Members"]];
+  let body;
+  if (commTab === "members") body = `${mem.map(u => `<a class="list-item" href="#/u/${esc(u.username)}">${av(u, 44)}<span class="t"><b>${esc(u.username)}${u.id === me.id ? " (you)" : ""}</b><small>${esc(u.name)}</small></span>${u.id !== me.id && !me.following.includes(u.id) ? `<span class="btn sm" data-f="${u.id}">Follow</span>` : ""}</a>`).join("")}
+      ${extra ? `<p class="dim" style="text-align:center;padding:14px;margin:0;font-size:13.5px">and ${fmt(extra)} more ${mem.length ? "members" : "members in this sample community"}</p>` : mem.length ? "" : `<div class="empty"><h3>No members yet</h3><p>Join and be the first.</p></div>`}`;
+  else if (commTab === "reels") body = reels.length ? reelGrid(reels) : `<div class="empty"><div class="big">${ico("reels")}</div><h3>No reels yet</h3><p>Post the first reel in #${esc(tag)}.</p></div>`;
+  else if (!posts.length) body = `<div class="empty"><div class="big">${ico("camera")}</div><h3>No posts yet</h3><p>Be the first to post in #${esc(tag)}.</p></div>`;
+  else if (commTab === "top") body = `<div class="grid">${[...posts].sort((a, b) => likeCount(b) - likeCount(a)).map(p => `<a href="#/p/${p.id}">${img(p.images[0], "", "")}<span class="ov"><span>${ico("heart", true)} ${fmt(likeCount(p))}</span></span></a>`).join("")}</div>`;
+  else body = [...posts].sort((a, b) => b.at - a.at).map(p => postCard(p)).join("");
+  const v = shell("explore", backTop("#" + esc(tag), `<button class="iconbtn" data-cshare aria-label="Share community">${ico("send")}</button>`), `
+    <section class="chead">${img(commCover(tag), "", "")}
+      <h1>#${esc(tag)}</h1>
+      <div class="meta">${plural(memberCount(tag), "member")} · ${plural(posts.length + reels.length, "post")}${info.by && userOf(info.by) ? ` · started by @${esc(userOf(info.by).username)}` : ""}</div>
+      <p>${esc(info.about)}</p>
+      <div class="acts"><button class="btn sm ${joined ? "ghost" : ""}" data-join>${joined ? "Joined ✓" : "Join community"}</button><button class="btn sm ghost" data-posthere>${ico("plus")} Post here</button></div>
+    </section>
+    ${creators.length ? `<div class="section-h"><h2>Top voices</h2><span class="dim" style="font-size:12.5px">by likes in #${esc(tag)}</span></div>
+      <div class="creators">${creators.map(([u, likes], i) => `<a class="creator" href="#/u/${esc(u.username)}"><i class="rank">${i + 1}</i>${av(u, 64, true)}<b>${esc(u.username)}</b><small>${fmt(likes)} likes here</small>${u.id !== me.id && !me.following.includes(u.id) ? `<span class="btn sm" data-f="${u.id}" style="width:100%">Follow</span>` : `<span class="btn sm ghost" style="width:100%">${u.id === me.id ? "You" : "Following"}</span>`}</a>`).join("")}</div>` : ""}
+    ${related.length ? `<div class="section-h"><h2>Related communities</h2></div><div class="hscroll">${related.map(t => `<a class="chip ${tc(t)} ${me.tags.includes(t) ? "on" : ""}" href="#/t/${encodeURIComponent(t)}">#${esc(t)}</a>`).join("")}</div>` : ""}
+    <div class="feed-tabs" role="tablist">${tabs.map(([k, l]) => `<button role="tab" class="${commTab === k ? "on" : ""}" data-ctab="${k}" aria-selected="${commTab === k}">${l}</button>`).join("")}</div>
+    ${body}`);
+  v.addEventListener("click", e => {
+    const t = e.target.closest("[data-ctab]"); if (t) { commTab = t.dataset.ctab; const y = scrollY; viewTag(tag); scrollTo(0, y); return; }
+    if (e.target.closest("[data-join]")) { if (joined) confirmSheet(`Leave #${tag}?`, "Its posts will stop showing in your Communities feed. You can join again any time.", "Leave", () => { leaveComm(tag); viewTag(tag); }); else { joinComm(tag); viewTag(tag); } return; }
+    if (e.target.closest("[data-posthere]")) { postInto = tag; draft = null; location.hash = "#/create"; return; }
+    const f = e.target.closest("[data-f]"); if (f) { e.preventDefault(); follow(userOf(f.dataset.f)); f.textContent = "Following"; f.classList.add("ghost"); f.removeAttribute("data-f"); }
+  });
+  $("[data-cshare]")?.addEventListener("click", () => { const url = location.href.split("#")[0] + "#/t/" + encodeURIComponent(tag); (navigator.share ? navigator.share({ title: "#" + tag + " on Hashtag", url }) : navigator.clipboard.writeText(url).then(() => toast("Community link copied"))).catch(() => toast("Couldn't share from here")); });
+  wirePosts(v); hydrate(v);
+}
+
+let commQ = "";
+function viewCommunities() {
+  const v = shell("explore", backTop("Communities", `<button class="btn sm" id="newc">Start one</button>`), `
+    <div class="search">${ico("search")}<input class="input" id="cq" type="search" placeholder="Search communities" value="${esc(commQ)}" aria-label="Search communities"></div>
+    <div id="cres"></div>`);
+  const q = $("#cq", v), out = $("#cres", v);
+  const render = () => {
+    commQ = q.value; const s = commQ.trim().toLowerCase().replace(/^#/, "");
+    const hit = t => !s || t.includes(s) || commInfo(t).about.toLowerCase().includes(s);
+    const mine = me.tags.filter(hit);
+    const rest = allComms().filter(t => !me.tags.includes(t) && hit(t)).sort((a, b) => memberCount(b) - memberCount(a)).slice(0, s ? 60 : 24);
+    out.innerHTML = `
+      ${mine.length ? `<div class="section-h"><h2>Your communities</h2><span class="dim" style="font-size:13px">${mine.length}</span></div>
+        ${mine.map(t => { const n = newCount(t); return `<a class="list-item" href="#/t/${encodeURIComponent(t)}">${img(commCover(t), "cthumb", "")}<span class="t"><b>#${esc(t)}</b><small>${plural(memberCount(t), "member")}${n ? ` · ${n} new` : ""}</small></span>${n ? `<span class="badge-new">${n > 9 ? "9+" : n}</span>` : ""}</a>`; }).join("")}` : ""}
+      ${rest.length ? `<div class="section-h"><h2>${s ? "More communities" : "Discover"}</h2></div>
+        <div class="dgrid">${rest.map(t => `<div class="dcard"><a class="cv" href="#/t/${encodeURIComponent(t)}" aria-label="#${esc(t)}">${img(commCover(t), "", "")}</a><div class="bd"><a href="#/t/${encodeURIComponent(t)}"><b>#${esc(t)}</b></a><small>${plural(memberCount(t), "member")}</small><p>${esc(commInfo(t).about)}</p><button class="btn sm" data-join="${esc(t)}">Join</button></div></div>`).join("")}</div>` : ""}
+      ${!mine.length && !rest.length ? `<div class="empty"><h3>No community called "${esc(commQ.trim())}"</h3><p>Start it yourself. It takes ten seconds.</p><p><button class="btn" data-start>Start #${esc(s.replace(/[^\p{L}\p{N}_]/gu, "").slice(0, 40))}</button></p></div>` : ""}`;
+    hydrate(out);
+  };
+  q.addEventListener("input", render);
+  out.addEventListener("click", e => {
+    const j = e.target.closest("[data-join]"); if (j) { joinComm(j.dataset.join); render(); return; }
+    if (e.target.closest("[data-start]")) startCommunity(commQ);
+  });
+  $("#newc").addEventListener("click", () => startCommunity(""));
+  render();
+}
+function startCommunity(name) {
+  const s = sheet(`<h3>Start a community</h3><div style="padding:0 16px 8px">
+    <label class="field"><span>Name (one word, no spaces)</span><input class="input" id="cn" maxlength="40" placeholder="streetfood" value="${esc(name.trim().toLowerCase().replace(/[^\p{L}\p{N}_]/gu, ""))}" autocapitalize="none"></label>
+    <label class="field"><span>What is it about?</span><textarea class="input" id="ca" maxlength="140" placeholder="One line that tells people what to post here"></textarea></label>
+    <p class="hint" id="cerr" style="min-height:18px;margin:0 0 10px"></p>
+    <button class="btn block" data-make>Create community</button></div>`, e => {
+    if (!e.target.closest("[data-make]")) return;
+    const tag = $("#cn", s).value.trim().toLowerCase().replace(/^#/, ""), about = $("#ca", s).value.trim();
+    const err = m => { $("#cerr", s).textContent = m; };
+    if (!/^[\p{L}\p{N}_]{2,40}$/u.test(tag)) return err("Use 2 to 40 letters or numbers, with no spaces.");
+    if (allComms().includes(tag)) { closeSheet(); joinComm(tag); location.hash = "#/t/" + encodeURIComponent(tag); return; }
+    S.comms[tag] = { about: about.slice(0, 140), by: me.id, at: now() };
+    joinComm(tag, true); closeSheet(); toast(`#${tag} is live`); commTab = "feed"; location.hash = "#/t/" + encodeURIComponent(tag);
+  });
 }
 
 /* ---- Create: pick photos, Post Studio filters, caption ---- */
@@ -1439,6 +1640,7 @@ function viewCreate() {
         <input type="file" accept="video/*" class="sr" id="rfile">
       </label></div>
       <p class="dim" style="text-align:center;font-size:13px;margin-top:14px">Photos and videos stay on this device in this early version.</p></div>`);
+    if (postInto) $(".create", v).insertAdjacentHTML("afterbegin", `<p class="posting-to">Posting in <b class="${tc(postInto)}">#${esc(postInto)}</b></p>`);
     $("#file", v).addEventListener("change", e => loadFiles(e.target.files));
     $("#rfile", v).addEventListener("change", e => loadReelFile(e.target.files[0]));
     return;
@@ -1471,7 +1673,7 @@ function viewCreate() {
 }
 const clampAspect = a => Math.min(1.91, Math.max(0.8, a));
 async function loadFiles(files) {
-  draft ||= { items: [], cur: 0, caption: "" };
+  draft ||= { items: [], cur: 0, caption: postInto ? "#" + postInto + " " : "" }; postInto = null;
   const list = [...files].filter(f => f.type.startsWith("image/")).slice(0, 10 - draft.items.length);
   if (!list.length) return toast("Choose image files");
   for (const f of list) {
@@ -1509,8 +1711,9 @@ async function publish() {
     S.posts[p.id] = p;
     for (const m of caption.matchAll(MENTION_RE)) { const u = byName(m[1]); if (u) notify(u.id, "mention", { post: p.id, text: caption.slice(0, 80) }); }
     draft.items.forEach(i => URL.revokeObjectURL(i.url)); draft = null;
-    save(); earnBadges(); feedMode = "following";
-    location.hash = "#/"; toast("Shared to your feed");
+    const into = p.tags[0]; if (into) joinComm(into, true);
+    save(); earnBadges(); feedMode = into ? "comms" : "following";
+    location.hash = "#/"; toast(into ? `Shared in #${into}` : "Shared to your feed");
   } catch (e) { console.error(e); toast("Couldn't share. Try a smaller photo."); btn.disabled = false; btn.textContent = "Share"; }
 }
 
@@ -1805,7 +2008,7 @@ async function loadReelFile(file) {
     if (vid.duration > REEL_MAX_S + .5) { URL.revokeObjectURL(url); return toast(`Reels can be up to ${REEL_MAX_S} seconds. This one is ${Math.round(vid.duration)}.`); }
     await new Promise(res => { vid.onseeked = res; vid.currentTime = Math.min(.2, (vid.duration || 1) / 2); setTimeout(res, 2500); });
     let cover = ""; try { cover = grabFrame(vid, 540, 960); } catch {}
-    draftReel = { file, url, dur: vid.duration || 0, cover, filter: "none", overlay: "", caption: "" };
+    draftReel = { file, url, dur: vid.duration || 0, cover, filter: "none", overlay: "", caption: postInto ? "#" + postInto + " " : "" }; postInto = null;
     viewCreate();
   } catch { URL.revokeObjectURL(url); toast("This phone can't open that video. Try an MP4."); }
 }
@@ -1892,7 +2095,7 @@ function viewSettings() {
       <label class="set-row"><span class="t">Private account<small>Only people you approve can see your photos and followers.</small></span><span class="switch"><input type="checkbox" id="priv" ${me.private ? "checked" : ""}><i></i></span></label>
       <div class="set-row" style="display:block"><span class="t">Appearance<small>Auto follows your phone's light or dark mode.</small></span>
         <div class="tabs2" role="radiogroup" style="grid-template-columns:repeat(3,1fr);margin:10px 0 0">${[["auto", "Auto"], ["light", "Light"], ["dark", "Dark"]].map(([k, l]) => `<button role="radio" data-th="${k}" class="${themePref() === k ? "on" : ""}" aria-checked="${themePref() === k}">${l}</button>`).join("")}</div></div>
-      <a class="set-row" href="#/welcome"><span class="t">Your interests<small>${me.tags.length ? me.tags.slice(0, 5).map(t => "#" + esc(t)).join(" ") : "Pick topics for your For You feed"}</small></span></a>
+      <a class="set-row" href="#/communities"><span class="t">Your communities<small>${me.tags.length ? me.tags.slice(0, 5).map(t => "#" + esc(t)).join(" ") : "Join topics to build your home feed"}</small></span></a>
     </div>
     <div class="set-group">
       <a class="set-row" href="#/edit"><span class="t">Edit profile</span>${ico("back", false, 'style="transform:rotate(180deg);width:18px"')}</a>
@@ -1913,7 +2116,7 @@ function viewSettings() {
   $("#bl", v).addEventListener("click", () => sheet(`<h3>Blocked accounts</h3>${blocked.length ? blocked.map(u => `<div class="list-item">${av(u, 40)}<span class="t"><b>${esc(u.username)}</b></span><button class="btn sm ghost" data-ub="${u.id}">Unblock</button></div>`).join("") : `<p class="muted" style="text-align:center;padding:16px">You haven't blocked anyone.</p>`}`,
     e => { const b = e.target.closest("[data-ub]"); if (b) { me.blocked = me.blocked.filter(x => x !== b.dataset.ub); save(); closeSheet(); viewSettings(); toast("Unblocked"); } }));
   $("#out", v).addEventListener("click", () => { setSession(null); me = null; location.hash = "#/"; route(); });
-  $("#reset", v).addEventListener("click", () => confirmSheet("Reset this device?", "Every account, photo and post saved on this device will be deleted.", "Reset", async () => { await store.clear(); setSession(null); imgCache.clear(); S = seedWorld(); S.reels = seedReels(); refreshSeedMoments(); await store.set("state", S); me = null; location.hash = "#/"; route(); }));
+  $("#reset", v).addEventListener("click", () => confirmSheet("Reset this device?", "Every account, photo and post saved on this device will be deleted.", "Reset", async () => { await store.clear(); setSession(null); imgCache.clear(); S = seedWorld(); S.reels = seedReels(); refreshSeedMoments(); seedMembers(); await store.set("state", S); me = null; location.hash = "#/"; route(); }));
 }
 
 /* ------------------------------------------------------------ welcome / auth */
@@ -1938,7 +2141,7 @@ function viewAuth() {
       <div class="or">or</div>
       <button class="btn ghost block" id="demo">Look around with a demo account</button>
     </div>
-    <p class="fine">A new way to connect, create and discover.<br>Early preview: accounts and photos are saved on this device only.</p>
+    <p class="fine">Follow what you love, not just who you know.<br>Early preview: accounts and photos are saved on this device only.</p>
   </div></div>`;
   root.addEventListener("click", authClicks);
   $("#af").addEventListener("submit", submitAuth);
@@ -1993,7 +2196,7 @@ function viewWelcome() {
   root.innerHTML = `<div class="interests">
     <img src="icons/mark.svg" alt="" width="48" height="48">
     <h1>What do you love, ${esc(me.name.split(" ")[0] || me.username)}?</h1>
-    <p class="muted" style="margin:0">Pick a few topics. Your For You feed will lead with them, and we'll suggest people to follow. You can change this in Settings.</p>
+    <p class="muted" style="margin:0">Pick a few communities to join. Your home feed is built from them, and we'll suggest people to follow. You can join or leave any time.</p>
     <div class="grid-i">${INTERESTS.map(([t, th]) => `<button class="int ${pick.has(t) ? "on" : ""}" data-t="${t}" aria-pressed="${pick.has(t)}">${img(`art:${th}:int${t}`, "", "")}<span>#${t}</span><i class="tick">${ico("check")}</i></button>`).join("")}</div>
     <button class="btn block" id="go"></button>
     <p style="text-align:center;margin:14px 0 0"><button class="dim" id="skip" style="font-weight:600">Skip for now</button></p></div>`;
@@ -2006,13 +2209,13 @@ function viewWelcome() {
     b.classList.toggle("on", pick.has(t)); b.setAttribute("aria-pressed", pick.has(t)); label();
   });
   go.addEventListener("click", () => {
-    me.tags = [...pick];
+    me.tags = [...me.tags.filter(t => !INTERESTS.some(([x]) => x === t)), ...pick];
     // follow up to three creators who post about these topics
     const fans = new Map();
     for (const p of Object.values(S.posts)) if (p.userId !== me.id && p.tags.some(t => pick.has(t))) fans.set(p.userId, (fans.get(p.userId) || 0) + 1);
     const add = [...fans.entries()].sort((a, b) => b[1] - a[1]).map(([id]) => userOf(id)).filter(u => u && !u.private && !me.following.includes(u.id)).slice(0, 3);
     for (const u of add) { me.following.push(u.id); u.followers.push(me.id); }
-    save(); feedMode = "foryou"; location.hash = "#/";
+    save(); feedMode = "comms"; location.hash = "#/";
     toast(add.length ? `Following ${add.length} creators you'll like` : "Your feed is ready");
   });
   $("#skip").addEventListener("click", () => { location.hash = "#/"; });
@@ -2035,7 +2238,8 @@ function route() {
     case "moments": viewSoon("moments"); break;
     case "u": if (prev?.split("/")[2] !== b) profTab = "grid"; viewProfile(b); break;
     case "p": viewPost(b); break;
-    case "t": viewTag(b); break;
+    case "t": if (prev !== h) commTab = "feed"; viewTag(b); break;
+    case "communities": viewCommunities(); break;
     case "activity": viewActivity(); break;
     case "edit": viewEdit(); break;
     case "settings": viewSettings(); break;
@@ -2050,7 +2254,7 @@ addEventListener("hashchange", route);
 (async function boot() {
   try { S = await store.get("state"); } catch { S = null; }
   if (!S || S.v !== 1) S = seedWorld();
-  S.reels ||= seedReels(); refreshSeedMoments(); store.set("state", S);
+  S.reels ||= seedReels(); refreshSeedMoments(); seedMembers(); store.set("state", S);
   const sid = getSession();
   me = sid && S.users[sid] || null;
   route();
