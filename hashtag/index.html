@@ -523,6 +523,88 @@ html.light .nav a.on::after{background:var(--clay);box-shadow:none}
   .nav::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;background:var(--ring);opacity:.6;pointer-events:none;
     -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
 }
+
+/* ============================================================ reels === */
+body.reels-mode .top{display:none}
+body.reels-mode main{max-width:none;padding:0}
+.reels{height:100dvh;overflow-y:auto;scroll-snap-type:y mandatory;scrollbar-width:none;background:#000;overscroll-behavior:contain;outline:none}
+.reels::-webkit-scrollbar{display:none}
+.reel{position:relative;height:100dvh;max-width:calc(100dvh * 9 / 16);margin:0 auto;scroll-snap-align:start;scroll-snap-stop:always;overflow:hidden;color:#fff;background:#0B1418}
+.rmedia{position:absolute;inset:0}
+.rmedia video,.rmedia svg,.rmedia img{display:block;width:100%;height:100%;object-fit:cover}
+.rshade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(rgba(0,0,0,.4),transparent 18%,transparent 52%,rgba(0,0,0,.7))}
+.rtap{position:absolute;inset:0;z-index:2;cursor:pointer}
+.rover{position:absolute;left:8%;right:8%;top:22%;z-index:2;text-align:center;font-weight:800;font-size:26px;line-height:1.2;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.65);pointer-events:none;overflow-wrap:anywhere}
+.rglass{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:#fff;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.26);backdrop-filter:blur(14px) saturate(160%);-webkit-backdrop-filter:blur(14px) saturate(160%);box-shadow:inset 0 1px 0 rgba(255,255,255,.25)}
+.rtop{position:absolute;top:calc(14px + var(--safe-t));left:16px;right:12px;z-index:3;display:flex;align-items:center;font-weight:800;font-size:22px;text-shadow:0 1px 6px rgba(0,0,0,.5)}
+.rtop .sp{flex:1}
+.rtop .rglass{width:40px;height:40px}
+.rplay{position:absolute;inset:0;z-index:2;display:grid;place-items:center;pointer-events:none;opacity:0;transition:opacity .15s}
+.reel.paused .rplay{opacity:1}
+.rplay span{width:84px;height:84px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.3);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.rplay svg{width:38px;height:38px;margin-left:5px}
+.rinfo,.rrail{position:absolute;bottom:calc(var(--nav-h) + var(--safe-b) + 34px);z-index:3;text-shadow:0 1px 4px rgba(0,0,0,.6)}
+.rinfo{left:14px;right:78px;font-size:14.5px}
+.rinfo .who{display:flex;align-items:center;gap:10px;font-weight:800;margin-bottom:8px}
+.rinfo .who a{color:#fff}
+.rinfo .cap{margin:0 0 10px;cursor:pointer;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.rinfo .cap.open{display:block}
+.reel .tag{color:#FFDC7C}
+.reel .mention{color:#fff}
+.rfollow{height:28px;padding:0 12px;border-radius:9px;border:1px solid rgba(255,255,255,.75);color:#fff;font-weight:700;font-size:13px;background:rgba(255,255,255,.12)}
+.raudio{display:inline-flex;align-items:center;gap:7px;max-width:100%;padding:5px 12px;border-radius:14px;font-size:12.5px;font-weight:600;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.raudio svg{width:15px;height:15px}
+.rrail{right:10px;display:flex;flex-direction:column;align-items:center;gap:13px;font-size:12.5px;font-weight:700}
+.rrail button{display:flex;flex-direction:column;align-items:center;gap:4px;color:#fff}
+.rrail .rglass{width:46px;height:46px}
+.rrail .liked .rglass{color:var(--like);background:rgba(255,255,255,.26)}
+.rviews{display:flex;align-items:center;gap:4px;font-weight:600;opacity:.9}
+.rviews svg{width:15px;height:15px}
+.rprog{position:absolute;left:0;right:0;bottom:0;height:3px;z-index:4;background:rgba(255,255,255,.22)}
+.rprog b{display:block;height:100%;width:0;background:var(--ring)}
+.reel.paused .rmedia svg *,.reel:not(.active) .rmedia svg *{animation-play-state:paused!important}
+@media (max-width:959px){
+  body.reels-mode .nav{background:rgba(15,32,39,.5)}
+  body.reels-mode .nav a{color:rgba(255,255,255,.75)}
+  body.reels-mode .nav a.on{color:#fff}
+}
+@media (min-width:960px){
+  .rinfo,.rrail{bottom:26px}
+  .reel{border-radius:0}
+}
+@keyframes rs-x{from{transform:translateX(var(--a,0))}to{transform:translateX(var(--b,0))}}
+@keyframes rs-y{from{transform:translateY(var(--a,0))}to{transform:translateY(var(--b,0))}}
+@keyframes rs-fly{from{transform:translate(0,0);opacity:.25}to{transform:translate(var(--a,0),var(--b,0));opacity:1}}
+@keyframes rs-rot{from{transform:rotate(var(--a,0deg))}to{transform:rotate(var(--b,0deg))}}
+@keyframes rs-sc{from{transform:scale(1)}to{transform:scale(var(--b,1.1))}}
+@keyframes rs-tw{50%{opacity:.15}}
+@keyframes rs-steam{0%{transform:translateY(0);opacity:0}25%{opacity:.75}100%{transform:translateY(-150px);opacity:0}}
+/* reel grids, rows and the comment sheet */
+.rgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}
+.rgrid a,.rrow a{position:relative;aspect-ratio:9/16;overflow:hidden;background:var(--glass);color:#fff}
+.rgrid img,.rrow img{width:100%;height:100%;object-fit:cover}
+.rv{position:absolute;left:8px;bottom:8px;display:flex;align-items:center;gap:4px;font-size:12.5px;font-weight:700;text-shadow:0 1px 4px rgba(0,0,0,.7)}
+.rv svg{width:13px;height:13px}
+.rrow{display:flex;gap:10px;overflow-x:auto;padding:0 16px 6px;scrollbar-width:none}
+.rrow::-webkit-scrollbar{display:none}
+  play: '<path d="M7 4.5v15a1 1 0 0 0 1.5.86l13-7.5a1 1 0 0 0 0-1.72l-13-7.5A1 1 0 0 0 7 4.5z"/>',
+  vol: '<path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/>',
+  mute: '<path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="m16 9.5 5 5M21 9.5l-5 5"/>',
+  music: '<path d="M9 18V5.5l11-2V16"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/>',
+  eye: '<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+.rrow a{flex:0 0 118px;border-radius:16px;border:1px solid var(--glass-line)}
+.rrow a::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 55%,rgba(0,0,0,.6))}
+.rrow b{position:absolute;left:8px;right:8px;top:8px;z-index:1;font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-shadow:0 1px 4px rgba(0,0,0,.7)}
+.rrow .rv{z-index:1}
+.rc-list{max-height:46dvh;overflow:auto}
+.rc-form .emojis{padding:8px 18px}
+.rc-form .post-it{color:var(--blue-2);font-weight:800;padding:0 6px}
+.rprev{position:relative;width:min(100%,300px);aspect-ratio:9/16;margin:0 auto;border-radius:20px;overflow:hidden;background:#000;border:1px solid var(--glass-line)}
+.rprev video{width:100%;height:100%;object-fit:cover;display:block}
+.rprev .rover{font-size:18px}
+.filters button:not(:has(img))::before{content:"";display:block;width:74px;height:74px;border-radius:12px;margin-bottom:5px;background:var(--ring)}
+.create-choice{display:grid;gap:14px}
+@media (min-width:640px){ .create-choice{grid-template-columns:1fr 1fr} }
 </style>
 </head>
 <body>
@@ -588,7 +670,7 @@ const P = {
   camera: '<path d="M3 8a2 2 0 0 1 2-2h2l2-2h6l2 2h2a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><circle cx="12" cy="13" r="4"/>',
   hash: '<path d="M5 9h15M4 15h15M10 3 8 21M16 3l-2 18"/>',
 };
-const FILLED = { heart: '<path d="M12 20.5s-7.5-4.6-9.3-9.4C1.4 7.6 3.6 4 7.2 4c2 0 3.5 1.1 4.8 2.8C13.3 5.1 14.8 4 16.8 4c3.6 0 5.8 3.6 4.5 7.1-1.8 4.8-9.3 9.4-9.3 9.4z"/>', bookmark: P.bookmark, home: P.homeF };
+const FILLED = { heart: '<path d="M12 20.5s-7.5-4.6-9.3-9.4C1.4 7.6 3.6 4 7.2 4c2 0 3.5 1.1 4.8 2.8C13.3 5.1 14.8 4 16.8 4c3.6 0 5.8 3.6 4.5 7.1-1.8 4.8-9.3 9.4-9.3 9.4z"/>', bookmark: P.bookmark, home: P.homeF, play: '<path d="M7 4.5v15a1 1 0 0 0 1.5.86l13-7.5a1 1 0 0 0 0-1.72l-13-7.5A1 1 0 0 0 7 4.5z"/>' };
 const ico = (n, filled, extra = "") => `<svg class="ico${filled ? " fill" : ""}" viewBox="0 0 24 24" aria-hidden="true" ${extra}>${filled ? FILLED[n] : P[n]}</svg>`;
 
 /* ------------------------------------------------------------ storage */
@@ -1054,7 +1136,7 @@ function postMenu(p, after) {
     (e) => {
       const b = e.target.closest("[data-a]"); if (!b) return;
       const act = b.dataset.a; closeSheet();
-      if (act === "del") confirmSheet("Delete this post?", "This can't be undone.", "Delete", () => { deletePost(p); toast("Post deleted"); after ? after() : route(); });
+      if (act === "del") confirmSheet(p.kind === "reel" ? "Delete this reel?" : "Delete this post?", "This can't be undone.", "Delete", () => { p.kind === "reel" ? deleteReel(p) : deletePost(p); toast(p.kind === "reel" ? "Reel deleted" : "Post deleted"); after ? after() : route(); });
       if (act === "link") { navigator.clipboard?.writeText(location.href.split("#")[0] + "#/p/" + p.id).then(() => toast("Link copied"), () => toast("Couldn't copy")); }
       if (act === "report") reportSheet("post", p.id);
       if (act === "block") confirmSheet(`Block @${a.username}?`, "They won't be able to see your profile or posts, and you won't see theirs.", "Block", () => { block(a); toast(`@${a.username} blocked`); route(); });
@@ -1205,6 +1287,7 @@ function viewHome() {
 }
 
 function viewPost(id) {
+  if (S.reels[id]) return viewReels(id);
   const p = S.posts[id];
   const a = p && userOf(p.userId);
   if (!p || !a || isBlocked(me, a) || !canSee(me, a)) {
@@ -1241,10 +1324,10 @@ function viewProfile(name) {
   const self = u.id === me.id, blocked = me.blocked.includes(u.id), theyBlocked = u.blocked.includes(me.id);
   const posts = postsOf(u.id), see = canSee(me, u) && !blocked && !theyBlocked;
   const [fl, flc] = followLabel(u);
-  const tabs = self ? [["grid", "grid", "Posts"], ["saved", "bookmark", "Saved"]] : [["grid", "grid", "Posts"]];
+  const tabs = self ? [["grid", "grid", "Posts"], ["reels", "reels", "Reels"], ["saved", "bookmark", "Saved"]] : [["grid", "grid", "Posts"], ["reels", "reels", "Reels"]];
   if (!self && profTab === "saved") profTab = "grid";
-  let gridPosts = profTab === "saved" ? me.saved.map(id => S.posts[id]).filter(p => p && canSee(me, userOf(p.userId))) : posts;
-  const grid = list => list.length ? `<div class="grid">${list.map(p => `<a href="#/p/${p.id}" aria-label="Post by ${esc(userOf(p.userId).username)}">${img(p.images[0], "", "")}${p.images.length > 1 ? `<svg class="multi ico" viewBox="0 0 24 24">${P.multi}</svg>` : ""}<span class="ov"><span>${ico("heart", true)} ${fmt(likeCount(p))}</span><span>${ico("comment", false)} ${p.comments.length}</span></span></a>`).join("")}</div>`
+  let gridPosts = profTab === "saved" ? me.saved.map(itemOf).filter(p => p && canSee(me, userOf(p.userId))) : posts;
+  const grid = list => list.length ? `<div class="grid">${list.map(p => `<a href="#/p/${p.id}" aria-label="Post by ${esc(userOf(p.userId).username)}">${img(coverOf(p), "", "")}${p.kind === "reel" ? `<svg class="multi ico" viewBox="0 0 24 24">${P.reels}</svg>` : ""}${p.images?.length > 1 ? `<svg class="multi ico" viewBox="0 0 24 24">${P.multi}</svg>` : ""}<span class="ov"><span>${ico("heart", true)} ${fmt(likeCount(p))}</span><span>${ico("comment", false)} ${p.comments.length}</span></span></a>`).join("")}</div>`
     : `<div class="empty"><div class="big">${ico(profTab === "saved" ? "bookmark" : "camera")}</div><h3>${profTab === "saved" ? "Nothing saved yet" : self ? "Share your first photo" : "No posts yet"}</h3>${profTab === "saved" ? "<p>Tap the bookmark on any post to keep it here. Only you can see what you've saved.</p>" : self ? `<p>Photos you share will appear on your profile.</p><p><a class="btn" href="#/create">Share a photo</a></p>` : ""}</div>`;
   const v = shell("profile" + (self ? "" : "-other"), backTop(`${esc(u.username)}${u.private ? ` <svg class="ico" style="width:15px;height:15px;vertical-align:-2px" viewBox="0 0 24 24">${P.lock}</svg>` : ""}`, self ? `<a class="iconbtn" href="#/settings" aria-label="Settings">${ico("gear")}</a>` : `<button class="iconbtn" data-pm aria-label="More">${ico("more")}</button>`), `
     <section class="prof">
@@ -1268,7 +1351,7 @@ function viewProfile(name) {
     </section>
     ${blocked ? `<div class="private-note"><b>You blocked this account</b><p>Unblock to see their posts.</p></div>`
       : !see ? `<div class="private-note"><div class="empty" style="padding:10px"><div class="big">${ico("lock")}</div><h3>This account is private</h3><p>Follow this account to see their photos.</p></div></div>`
-      : `<div class="ptabs" role="tablist">${tabs.map(([k, i, l]) => `<button role="tab" data-tab="${k}" class="${profTab === k ? "on" : ""}" aria-label="${l}" aria-selected="${profTab === k}">${ico(i)}</button>`).join("")}</div>${grid(gridPosts)}`}`);
+      : `<div class="ptabs" role="tablist">${tabs.map(([k, i, l]) => `<button role="tab" data-tab="${k}" class="${profTab === k ? "on" : ""}" aria-label="${l}" aria-selected="${profTab === k}">${ico(i)}</button>`).join("")}</div>${profTab === "reels" ? reelGrid(reelsOf(u.id)) : grid(gridPosts)}`}`);
   v.addEventListener("click", e => {
     const t = e.target.closest("[data-tab]"); if (t) { profTab = t.dataset.tab; viewProfile(name); }
     const l = e.target.closest("[data-list]"); if (l) peopleSheet(l.dataset.list === "followers" ? "Followers" : "Following", u[l.dataset.list]);
@@ -1308,6 +1391,7 @@ function viewExplore() {
         <div class="section-h"><h2>Trending hashtags</h2></div>
         <div class="hscroll">${trendingTags().map(t => `<a class="chip ${tc(t)} ${me.tags.includes(t) ? "on" : ""}" href="#/t/${encodeURIComponent(t)}">#${esc(t)} <small>${tagPostCount(t)}</small></a>`).join("")}</div>
         ${creators.length ? `<div class="section-h"><h2>Popular creators</h2></div><div class="creators">${creators.map(u => `<a class="creator" href="#/u/${esc(u.username)}">${av(u, 64, true)}<b>${esc(u.username)}</b><small>${plural(u.followers.length, "follower")}</small><span class="btn sm" data-f="${u.id}" style="width:100%">Follow</span></a>`).join("")}</div>` : ""}
+        ${reelsRow()}
         <div class="section-h"><h2>Trending posts</h2></div>
         <div class="xgrid">${pool.map((p, i) => `<a href="#/p/${p.id}" class="${i % 10 === 2 ? "tall" : ""}" aria-label="Post by ${esc(userOf(p.userId).username)}">${img(p.images[0], "", "")}</a>`).join("")}</div>`;
     }
@@ -1339,16 +1423,24 @@ const FILTERS = [
 ];
 let draft = null; // { items:[{url, w, h, filter}], cur, caption }
 function viewCreate() {
+  if (draftReel) return viewCreateReel();
   if (!draft || !draft.items.length) {
     const v = shell("create", `<div class="title">New post</div>`, `
-      <div class="create"><label class="drop">
-        <span class="big">${ico("image")}</span><h2>Share your world</h2>
+      <div class="create"><div class="create-choice"><label class="drop">
+        <span class="big">${ico("image")}</span><h2>Photo post</h2>
         <span class="muted">Choose up to 10 photos from your device.</span>
         <span class="btn">Choose photos</span>
         <input type="file" accept="image/*" multiple class="sr" id="file">
       </label>
-      <p class="dim" style="text-align:center;font-size:13px;margin-top:14px">Photos stay on this device in this early version.</p></div>`);
+      <label class="drop">
+        <span class="big">${ico("reels")}</span><h2>Reel</h2>
+        <span class="muted">A vertical video, up to ${REEL_MAX_S} seconds.</span>
+        <span class="btn">Choose a video</span>
+        <input type="file" accept="video/*" class="sr" id="rfile">
+      </label></div>
+      <p class="dim" style="text-align:center;font-size:13px;margin-top:14px">Photos and videos stay on this device in this early version.</p></div>`);
     $("#file", v).addEventListener("change", e => loadFiles(e.target.files));
+    $("#rfile", v).addEventListener("change", e => loadReelFile(e.target.files[0]));
     return;
   }
   const it = draft.items[draft.cur];
@@ -1428,8 +1520,8 @@ function viewActivity() {
   const text = n => ({ like: "liked your photo.", comment: `commented: ${esc(n.text || "")}`, mention: `mentioned you: ${esc(n.text || "")}`, follow: "started following you.", request: "wants to follow you.", accepted: "accepted your follow request.", reaction: `reacted ${esc(n.text || "")} to your moment.` }[n.type] || "");
   const v = shell("activity", backTop("Notifications"), `
     ${reqs.length ? `<div class="section-h"><h2>Follow requests</h2></div>${reqs.map(u => `<div class="nt">${av(u, 44)}<div class="t"><b><a href="#/u/${esc(u.username)}">${esc(u.username)}</a></b><br><span class="dim">${esc(u.name)}</span></div><button class="btn sm" data-acc="${u.id}">Confirm</button><button class="btn sm ghost" data-dec="${u.id}">Delete</button></div>`).join("")}` : ""}
-    ${mine.length ? mine.filter(n => n.type !== "request").map(n => { const u = S.users[n.from], p = n.post && S.posts[n.post];
-      return `<div class="nt ${n.read ? "" : "unread"}"><a href="#/u/${esc(u.username)}">${av(u, 44)}</a><div class="t"><b><a href="#/u/${esc(u.username)}">${esc(u.username)}</a></b> ${text(n)} <time>${ago(n.at)}</time></div>${p ? `<a href="#/p/${p.id}">${img(p.images[0], "th", "")}</a>` : n.type === "follow" && !me.following.includes(u.id) ? `<button class="btn sm" data-fb="${u.id}">Follow back</button>` : ""}</div>`; }).join("")
+    ${mine.length ? mine.filter(n => n.type !== "request").map(n => { const u = S.users[n.from], p = n.post && itemOf(n.post);
+      return `<div class="nt ${n.read ? "" : "unread"}"><a href="#/u/${esc(u.username)}">${av(u, 44)}</a><div class="t"><b><a href="#/u/${esc(u.username)}">${esc(u.username)}</a></b> ${text(n)} <time>${ago(n.at)}</time></div>${p ? `<a href="#/p/${p.id}">${img(coverOf(p), "th", "")}</a>` : n.type === "follow" && !me.following.includes(u.id) ? `<button class="btn sm" data-fb="${u.id}">Follow back</button>` : ""}</div>`; }).join("")
       : !reqs.length ? `<div class="empty"><div class="big">${ico("heart")}</div><h3>Activity on your posts</h3><p>When people like or comment on your posts, or follow you, you'll see it here.</p></div>` : ""}`);
   v.addEventListener("click", e => {
     const a = e.target.closest("[data-acc]"), d = e.target.closest("[data-dec]"), fb = e.target.closest("[data-fb]");
@@ -1440,6 +1532,315 @@ function viewActivity() {
   hydrate(v);
   // mark as read once seen
   mine.forEach(n => n.read = true); save();
+}
+
+/* ------------------------------------------------------------ reels
+   Vertical short videos. A reel is { id, kind:"reel", userId, caption, tags, likes, comments, at, cover, ... } with either
+     video: "vid:<id>"   a clip the person added (kept in IndexedDB), plus filter and overlay text
+     scene: "<theme>:<seed>"  an animated scene drawn by the app (sample creators)                                   */
+const itemOf = id => S.posts[id] || S.reels[id];
+const coverOf = it => it.kind === "reel" ? it.cover : it.images[0];
+const reelsOf = id => Object.values(S.reels).filter(r => r.userId === id).sort((a, b) => b.at - a.at);
+const visibleReels = () => Object.values(S.reels).filter(r => { const a = userOf(r.userId); return a && !isBlocked(me, a) && canSee(me, a); });
+const SCENE_MS = 12000, REEL_MAX_S = 90, REEL_MAX_MB = 100;
+
+function seedReels() {
+  const out = {}, pr = rng("reels"), seeds = Object.values(S.users).filter(u => u.seed);
+  const caps = {
+    sunset: "Ten seconds of the sky changing its mind 🌅 #sunset #goldenhour #timelapse",
+    arch: "Light moving through the arches all afternoon #architecture #design #minimal",
+    city: "The city, blinking back at you ✨ #citylights #nightphotography #urban",
+    coffee: "Sound on for the pour (in your head) ☕ #coffee #latteart #morning",
+    forest: "Fireflies came out right on time 🌲 #forest #nature #hiking",
+    abstract: "Colour study, but it moves #digitalart #design #colour",
+    ocean: "Low tide, slow tide 🌊 #ocean #beach #calm",
+    aurora: "She danced for exactly four minutes 💚 #aurora #northernlights #nightsky",
+    desert: "Dunes for days #desert #travel #goldenhour",
+  };
+  const says = ["I could watch this all day", "The colours 😍", "Okay this is hypnotic", "Looping this forever", "How is this real 🔥", "So calming", "Saved. Instantly."];
+  seeds.forEach((u, i) => {
+    const theme = u.themes[0], others = seeds.map(x => x.id).filter(x => x !== u.id), at = now() - (i * 5 + pr() * 6 + 1) * H;
+    const r = { id: uid(), kind: "reel", userId: u.id, scene: `${theme}:${u.username}`, cover: `art:${theme}:reel${u.username}`, caption: caps[theme] || "", tags: extractTags(caps[theme] || ""),
+      likes: others.filter(() => pr() < .5), comments: Array.from({ length: 1 + Math.floor(pr() * 3) }, (_, c) => ({ id: uid(), userId: others[Math.floor(pr() * others.length)], text: says[Math.floor(pr() * says.length)], at: at + (now() - at) * (c + 1) / 5, likes: [] })),
+      at, demoLikes: 300 + Math.floor(pr() * 9000), views: 2000 + Math.floor(pr() * 90000) };
+    out[r.id] = r;
+  });
+  return out;
+}
+
+/* Animated scenes for the sample reels: SVG, moved by the rs-* keyframes in the stylesheet. */
+function reelScene(theme, seed) {
+  const r = rng("reel" + theme + seed), R = (a, b) => a + r() * (b - a), W = 540, Hh = 960, g = "g" + hashStr(theme + seed);
+  const A = (name, dur, vars = "", more = "linear infinite", origin = "center") => `style="${vars}animation:${name} ${dur.toFixed(1)}s ${more};transform-box:fill-box;transform-origin:${origin}"`;
+  const grad = (id, stops) => `<linearGradient id="${g}${id}" x1="0" y1="0" x2="0" y2="1">${stops.map((c, i) => `<stop offset="${i / (stops.length - 1)}" stop-color="${c}"/>`).join("")}</linearGradient>`;
+  const ridge = (base, amp, n) => { let d = `M0 ${Hh}L0 ${base}`; for (let i = 1; i <= n; i++) d += `L${(W / n) * i} ${base - R(0, amp)}`; return d + `L${W} ${Hh}Z`; };
+  const clouds = (n, y0, y1, fill) => Array.from({ length: n }, () => { const y = R(y0, y1), d = R(26, 52); return `<g ${A("rs-x", d, `--a:-260px;--b:${W + 80}px;`, `linear ${(-R(0, d)).toFixed(1)}s infinite`)}><ellipse cx="0" cy="${y}" rx="${R(60, 110)}" ry="${R(14, 24)}" fill="${fill}"/><ellipse cx="54" cy="${y - 12}" rx="${R(40, 70)}" ry="18" fill="${fill}"/></g>`; }).join("");
+  const stars = (n, maxY) => Array.from({ length: n }, () => `<circle cx="${R(0, W)}" cy="${R(0, maxY)}" r="${R(1, 2.8)}" fill="#fff" ${A("rs-tw", R(2, 5), "", `ease-in-out ${(-R(0, 5)).toFixed(1)}s infinite`)}/>`).join("");
+  const birds = (n, y0, y1, stroke) => Array.from({ length: n }, () => { const d = R(14, 26); return `<g ${A("rs-x", d, `--a:-60px;--b:${W + 60}px;`, `linear ${(-R(0, d)).toFixed(1)}s infinite`)}><path d="M0 ${R(y0, y1)}q8 -8 16 0q8 -8 16 0" stroke="${stroke}" stroke-width="3" fill="none" stroke-linecap="round"/></g>`; }).join("");
+  let defs = "", body = "";
+  switch (theme) {
+    case "sunset":
+      defs = grad("s", ["#2B2350", "#B43A6B", "#FF8A4F", "#FFD27A"]);
+      body = `<rect width="${W}" height="${Hh}" fill="url(#${g}s)"/><circle cx="270" cy="600" r="96" fill="#FFF1C9" ${A("rs-y", 10, "--a:110px;--b:-120px;", "ease-in-out infinite alternate")}/>${clouds(4, 150, 430, "rgba(255,255,255,.3)")}${birds(3, 220, 380, "#2B2350")}` +
+        [0, 1, 2].map(i => `<path d="${ridge(640 + i * 105, 200 - i * 45, 5 + i * 2)}" fill="hsl(265 ${40 - i * 8}% ${26 - i * 7}%)"/>`).join("");
+      break;
+    case "ocean": {
+      defs = grad("s", ["#7FC8FF", "#CBE8FF", "#FFE9C7"]) + grad("w", ["#1F6FD1", "#0A2C66"]);
+      let wave = ""; for (let i = 0; i < 10; i++) wave += " q33.75 -9 67.5 0 q33.75 9 67.5 0";
+      body = `<rect width="${W}" height="${Hh}" fill="url(#${g}s)"/><circle cx="${R(120, 420)}" cy="260" r="64" fill="#FFF6D8" ${A("rs-sc", 4, "--b:1.06;", "ease-in-out infinite alternate")}/>${clouds(3, 120, 380, "rgba(255,255,255,.75)")}<rect y="520" width="${W}" height="440" fill="url(#${g}w)"/>` +
+        `<g ${A("rs-rot", 3, "--a:-4deg;--b:4deg;", "ease-in-out infinite alternate", "50% 100%")}><path d="M236 532h76l-14 22h-48z" fill="#F4F1EA"/><path d="M272 452v78h-40z" fill="#FFAA67"/><path d="M278 468v62h30z" fill="#fff"/></g>` +
+        Array.from({ length: 9 }, (_, i) => `<path d="M-270 ${560 + i * 46}${wave}" stroke="rgba(255,255,255,${(0.14 + i * 0.03).toFixed(2)})" stroke-width="${3 + i}" fill="none" ${A("rs-x", R(3, 6), "--a:0px;--b:-135px;")}/>`).join("");
+      break; }
+    case "city": {
+      defs = grad("s", ["#050B24", "#1A2E6B", "#4B3C8F"]);
+      body = `<rect width="${W}" height="${Hh}" fill="url(#${g}s)"/>${stars(55, 520)}<circle cx="400" cy="170" r="50" fill="#F4F1FF" ${A("rs-y", 14, "--a:-14px;--b:20px;", "ease-in-out infinite alternate")}/>` +
+        `<circle cy="${R(110, 220)}" r="4" fill="#FF6B5E" ${A("rs-x", 18, `--a:-20px;--b:${W + 20}px;`)}/>`;
+      let x = -10;
+      while (x < W) {
+        const w = R(70, 130), h = R(260, 640), y = Hh - h;
+        body += `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="hsl(228 45% ${R(10, 22)}%)"/>`;
+        for (let wy = y + 22; wy < Hh - 30; wy += 32) for (let wx = x + 12; wx < x + w - 16; wx += 24) if (r() < .42) body += `<rect x="${wx}" y="${wy}" width="11" height="15" fill="hsl(${R(35, 55)} 100% ${R(65, 80)}%)" ${r() < .35 ? A("rs-tw", R(3, 8), "", `steps(1) ${(-R(0, 8)).toFixed(1)}s infinite`) : `opacity="${R(.5, 1).toFixed(2)}"`}/>`;
+        x += w + R(3, 12);
+      }
+      break; }
+    case "forest":
+      defs = grad("s", ["#DFF3E8", "#9FD4B8", "#2E6B54"]);
+      body = `<rect width="${W}" height="${Hh}" fill="url(#${g}s)"/>`;
+      for (let layer = 0; layer < 4; layer++) for (let i = 0; i < 8; i++) {
+        const cx = R(-30, W + 30), base = 600 + layer * 120, h = R(240, 400) + layer * 40, w = h * .42;
+        body += `<path d="M${cx} ${base - h}L${cx + w / 2} ${base}L${cx - w / 2} ${base}Z" fill="hsl(${150 + layer * 4} ${35 + layer * 6}% ${46 - layer * 10}%)" ${A("rs-rot", R(3, 6), "--a:-1.4deg;--b:1.4deg;", "ease-in-out infinite alternate", "50% 100%")}/>`;
+      }
+      body += `<rect y="900" width="${W}" height="60" fill="#14382B"/>` + Array.from({ length: 16 }, () => `<circle cx="${R(20, W - 20)}" cy="${R(420, 900)}" r="${R(3, 5)}" fill="#FFE98A" ${A("rs-fly", R(4, 9), `--a:${R(-40, 40).toFixed(0)}px;--b:${R(-70, -20).toFixed(0)}px;`, `ease-in-out ${(-R(0, 9)).toFixed(1)}s infinite alternate`)}/>`).join("");
+      break;
+    case "aurora":
+      defs = grad("s", ["#020818", "#06204A", "#0B3A5C"]);
+      body = `<rect width="${W}" height="${Hh}" fill="url(#${g}s)"/>${stars(70, 640)}` +
+        Array.from({ length: 5 }, (_, i) => `<path d="M-80 ${R(240, 460)} C 120 ${R(60, 260)}, 360 ${R(360, 600)}, 640 ${R(140, 360)}" stroke="hsl(${R(140, 185)} 90% 60%)" stroke-opacity="${(0.14 + i * 0.05).toFixed(2)}" stroke-width="${R(40, 120)}" stroke-linecap="round" fill="none" ${A("rs-y", R(5, 9), `--a:${R(-50, -10).toFixed(0)}px;--b:${R(20, 70).toFixed(0)}px;`, "ease-in-out infinite alternate")}/>`).join("") +
+        `<path d="${ridge(800, 180, 7)}" fill="#010510"/>`;
+      break;
+    case "desert":
+      defs = grad("s", ["#FFD9A8", "#FFC38A", "#F09A5E"]);
+      body = `<rect width="${W}" height="${Hh}" fill="url(#${g}s)"/><circle cx="${R(140, 400)}" cy="280" r="84" fill="#FFF3D6" ${A("rs-sc", 3.5, "--b:1.08;", "ease-in-out infinite alternate")}/>${clouds(2, 120, 300, "rgba(255,255,255,.5)")}${birds(3, 200, 420, "#8A4B2A")}` +
+        [0, 1, 2, 3].map(i => `<path d="M0 ${560 + i * 100} C ${R(100, 200)} ${R(440, 510) + i * 100}, ${R(300, 400)} ${R(640, 700) + i * 100}, ${W} ${R(500, 580) + i * 100} L${W} ${Hh} L0 ${Hh}Z" fill="hsl(${24 - i * 4} ${70 - i * 6}% ${62 - i * 9}%)"/>`).join("");
+      break;
+    case "coffee": {
+      defs = `<radialGradient id="${g}c"><stop offset="0" stop-color="#C98B55"/><stop offset=".7" stop-color="#6B3A1E"/><stop offset="1" stop-color="#3B1D0C"/></radialGradient>`;
+      const cx = 270, cy = 560;
+      body = `<rect width="${W}" height="${Hh}" fill="hsl(${R(20, 40)} 30% 84%)"/>` +
+        Array.from({ length: 6 }, () => `<ellipse cx="${R(40, 500)}" cy="${R(60, 900)}" rx="16" ry="11" fill="#5A2E14" transform="rotate(${R(0, 180).toFixed(0)})" opacity=".8"/>`).join("") +
+        `<circle cx="${cx + 12}" cy="${cy + 18}" r="226" fill="rgba(0,0,0,.12)"/><circle cx="${cx}" cy="${cy}" r="220" fill="#FBFAF7"/><rect x="${cx + 200}" y="${cy - 26}" width="110" height="52" rx="26" fill="#FBFAF7"/><circle cx="${cx}" cy="${cy}" r="150" fill="#EEE9E1"/><circle cx="${cx}" cy="${cy}" r="134" fill="url(#${g}c)"/>` +
+        `<path d="M${cx} ${cy + 56} C ${cx - 110} ${cy - 16}, ${cx - 48} ${cy - 96}, ${cx} ${cy - 40} C ${cx + 48} ${cy - 96}, ${cx + 110} ${cy - 16}, ${cx} ${cy + 56}Z" fill="#F6E7D2" opacity=".92" ${A("rs-sc", 1.6, "--b:1.08;", "ease-in-out infinite alternate")}/>` +
+        Array.from({ length: 5 }, (_, i) => `<path d="M${cx - 80 + i * 40} ${cy - 150} q-22 -40 0 -80 q22 -40 0 -80" stroke="rgba(255,255,255,.75)" stroke-width="12" stroke-linecap="round" fill="none" ${A("rs-steam", 4.5, "", `ease-out ${(-i * 0.9).toFixed(1)}s infinite`)}/>`).join("");
+      break; }
+    case "arch": {
+      const h = R(0, 360), aw = 200, gap = 46;
+      body = `<rect width="${W}" height="${Hh}" fill="hsl(${h} 45% 82%)"/><circle cy="300" r="70" fill="hsl(${h + 30} 90% 92%)" ${A("rs-x", 22, `--a:-90px;--b:${W + 90}px;`)}/>${birds(2, 140, 260, `hsl(${h} 30% 40%)`)}`;
+      for (let i = 0; i < 2; i++) { const x = gap + i * (aw + gap); body += `<path d="M${x} 960 V 470 a ${aw / 2} ${aw / 2} 0 0 1 ${aw} 0 V 960Z" fill="hsl(${h} 40% ${60 + i * 5}%)"/><path d="M${x + 26} 960 V 484 a ${aw / 2 - 26} ${aw / 2 - 26} 0 0 1 ${aw - 52} 0 V 960Z" fill="hsl(${h + 20} 60% 92%)" opacity=".5"/>`; }
+      body += `<rect y="880" width="${W}" height="80" fill="hsl(${h} 30% 50%)"/><rect x="-200" y="880" width="200" height="80" fill="rgba(255,255,255,.18)" ${A("rs-x", 22, `--a:0px;--b:${W + 200}px;`)}/>`;
+      break; }
+    default: {
+      const hue = R(0, 360);
+      body = `<rect width="${W}" height="${Hh}" fill="hsl(${hue} 60% 12%)"/>` +
+        Array.from({ length: 8 }, () => { const rad = R(90, 210); return `<g ${A("rs-x", R(7, 15), `--a:${R(-160, -40).toFixed(0)}px;--b:${R(40, 160).toFixed(0)}px;`, "ease-in-out infinite alternate")}><circle cx="${R(60, 480)}" cy="${R(100, 860)}" r="${rad}" fill="hsl(${(hue + R(-70, 70) + 360) % 360} 90% ${R(48, 64)}%)" opacity=".55" ${A("rs-y", R(6, 13), `--a:${R(-140, -30).toFixed(0)}px;--b:${R(30, 140).toFixed(0)}px;`, "ease-in-out infinite alternate")}/></g>`; }).join("") +
+        Array.from({ length: 3 }, () => `<circle cx="${R(100, 440)}" cy="${R(160, 800)}" r="${R(40, 120)}" fill="none" stroke="rgba(255,255,255,.6)" stroke-width="3" ${A("rs-sc", R(3, 6), "--b:1.25;", "ease-in-out infinite alternate")}/>`).join("");
+    }
+  }
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${Hh}" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs>${defs}</defs>${body}</svg>`;
+}
+
+const vidUrls = new Map();
+async function videoUrl(ref) {
+  if (vidUrls.has(ref)) return vidUrls.get(ref);
+  const blob = await store.get(ref); if (!blob) return "";
+  const url = URL.createObjectURL(blob); vidUrls.set(ref, url); return url;
+}
+function deleteReel(r) {
+  delete S.reels[r.id];
+  for (const u of Object.values(S.users)) u.saved = u.saved.filter(x => x !== r.id);
+  S.notifs = S.notifs.filter(n => n.post !== r.id);
+  if (r.video) { store.del(r.video); const u = vidUrls.get(r.video); if (u) { URL.revokeObjectURL(u); vidUrls.delete(r.video); } }
+  if (r.cover?.startsWith("img:")) store.del(r.cover);
+  save();
+}
+
+let reelsMuted = true;
+function reelHtml(r) {
+  const a = userOf(r.userId), liked = r.likes.includes(me.id), saved = me.saved.includes(r.id);
+  return `<section class="reel" data-reel="${r.id}" aria-label="Reel by ${esc(a.username)}">
+    <div class="rmedia"${r.filter && r.filter !== "none" ? ` style="filter:${esc(r.filter)}"` : ""}>${img(r.cover, "", "")}</div>
+    <div class="rshade"></div>
+    ${r.overlay ? `<div class="rover">${esc(r.overlay)}</div>` : ""}
+    <button class="rtap" data-r="tap" aria-label="Pause or play"></button>
+    <div class="rplay"><span>${ico("play", true)}</span></div>
+    <div class="rtop"><span>Reels</span><span class="sp"></span>${r.video ? `<button class="rglass" data-r="mute" aria-label="Sound on or off">${ico(reelsMuted ? "mute" : "vol")}</button>` : ""}<a class="rglass" href="#/create" aria-label="Make a reel" style="margin-left:8px">${ico("camera")}</a></div>
+    <div class="rinfo">
+      <div class="who"><a href="#/u/${esc(a.username)}">${av(a, 36, true)}</a><a href="#/u/${esc(a.username)}">${esc(a.username)}</a>${a.id !== me.id && !me.following.includes(a.id) ? `<button class="rfollow" data-r="follow">${followLabel(a)[0]}</button>` : ""}</div>
+      ${r.caption ? `<p class="cap" data-r="cap">${richText(r.caption)}</p>` : ""}
+      <span class="raudio">${ico("music")} ${r.video ? "Original audio" : "Animated scene"} · ${esc(a.username)}</span>
+    </div>
+    <div class="rrail">
+      <button data-r="like" class="${liked ? "liked" : ""}" aria-label="${liked ? "Unlike" : "Like"}" aria-pressed="${liked}"><span class="rglass">${ico("heart", liked)}</span><span data-n="likes">${fmt(likeCount(r))}</span></button>
+      <button data-r="comment" aria-label="Comments"><span class="rglass">${ico("comment")}</span><span data-n="comments">${fmt(r.comments.length)}</span></button>
+      <button data-r="share" aria-label="Share"><span class="rglass">${ico("send")}</span><span>Share</span></button>
+      <button data-r="save" aria-label="${saved ? "Remove from saved" : "Save"}" aria-pressed="${saved}"><span class="rglass">${ico("bookmark", saved)}</span><span>${saved ? "Saved" : "Save"}</span></button>
+      <button data-r="menu" aria-label="More options"><span class="rglass">${ico("more")}</span></button>
+      <span class="rviews">${ico("eye")} ${fmt(r.views || 0)}</span>
+    </div>
+    <div class="rprog"><b></b></div>
+  </section>`;
+}
+
+function viewReels(startId) {
+  let list = visibleReels().sort((a, b) => score(b) - score(a));
+  const first = startId && S.reels[startId];
+  if (first && list.includes(first)) list = [first, ...list.filter(r => r !== first)];
+  const v = shell("reels", "", `<div class="reels" id="reels">${list.length ? list.map(reelHtml).join("") : `<div class="empty" style="color:#fff;padding-top:30dvh"><h3 style="color:#fff">No reels yet</h3><p><a class="btn" href="#/create">Make the first one</a></p></div>`}</div>`);
+  document.body.classList.add("reels-mode");
+  const box = $("#reels", v);
+  const refresh = el => { const r = S.reels[el.dataset.reel]; if (!r) return;
+    const tmp = document.createElement("div"); tmp.innerHTML = reelHtml(r);
+    for (const sel of [".rrail", ".rinfo", ".rtop"]) el.querySelector(sel).replaceWith(tmp.querySelector(sel)); hydrate(el); };
+  async function mount(el) {
+    if (el.dataset.mounted) return; el.dataset.mounted = "1";
+    const r = S.reels[el.dataset.reel], m = $(".rmedia", el);
+    if (r.scene) { const [theme, seed] = r.scene.split(":"); m.innerHTML = reelScene(theme, seed); return; }
+    const url = await videoUrl(r.video); if (!url) return;
+    const vid = document.createElement("video");
+    vid.src = url; vid.loop = true; vid.muted = reelsMuted; vid.playsInline = true; vid.preload = "metadata"; vid.poster = srcFor(r.cover) || imgCache.get(r.cover) || "";
+    m.innerHTML = ""; m.appendChild(vid);
+    if (el.classList.contains("active") && !el.classList.contains("paused")) vid.play().catch(() => {});
+  }
+  function activate(el) {
+    if (el.classList.contains("active")) return;
+    $$(".reel.active", box).forEach(x => { x.classList.remove("active"); $("video", x)?.pause(); });
+    el.classList.add("active"); el.classList.remove("paused"); el._t = 0;
+    const vid = $("video", el); if (vid) { vid.currentTime = 0; vid.muted = reelsMuted; vid.play().catch(() => {}); }
+    const r = S.reels[el.dataset.reel]; if (r) { r.views = (r.views || 0) + 1; save(); }
+    history.replaceState(null, "", "#/reels/" + el.dataset.reel); route.last = "/reels/" + el.dataset.reel;
+  }
+  // one observer loads reels just before they scroll in, the other marks the one on screen as playing
+  const near = new IntersectionObserver(es => { for (const e of es) if (e.isIntersecting) mount(e.target); }, { root: box, rootMargin: "100% 0px" });
+  const io = new IntersectionObserver(es => { for (const e of es) if (e.intersectionRatio > .6) activate(e.target); }, { root: box, threshold: [.6] });
+  $$(".reel", box).forEach(el => { near.observe(el); io.observe(el); });
+  let last = performance.now();
+  requestAnimationFrame(function loop(ts) {
+    if (!document.body.contains(box)) { io.disconnect(); near.disconnect(); return; }
+    const act = $(".reel.active", box);
+    if (act) {
+      const vid = $("video", act); let p = 0;
+      if (vid) p = vid.duration ? vid.currentTime / vid.duration : 0;
+      else { if (!act.classList.contains("paused")) act._t = ((act._t || 0) + (ts - last)) % SCENE_MS; p = (act._t || 0) / SCENE_MS; }
+      $(".rprog b", act).style.width = (p * 100).toFixed(2) + "%";
+    }
+    last = ts; requestAnimationFrame(loop);
+  });
+  const likeIt = (el, r, force) => { toggleLike(r, force); refresh(el); earnBadges(); };
+  let tapT = 0;
+  box.addEventListener("click", e => {
+    const el = e.target.closest(".reel"); if (!el) return;
+    const r = S.reels[el.dataset.reel], act = e.target.closest("[data-r]")?.dataset.r; if (!r || !act) return;
+    if (act === "tap") {
+      if (tapT) { clearTimeout(tapT); tapT = 0; likeIt(el, r, true); const b = document.createElement("div"); b.className = "burst"; b.innerHTML = ico("heart", true); el.appendChild(b); setTimeout(() => b.remove(), 850); return; }
+      tapT = setTimeout(() => { tapT = 0; const paused = el.classList.toggle("paused"); const vid = $("video", el); if (vid) paused ? vid.pause() : vid.play().catch(() => {}); }, 240);
+    }
+    else if (act === "like") likeIt(el, r);
+    else if (act === "save") { toggleSave(r); refresh(el); }
+    else if (act === "share") share(r);
+    else if (act === "menu") postMenu(r);
+    else if (act === "follow") { follow(userOf(r.userId)); $$(".reel", box).forEach(refresh); }
+    else if (act === "cap") e.target.closest(".cap").classList.toggle("open");
+    else if (act === "comment") reelComments(r, () => refresh(el));
+    else if (act === "mute") { reelsMuted = !reelsMuted; $$("video", box).forEach(x => x.muted = reelsMuted); $$(".reel", box).forEach(refresh); }
+  });
+  box.addEventListener("keydown", e => { if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); box.scrollBy({ top: (e.key === "ArrowDown" ? 1 : -1) * box.clientHeight, behavior: "smooth" }); } });
+  box.tabIndex = 0;
+  hydrate(v);
+}
+
+function reelComments(r, onChange) {
+  const draw = () => {
+    const s = sheet(`<h3>${plural(r.comments.length, "comment")}</h3>
+      <div class="rc-list">${r.comments.length ? r.comments.map(c => { const cu = userOf(c.userId); if (!cu || isBlocked(me, cu)) return "";
+        return `<div class="cm"><a href="#/u/${esc(cu.username)}">${av(cu, 34)}</a><div class="body"><b>${esc(cu.username)}</b> ${richText(c.text)}<div class="meta"><span>${ago(c.at)}</span>${c.userId === me.id || r.userId === me.id ? `<button data-del="${c.id}">Delete</button>` : `<button data-rep="${c.id}">Report</button>`}</div></div></div>`; }).join("")
+        : `<p class="dim" style="text-align:center;padding:18px">No comments yet. Start the conversation.</p>`}</div>
+      <form class="rc-form" autocomplete="off"><div class="emojis">${["❤️", "🙌", "🔥", "👏", "😢", "😍", "😮", "😂"].map(x => `<button type="button" data-emo="${x}" aria-label="Add ${x}">${x}</button>`).join("")}</div>
+        <div class="row" style="padding:0 14px 6px">${av(me, 34)}<input class="input" name="c" maxlength="2200" placeholder="Add a comment…" aria-label="Add a comment" style="flex:1;height:42px;border-radius:21px"><button class="post-it">Post</button></div></form>`,
+      e => {
+        const d = e.target.closest("[data-del]"), em = e.target.closest("[data-emo]"), rp = e.target.closest("[data-rep]");
+        if (d) { r.comments = r.comments.filter(c => c.id !== d.dataset.del); save(); onChange(); draw(); }
+        else if (em) { const i = $("#scrim input"); i.value += em.dataset.emo; i.focus(); }
+        else if (rp) reportSheet("comment", rp.dataset.rep);
+        else if (e.target.closest("a")) closeSheet();
+      });
+    const list = $(".rc-list", s); list.scrollTop = list.scrollHeight;
+    $("form", s).addEventListener("submit", ev => { ev.preventDefault(); const i = ev.target.c; if (!i.value.trim()) return; addComment(r, i.value); earnBadges(); onChange(); draw(); });
+  };
+  draw();
+}
+
+const reelGrid = list => list.length ? `<div class="rgrid">${list.map(r => `<a href="#/reels/${r.id}" aria-label="Reel by ${esc(userOf(r.userId).username)}">${img(r.cover, "", "")}<span class="rv">${ico("play", true)} ${fmt(r.views || 0)}</span></a>`).join("")}</div>`
+  : `<div class="empty"><div class="big">${ico("reels")}</div><h3>No reels yet</h3><p>Short vertical videos appear here.</p></div>`;
+function reelsRow() {
+  const list = visibleReels().sort((a, b) => score(b) - score(a)).slice(0, 10);
+  return list.length ? `<div class="section-h"><h2>Reels</h2><a href="#/reels" style="font-weight:700;font-size:14px">Watch all</a></div><div class="rrow">${list.map(r => `<a href="#/reels/${r.id}" aria-label="Reel by ${esc(userOf(r.userId).username)}">${img(r.cover, "", "")}<span class="rv">${ico("play", true)} ${fmt(r.views || 0)}</span><b>${esc(userOf(r.userId).username)}</b></a>`).join("")}</div>` : "";
+}
+
+/* ---- Create a reel: choose a clip, filter, text on the video, caption ---- */
+let draftReel = null; // { file, url, dur, cover, filter, overlay, caption }
+function grabFrame(vid, w, h) {
+  const c = document.createElement("canvas"); c.width = w; c.height = h;
+  const a = vid.videoWidth / vid.videoHeight, t = w / h; let sw = vid.videoWidth, sh = vid.videoHeight;
+  if (a > t) sw = sh * t; else sh = sw / t;
+  c.getContext("2d").drawImage(vid, (vid.videoWidth - sw) / 2, (vid.videoHeight - sh) / 2, sw, sh, 0, 0, w, h);
+  return c.toDataURL("image/jpeg", 0.82);
+}
+async function loadReelFile(file) {
+  if (!file) return;
+  if (!file.type.startsWith("video/")) return toast("Choose a video file");
+  if (file.size > REEL_MAX_MB * 1048576) return toast(`That video is over ${REEL_MAX_MB} MB. Try a shorter clip.`);
+  const url = URL.createObjectURL(file), vid = document.createElement("video");
+  vid.muted = true; vid.playsInline = true; vid.preload = "auto"; vid.src = url;
+  try {
+    await new Promise((res, rej) => { vid.onloadeddata = res; vid.onerror = rej; setTimeout(rej, 15000); });
+    if (vid.duration > REEL_MAX_S + .5) { URL.revokeObjectURL(url); return toast(`Reels can be up to ${REEL_MAX_S} seconds. This one is ${Math.round(vid.duration)}.`); }
+    await new Promise(res => { vid.onseeked = res; vid.currentTime = Math.min(.2, (vid.duration || 1) / 2); setTimeout(res, 2500); });
+    let cover = ""; try { cover = grabFrame(vid, 540, 960); } catch {}
+    draftReel = { file, url, dur: vid.duration || 0, cover, filter: "none", overlay: "", caption: "" };
+    viewCreate();
+  } catch { URL.revokeObjectURL(url); toast("This phone can't open that video. Try an MP4."); }
+}
+function viewCreateReel() {
+  const d = draftReel;
+  const v = shell("create", backTop("New reel", `<button class="btn sm" id="rshare">Share</button>`), `
+    <div class="create">
+      <div class="rprev"><video src="${d.url}" autoplay loop muted playsinline style="filter:${d.filter}"></video><div class="rover" id="rov">${esc(d.overlay)}</div></div>
+      <p class="dim" style="text-align:center;font-size:13px;margin:8px 0 0">${Math.round(d.dur)} seconds · plays on a loop</p>
+      <div class="studio-label">Post Studio · Filters</div>
+      <div class="filters">${FILTERS.map(([n, f]) => `<button data-f="${esc(f)}" class="${d.filter === f ? "on" : ""}">${d.cover ? `<img src="${d.cover}" style="filter:${f}" alt="">` : ""}${n}</button>`).join("")}</div>
+      <label class="field" style="margin-top:14px"><span>Text on the video</span><input class="input" id="rtext" maxlength="60" placeholder="Optional, shown over your reel" value="${esc(d.overlay)}"></label>
+      <label class="field"><span>Caption</span><textarea class="input" id="cap" maxlength="2200" placeholder="Write a caption… add #hashtags so people find it">${esc(d.caption)}</textarea></label>
+      <div class="post-tags" id="tagprev"></div>
+      <button class="btn ghost block" id="discard" style="margin-top:14px">Discard</button>
+    </div>`);
+  const cap = $("#cap", v), tp = $("#tagprev", v), pv = $(".rprev video", v);
+  const showTags = () => { d.caption = cap.value; tp.innerHTML = extractTags(cap.value).map(t => `<a class="${tc(t)}">#${esc(t)}</a>`).join(""); };
+  cap.addEventListener("input", showTags); showTags();
+  $("#rtext", v).addEventListener("input", e => { d.overlay = e.target.value; $("#rov").textContent = d.overlay; });
+  v.addEventListener("click", e => { const f = e.target.closest("[data-f]"); if (!f) return; d.filter = f.dataset.f; pv.style.filter = d.filter; $$(".filters button", v).forEach(b => b.classList.toggle("on", b === f)); });
+  $("#discard", v).addEventListener("click", () => confirmSheet("Discard reel?", "If you leave, your edits won't be saved.", "Discard", () => { URL.revokeObjectURL(d.url); draftReel = null; viewCreate(); }));
+  $("#rshare").addEventListener("click", publishReel);
+}
+async function publishReel() {
+  const d = draftReel, btn = $("#rshare"); btn.disabled = true; btn.textContent = "Sharing…";
+  try {
+    const id = uid(), caption = d.caption.trim().slice(0, 2200);
+    await store.set("vid:" + id, d.file);
+    const cover = d.cover ? await putImage(d.cover) : `art:abstract:${id}`;
+    S.reels[id] = { id, kind: "reel", userId: me.id, video: "vid:" + id, cover, filter: d.filter, overlay: d.overlay.trim(), caption, tags: extractTags(caption), likes: [], comments: [], at: now(), views: 0, dur: d.dur };
+    for (const m of caption.matchAll(MENTION_RE)) { const u = byName(m[1]); if (u) notify(u.id, "mention", { post: id, text: caption.slice(0, 80) }); }
+    vidUrls.set("vid:" + id, d.url); draftReel = null;
+    save(); location.hash = "#/reels/" + id; toast("Your reel is live");
+  } catch (e) { console.error(e); toast("Couldn't save this video. Try a shorter clip."); btn.disabled = false; btn.textContent = "Share"; }
 }
 
 function viewSoon(kind) {
@@ -1496,7 +1897,7 @@ function viewSettings() {
     <div class="set-group">
       <a class="set-row" href="#/edit"><span class="t">Edit profile</span>${ico("back", false, 'style="transform:rotate(180deg);width:18px"')}</a>
       <button class="set-row" id="bl"><span class="t">Blocked accounts<small>${blocked.length ? plural(blocked.length, "account") : "None"}</small></span></button>
-      <a class="set-row" href="#/reels"><span class="t">Reels and Messages<small>Coming in Phase 2</small></span></a>
+      <a class="set-row" href="#/messages"><span class="t">Messages<small>Coming in Phase 2</small></span></a>
     </div>
     <div class="set-group">
       <button class="set-row" id="out"><span class="t" style="color:var(--blue-2);font-weight:700">Log out @${esc(me.username)}</span></button>
@@ -1512,7 +1913,7 @@ function viewSettings() {
   $("#bl", v).addEventListener("click", () => sheet(`<h3>Blocked accounts</h3>${blocked.length ? blocked.map(u => `<div class="list-item">${av(u, 40)}<span class="t"><b>${esc(u.username)}</b></span><button class="btn sm ghost" data-ub="${u.id}">Unblock</button></div>`).join("") : `<p class="muted" style="text-align:center;padding:16px">You haven't blocked anyone.</p>`}`,
     e => { const b = e.target.closest("[data-ub]"); if (b) { me.blocked = me.blocked.filter(x => x !== b.dataset.ub); save(); closeSheet(); viewSettings(); toast("Unblocked"); } }));
   $("#out", v).addEventListener("click", () => { setSession(null); me = null; location.hash = "#/"; route(); });
-  $("#reset", v).addEventListener("click", () => confirmSheet("Reset this device?", "Every account, photo and post saved on this device will be deleted.", "Reset", async () => { await store.clear(); setSession(null); imgCache.clear(); S = seedWorld(); await store.set("state", S); me = null; location.hash = "#/"; route(); }));
+  $("#reset", v).addEventListener("click", () => confirmSheet("Reset this device?", "Every account, photo and post saved on this device will be deleted.", "Reset", async () => { await store.clear(); setSession(null); imgCache.clear(); S = seedWorld(); S.reels = seedReels(); refreshSeedMoments(); await store.set("state", S); me = null; location.hash = "#/"; route(); }));
 }
 
 /* ------------------------------------------------------------ welcome / auth */
@@ -1620,6 +2021,7 @@ function viewWelcome() {
 /* ------------------------------------------------------------ router */
 function route() {
   closeSheet();
+  document.body.classList.remove("reels-mode");
   if (!me) return viewAuth();
   const h = decodeURIComponent(location.hash.slice(1) || "/");
   const [, a, b] = h.split("/");
@@ -1628,7 +2030,7 @@ function route() {
     case "": viewHome(); break;
     case "explore": viewExplore(); break;
     case "create": viewCreate(); break;
-    case "reels": viewSoon("reels"); break;
+    case "reels": viewReels(b); break;
     case "messages": viewSoon("messages"); break;
     case "moments": viewSoon("moments"); break;
     case "u": if (prev?.split("/")[2] !== b) profTab = "grid"; viewProfile(b); break;
@@ -1648,7 +2050,7 @@ addEventListener("hashchange", route);
 (async function boot() {
   try { S = await store.get("state"); } catch { S = null; }
   if (!S || S.v !== 1) S = seedWorld();
-  refreshSeedMoments(); store.set("state", S);
+  S.reels ||= seedReels(); refreshSeedMoments(); store.set("state", S);
   const sid = getSession();
   me = sid && S.users[sid] || null;
   route();

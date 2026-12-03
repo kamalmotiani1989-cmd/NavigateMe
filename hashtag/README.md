@@ -25,6 +25,7 @@ database for the real backend is drafted in `supabase/schema.sql` and isn't conn
 | **Notifications** | Likes, comments, @mentions, follows, follow requests (confirm or delete), with an unread count. |
 | **Safety & privacy** | Private account (follow requests), block and unblock, report posts, comments and accounts. |
 | **Creator badges** | Earned automatically: First post, Community voice (first comment), Well loved (10 likes), Creator (10 posts). |
+| **Reels** | A full-screen vertical feed with snap scrolling: tap to pause, double-tap to like, comments in a sheet, save, share, follow, sound on or off, view counts and a progress bar. Make one in Create: a video up to 90 seconds and 100 MB, Post Studio filters, text on the video, a caption with hashtags; the cover is taken from the clip. Reels show on profiles (their own tab), in Saved and in Explore. Sample creators have animated scenes drawn by the app. Pulled forward from Phase 2; trimming, music and captions-from-speech come later. |
 | **Moments** | 24-hour photo stories: a row at the top of Home (unseen first, then people you follow), a full-screen viewer with progress bars, tap left or right, hold to pause, arrow keys, emoji reactions (sent as notifications), "Seen by" and delete on your own. Pulled forward from Phase 2; Close Friends and video come later. |
 | **Interests** | After sign-up, pick topics; For You leads with them and up to three matching creators are followed. Changeable in Settings. |
 | **Look** | The Rustic Riverbed palette (#2B4D59 slate, #39998E teal, #FFDC7C sun, #FFAA67 apricot, #DA674A clay) in liquid glass, dark and light. The sign-in screen is the palette card itself: five stripes, solid above and melting into each other below, under a frosted card. Settings → Appearance: Auto (follows the phone), Light or Dark. |
@@ -33,7 +34,7 @@ database for the real backend is drafted in `supabase/schema.sql` and isn't conn
 The sample creators and their photos are drawn by the app itself (vector scenes), so it needs no image hosting.
 **Settings → Reset this device** deletes everything and starts the sample world again.
 
-Reels, Moments and Messages each open a "Coming in Phase 2" page that says what they'll do.
+Messages opens a "Coming in Phase 2" page that says what it will do.
 
 ## Roadmap (from the concept document)
 
