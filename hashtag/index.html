@@ -128,8 +128,6 @@ textarea.input{height:auto;min-height:96px;padding:12px 14px;resize:vertical;lin
 .stripes i:nth-child(3){background:linear-gradient(#FFDC7C 0 50%,#FFAA67)}
 .stripes i:nth-child(4){background:linear-gradient(#FFAA67 0 50%,#DA674A)}
 .stripes i:nth-child(5){background:linear-gradient(#DA674A 0 50%,#2B4D59)}
-.stripes i span{position:absolute;top:calc(16px + var(--safe-t));left:0;right:0;text-align:center;font:600 11px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.04em;color:rgba(255,255,255,.85)}
-.stripes i:nth-child(3) span,.stripes i:nth-child(4) span{color:rgba(23,50,59,.7)}
 .auth-card{position:relative;z-index:1;width:100%;max-width:420px;border-radius:30px;padding:28px 22px 22px;
   --text:#17323B; --text-2:#2B4D59; --text-3:#557079; --line:rgba(23,50,59,.12); --line-2:rgba(23,50,59,.18);
   --glass:rgba(255,255,255,.42); --glass-2:rgba(255,255,255,.55); --glass-3:rgba(255,255,255,.9); --glass-line:rgba(255,255,255,.7);
@@ -1523,7 +1521,7 @@ function viewAuth() {
   document.body.classList.remove("authed");
   root.innerHTML = `
   <div class="auth">
-    <div class="stripes" aria-hidden="true">${["#2B4D59", "#39998E", "#FFDC7C", "#FFAA67", "#DA674A"].map(c => `<i><span>${c}</span></i>`).join("")}</div>
+    <div class="stripes" aria-hidden="true">${["#2B4D59", "#39998E", "#FFDC7C", "#FFAA67", "#DA674A"].map(() => `<i></i>`).join("")}</div>
     <div class="auth-card">
     <div class="auth-logo"><span class="badge"><img src="icons/logo.svg" alt=""></span><h1>Hashtag</h1><p>Share Your World.</p></div>
     <div class="panel">
