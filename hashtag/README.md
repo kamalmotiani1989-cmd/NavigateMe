@@ -24,11 +24,14 @@ database for the real backend is drafted in `supabase/schema.sql` and isn't conn
 | **Explore** | Search people and #hashtags, Daily Spotlight, trending hashtags, popular creators, trending posts. |
 | **Communities** | The centre of the app. Every #tag is a community with a cover, a one-line description, members, a **Latest** feed, **Top** posts, **Reels**, a **Members** list, **Top voices** (ranked by likes in that community) and related communities. **Join** or leave, **Post here** (starts a post with the tag filled in), share the link. A directory (`#/communities`) lists yours with "new" counts, lets you search and discover, and **Start one** creates a new community with a name and a description. Sample communities start with a sample member count, the same way sample posts start with sample likes. |
 | **Notifications** | Likes, comments, @mentions, follows, follow requests (confirm or delete), with an unread count. |
-| **Safety & privacy** | Private account (follow requests), block and unblock, report posts, comments and accounts. |
+| **Safety & privacy** | Private account (follow requests), block and unblock, report posts, comments and accounts. **Community Guidelines** page (linked at sign-up and in Settings) including the child-safety rule. **Delete my account** in Settings removes the profile, posts, reels, Moments, comments and likes. |
 | **Creator badges** | Earned automatically: First post, Community voice (first comment), Well loved (10 likes), Creator (10 posts). |
 | **Reels** | A full-screen vertical feed with snap scrolling: tap to pause, double-tap to like, comments in a sheet, save, share, follow, sound on or off, view counts and a progress bar. Make one in Create: a video up to 90 seconds and 100 MB, Post Studio filters, text on the video, a caption with hashtags; the cover is taken from the clip. Reels show on profiles (their own tab), in Saved and in Explore. Sample creators have animated scenes drawn by the app. Pulled forward from Phase 2; trimming, music and captions-from-speech come later. |
 | **Moments** | 24-hour photo stories: a row at the top of Home (unseen first, then people you follow), a full-screen viewer with progress bars, tap left or right, hold to pause, arrow keys, emoji reactions (sent as notifications), "Seen by" and delete on your own. Pulled forward from Phase 2; Close Friends and video come later. |
 | **First run** | After sign-up, pick communities to join; Home is built from them and up to three matching creators are followed. Posting with a #tag joins you to that community. Profiles show the communities a person is in. |
+| **Starter packs** | One tap joins a themed set of communities and follows their top voice (on the first-run screen and in the directory). |
+| **Community rules & top voices** | Each community shows pinned rules. The three most-liked creators in a community get a "Top voice" tag on their posts there. Your first post in a community gets a welcome comment from a sample member. |
+| **Collections** | The Saved tab can be filtered by community, so saves work as personal collections per topic. |
 | **Look** | The Rustic Riverbed palette (#2B4D59 slate, #39998E teal, #FFDC7C sun, #FFAA67 apricot, #DA674A clay) in liquid glass, dark and light. The sign-in screen is the palette card itself: five stripes, solid above and melting into each other below, under a frosted card. Settings → Appearance: Auto (follows the phone), Light or Dark. |
 | **Layout** | Phones get the five-tab bottom bar (Home, Explore, Create, Reels, Profile) with Notifications and Messages at the top. Computers get a left sidebar. |
 
@@ -56,3 +59,11 @@ Messages opens a "Coming in Phase 2" page that says what it will do.
 - `icons/mark.svg`: the logo shown inside the app: a # filled with the diagonal palette stripes.
 - `manifest.webmanifest`: makes it installable as a home-screen app.
 - `supabase/schema.sql`: the Phase 1 database draft, with row-level security (private accounts, blocks).
+
+## Android app (APK)
+
+`android/` is a small Android project that shows this web app, bundled inside the APK, in a full-screen WebView
+(no internet needed, same on-device storage). It adds the photo/video picker, the back button and Android's share
+sheet. Build with Android Studio, or `gradle assembleDebug` inside `android/` with the Android SDK installed; the APK
+lands in `android/app/build/outputs/apk/debug/`. The web files are copied in at build time, so the APK always matches
+`index.html`. Target SDK is 34; Google Play requires a newer target and its user-content rules before a store release.
