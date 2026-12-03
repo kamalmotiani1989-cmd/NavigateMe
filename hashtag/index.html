@@ -472,8 +472,59 @@ html.light .toast{background:rgba(23,50,59,.82);color:#fff}
 html.light .scrim{background:rgba(23,50,59,.25)}
 html.light .ring > .av,html.light .badge-dot,html.light .mo .plus{border-color:#fff}
 html.light .btn.danger{background:#FFE8EC;color:#C8143A}
-html.light .switch i{background:#C9D5EE}
+html.light .switch i{background:#D9CDB8}
 html.light .count-pill{color:#fff;background:rgba(23,50,59,.35)}
+
+/* ============================================================ colour pass
+   All five palette colours share the work: teal for where you are, the warm
+   three for what you can do, and each hashtag keeps a colour of its own. */
+:root{--c0:#6FD0C4;--c1:#FFDC7C;--c2:#FFB57A;--c3:#F58E73;
+  --brand-grad:linear-gradient(90deg,#6FD0C4,#FFDC7C 45%,#FFAA67 72%,#F08A6E)}
+html.light{--c0:#23786E;--c1:#946600;--c2:#BD5A17;--c3:#BC472D;
+  --brand-grad:linear-gradient(90deg,#23786E,#BD5A17 62%,#DA674A)}
+body::before{background:
+  radial-gradient(46% 34% at 6% 4%, rgba(57,153,142,.62), transparent 70%),
+  radial-gradient(40% 30% at 100% 20%, rgba(255,170,103,.42), transparent 70%),
+  radial-gradient(34% 26% at 58% 50%, rgba(255,220,124,.13), transparent 70%),
+  radial-gradient(50% 36% at 80% 100%, rgba(218,103,74,.44), transparent 70%),
+  radial-gradient(40% 32% at 0% 84%, rgba(57,153,142,.36), transparent 70%),
+  linear-gradient(160deg,#0F2027,#143039 55%,#1B2B2F)}
+html.light body::before{background:
+  radial-gradient(46% 34% at 6% 4%, rgba(57,153,142,.42), transparent 70%),
+  radial-gradient(40% 30% at 100% 20%, rgba(255,170,103,.5), transparent 70%),
+  radial-gradient(40% 30% at 40% 52%, rgba(255,220,124,.42), transparent 70%),
+  radial-gradient(50% 36% at 80% 100%, rgba(218,103,74,.34), transparent 70%),
+  radial-gradient(40% 32% at 0% 84%, rgba(57,153,142,.3), transparent 70%),
+  linear-gradient(160deg,#FBF4E6,#F3E9D8)}
+/* hashtags */
+.tc0,.post-tags a.tc0,.chip.tc0,.tag-ico.tc0{color:var(--c0)}
+.tc1,.post-tags a.tc1,.chip.tc1,.tag-ico.tc1{color:var(--c1)}
+.tc2,.post-tags a.tc2,.chip.tc2,.tag-ico.tc2{color:var(--c2)}
+.tc3,.post-tags a.tc3,.chip.tc3,.tag-ico.tc3{color:var(--c3)}
+.chip[class*="tc"],.post-tags a[class*="tc"]{background:color-mix(in srgb,currentColor 12%,transparent);border-color:color-mix(in srgb,currentColor 40%,transparent)}
+.chip.on[class*="tc"]{background:color-mix(in srgb,currentColor 30%,transparent);border-color:currentColor}
+.tag-ico[class*="tc"]{background:color-mix(in srgb,currentColor 14%,transparent);border-color:color-mix(in srgb,currentColor 48%,transparent)}
+.chip small{color:inherit;opacity:.7}
+/* brand, tabs, markers */
+.brand b,.nav-brand b{background:var(--brand-grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.feed-tabs button.on,html.light .feed-tabs button.on{background:linear-gradient(135deg,#43AFA2,#2B6F73);color:#fff;border-color:transparent;box-shadow:inset 0 1px 0 rgba(255,255,255,.32),0 8px 20px -10px rgba(57,153,142,.9)}
+.nav a.on::after{background:var(--sun);box-shadow:0 0 10px rgba(255,220,124,.75)}
+html.light .nav a.on::after{background:var(--clay);box-shadow:none}
+.ptabs button.on{border-top:2px solid transparent;border-image:var(--ring) 1}
+.spot .lbl small{color:var(--sun)}
+.empty .big{border:0;background:var(--blue-soft);color:var(--c0)}
+.btn:not(.ghost):not(.danger){border:1px solid rgba(255,255,255,.34)}
+.auth-card .btn:not(.ghost){border-color:rgba(255,255,255,.12)}
+.nt.unread{background:color-mix(in srgb,var(--teal) 14%,transparent)}
+/* a thin edge of all five colours on the glass */
+.post,.creator{position:relative}
+.post::before,.creator::before,.sheet::before{content:"";position:absolute;inset:0;z-index:1;border-radius:inherit;padding:1px;background:var(--ring);opacity:.55;pointer-events:none;
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+.sheet{position:relative}
+@media (max-width:959px){
+  .nav::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;background:var(--ring);opacity:.6;pointer-events:none;
+    -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+}
 </style>
 </head>
 <body>
@@ -509,6 +560,8 @@ function hashStr(s) { let h = 2166136261; for (let i = 0; i < s.length; i++) { h
 function rng(seed) { let a = hashStr(String(seed)); return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
 const TAG_RE = /#([\p{L}\p{N}_]{1,40})/gu;
 const MENTION_RE = /@([a-z0-9._]{3,24})/g;
+/* every hashtag keeps one of four palette colours */
+const tc = t => "tc" + hashStr(String(t).toLowerCase()) % 4;
 const extractTags = text => [...new Set([...String(text).matchAll(TAG_RE)].map(m => m[1].toLowerCase()))].slice(0, 30);
 
 /* ------------------------------------------------------------ icons */
@@ -976,7 +1029,7 @@ function openMoments(startId) {
 /* ------------------------------------------------------------ rich text */
 function richText(text) {
   return esc(text)
-    .replace(/#([\p{L}\p{N}_]{1,40})/gu, (m, t) => `<a class="tag" href="#/t/${encodeURIComponent(t.toLowerCase())}">#${t}</a>`)
+    .replace(/#([\p{L}\p{N}_]{1,40})/gu, (m, t) => `<a class="tag ${tc(t)}" href="#/t/${encodeURIComponent(t.toLowerCase())}">#${t}</a>`)
     .replace(/@([a-z0-9._]{3,24})/g, (m, n) => byName(n) ? `<a class="mention" href="#/u/${n}">@${n}</a>` : m);
 }
 
@@ -1246,7 +1299,7 @@ function viewExplore() {
       const people = Object.values(S.users).filter(u => !isBlocked(me, u) && (u.username.includes(s) || u.name.toLowerCase().includes(s))).slice(0, 20);
       const tags = [...new Set(visiblePosts().flatMap(p => p.tags))].filter(t => t.includes(s)).sort((a, b) => tagPostCount(b) - tagPostCount(a)).slice(0, 12);
       out.innerHTML = (exploreQ.trim().startsWith("#") ? "" : people.map(u => `<a class="list-item" href="#/u/${esc(u.username)}">${av(u, 44)}<span class="t"><b>${esc(u.username)}</b><small>${esc(u.name)} · ${plural(u.followers.length, "follower")}</small></span></a>`).join("")) +
-        tags.map(t => `<a class="list-item" href="#/t/${encodeURIComponent(t)}"><span class="tag-ico">#</span><span class="t"><b>#${esc(t)}</b><small>${plural(tagPostCount(t), "post")}</small></span></a>`).join("") ||
+        tags.map(t => `<a class="list-item" href="#/t/${encodeURIComponent(t)}"><span class="tag-ico ${tc(t)}">#</span><span class="t"><b>#${esc(t)}</b><small>${plural(tagPostCount(t), "post")}</small></span></a>`).join("") ||
         `<div class="empty"><h3>No results for "${esc(exploreQ.trim())}"</h3><p>Try another name or hashtag.</p></div>`;
     } else {
       const spot = dailySpotlight();
@@ -1255,7 +1308,7 @@ function viewExplore() {
       out.innerHTML = `
         ${spot ? `<a class="spot" href="#/p/${spot.id}">${img(spot.images[0], "", "Daily Spotlight")}<span class="lbl"><small>Daily Spotlight</small><b>@${esc(userOf(spot.userId).username)}</b><span class="muted" style="font-size:13px">${esc(spot.caption.replace(TAG_RE, "").trim().slice(0, 70))}</span></span></a>` : ""}
         <div class="section-h"><h2>Trending hashtags</h2></div>
-        <div class="hscroll">${trendingTags().map(t => `<a class="chip ${me.tags.includes(t) ? "on" : ""}" href="#/t/${encodeURIComponent(t)}">#${esc(t)} <small>${tagPostCount(t)}</small></a>`).join("")}</div>
+        <div class="hscroll">${trendingTags().map(t => `<a class="chip ${tc(t)} ${me.tags.includes(t) ? "on" : ""}" href="#/t/${encodeURIComponent(t)}">#${esc(t)} <small>${tagPostCount(t)}</small></a>`).join("")}</div>
         ${creators.length ? `<div class="section-h"><h2>Popular creators</h2></div><div class="creators">${creators.map(u => `<a class="creator" href="#/u/${esc(u.username)}">${av(u, 64, true)}<b>${esc(u.username)}</b><small>${plural(u.followers.length, "follower")}</small><span class="btn sm" data-f="${u.id}" style="width:100%">Follow</span></a>`).join("")}</div>` : ""}
         <div class="section-h"><h2>Trending posts</h2></div>
         <div class="xgrid">${pool.map((p, i) => `<a href="#/p/${p.id}" class="${i % 10 === 2 ? "tall" : ""}" aria-label="Post by ${esc(userOf(p.userId).username)}">${img(p.images[0], "", "")}</a>`).join("")}</div>`;
@@ -1273,7 +1326,7 @@ function viewTag(tag) {
   const top = [...posts].sort((a, b) => likeCount(b) - likeCount(a));
   const joined = me.tags.includes(tag);
   const v = shell("explore", backTop("#" + esc(tag)), `
-    <div class="tag-head"><span class="tag-ico">#</span><div><h1>#${esc(tag)}</h1><div class="muted">${plural(posts.length, "post")} · ${plural(Object.values(S.users).filter(u => u.tags.includes(tag)).length, "member")}</div>
+    <div class="tag-head"><span class="tag-ico ${tc(tag)}">#</span><div><h1>#${esc(tag)}</h1><div class="muted">${plural(posts.length, "post")} · ${plural(Object.values(S.users).filter(u => u.tags.includes(tag)).length, "member")}</div>
       <button class="btn sm ${joined ? "ghost" : ""}" data-join style="margin-top:10px">${joined ? "Joined ✓" : "Join community"}</button></div></div>
     <p class="dim" style="padding:0 16px 10px;font-size:13px;margin:0">${joined ? "Posts tagged #" + esc(tag) + " get a boost in your For You feed." : "Join to see more #" + esc(tag) + " in your For You feed."}</p>
     ${posts.length ? `<div class="grid">${top.map(p => `<a href="#/p/${p.id}">${img(p.images[0], "", "")}</a>`).join("")}</div>` : `<div class="empty"><h3>No posts yet</h3><p>Be the first to post with #${esc(tag)}.</p></div>`}`);
@@ -1314,7 +1367,7 @@ function viewCreate() {
       <button class="btn ghost block" id="discard" style="margin-top:14px">Discard</button>
     </div>`);
   const cap = $("#cap", v), tp = $("#tagprev", v);
-  const showTags = () => { draft.caption = cap.value; tp.innerHTML = extractTags(cap.value).map(t => `<a>#${esc(t)}</a>`).join(""); };
+  const showTags = () => { draft.caption = cap.value; tp.innerHTML = extractTags(cap.value).map(t => `<a class="${tc(t)}">#${esc(t)}</a>`).join(""); };
   cap.addEventListener("input", showTags); showTags();
   v.addEventListener("click", e => {
     const f = e.target.closest("[data-f]"); if (f) { it.filter = f.dataset.f; viewCreate(); }
