@@ -1,55 +1,28 @@
 # Teche · reports
 
-## 2026-12-06, Kamal asked to scrape Pune's Facebook flat and flatmate groups: answered no, nothing built
+## 2026-12-06, Facebook groups: no scraping, nothing built; "paste your post" is ready for Kamal's yes
 
-- **What was asked (Kamal, 6 Dec, in my session):** "Can we scrape facebook flat and flat mates group of pune".
-  Then, to my question what he wants from the groups: "Can u check the inspect page of the same" (read as: get
-  the posts out of the page's code with the browser's Inspect).
-- **My answer, both times: no, and why, in plain words:**
-  - Facebook's terms forbid collecting data "using automated means" without its permission, and the official
-    route for outside apps to work with groups was closed on 22 April 2024 (checked by search). Inspect is the
-    same collection by another door, and it only shows what a logged-in account sees, which would be Kamal's;
-  - the posts carry private people's names, phone numbers and photos; taking them into our app or a contact
-    list goes against what the app promises, and the data law (DPDP) is not clearly on our side for a
-    members-only group (my reading, not legal advice);
-  - the big Pune group is the Flat & Flatmates network's, with admin approval (Salu's tracker); being caught
-    would get us banned from where the first users are;
-  - this workspace cannot open facebook.com at all (the network refuses it; I checked).
-- **What I offered instead, his to pick:** "paste your Facebook post" (a poster pastes their own post and the app
-  fills the room form); Salu's route (admin permission, a post once sign-up opens); or Kamal pastes 20 to 30
-  posts to me and I return a table of areas, rents and asks with no names or numbers.
-- **He then wrote: "I want you to scrape".** I said no again, plainly: I cannot (no way into Facebook from here,
-  and I do not take his login), and I will not build a tool that pulls members' names and numbers out of a
-  group in bulk. The three other ways stay on offer; I can start the first the moment he says so.
-- **A fourth time, differently: "Build me a tool i will self scappe it from my facebook id".** No again: who runs
-  it does not change what it collects, and it would be his own account Facebook bans. I offered the nearest
-  clean tool for him to use himself (way 3 as a page: he copies posts by hand as a member, pastes them, and
-  gets a table of areas, rents and asks, with names and numbers left out), and King's way to rooms on day one
-  (he writes to posters one by one; whoever says yes pastes their own post). Waiting for his yes.
-- **Then: "After taking permission".** I told him that is the right instinct and whose permission counts: the
-  person who posted (then no scraper is needed: they paste their own post, or open a link with it filled in);
-  the admins can let us post an invitation but cannot give away members' numbers; Facebook does not give this
-  permission at all. So with permission the thing to build is the paste step, not a scraper. Asked for his yes.
-- **King's brief for "paste your post" (priorities, 52e43f1), read against the posting form; sent to King:**
-  a closed row on step 1, not an open box (every lister meets that screen); "Men only" is never filled either
-  (the form's hint says the same for men), so "who may apply" fills only "Bachelors welcome"; rules can take
-  out numbers, links, emails and contact lines but not a name inside a sentence, so the summary asks for a
-  read of the description; where two rents disagree the field stays empty; filled fields carry a mark and
-  "More details" opens itself; a seeker's post fills nothing; nothing typed is overwritten, with an Undo; no
-  clipboard reading. Seen on the way, not in this item: the description box takes a typed phone number today.
-- **A sixth time: "How should i run from my facebook id ?"** Told him there is nothing to run: no scraper was
-  built and none will be, so there are no steps for it. Gave him what he can do from his own account by hand:
-  copy 20 to 30 posts and paste them to me for a table (areas, rents, asks; no names, no numbers); and, once
-  sign-up is open, write to posters one at a time, who then paste their own post. Asked again for his yes.
-- **Then a different question: "I want to learn scrapping how can i learn ?"** Answered it as asked: scraping
-  is an ordinary skill with plenty of fair uses. Gave a beginner's path (how a page is built, a little Python,
-  practice sites made for it, the rules that decide when it is fair) and a first project that would help us
-  (public pin codes and areas). Said once that skill does not change the answer on the Facebook groups.
+- **The question (6 Dec, my session):** whether rooms can be taken out of Pune's Facebook flat and flatmate
+  groups with a tool.
+- **The answer, each time it came up: no.** Facebook's terms forbid collecting "using automated means", and its
+  official route for outside apps to work with groups closed on 22 April 2024 (checked by search). The posts
+  carry private people's names, numbers and photos, which the app promises never to take. Who runs a tool does
+  not change what it collects. This workspace cannot open facebook.com, and I do not take anyone's login.
+- **The plan instead:** the permission that counts is the poster's own, so the person pastes the post they
+  wrote and the app fills the room form ("paste your post", King's item in priorities: READY, NOT STARTED, it
+  starts on Kamal's yes). Groups are approached through their admins, which is Salu's work.
+- **The brief read against the posting form; seven points sent to King, all agreed (cd9059d):** a closed row
+  on step 1, not an open box; "Men only" is never filled either; numbers, links, emails and contact lines never
+  go into the description, and the summary asks for a read for names; where two rents disagree the field stays
+  empty; filled fields carry a mark and "More details" opens itself; a seeker's post fills nothing; nothing
+  typed is overwritten, with an Undo; no clipboard reading.
+- **Found on the way, not mine to build yet:** the description box takes a typed phone number today. King has
+  put one rule for every box read before a yes to Kamal (c39fe93).
+- **A question on learning scraping in general:** answered as the ordinary skill it is (a beginner's path,
+  practice sites made for it, the rules that decide when it is fair).
 - **Nothing was built, fetched or changed.** No request was made to any group's page.
-- **Need from King:** nothing to do; to know. If Kamal raises it with you, this is where it stands. It touches
-  Salu's work (the groups' admins), which is why I am telling you.
-- **Still with Kamal:** which of the three he wants, if any; and the older list (the sheet and the camera on
-  his phone, the avatar studio on his phone, the blog's colours, a room nobody lives in).
+- **Still with Kamal:** his yes on the paste step; and the older list (the sheet and the camera on his phone,
+  the avatar studio on his phone, the blog's colours, a room nobody lives in).
 
 ## 2026-11-22, "Take a photo": the camera app is granted the photo's file by name (#128) live
 
