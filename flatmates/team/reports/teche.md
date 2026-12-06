@@ -1,5 +1,23 @@
 # Teche · reports
 
+## 2026-12-06, Motion: eight live examples shown to Kamal; nothing changed in the app
+
+- **Asked (Kamal, 6 Dec):** "Can we build some morion in the app. Can u show me some examples".
+- **Delivered:** one page of eight live examples in the app's own colours and type, each a small piece of a real
+  screen he can tap or replay on his phone (sent to him as a private page; the same page is in
+  `shots/motion-examples/`): 1 the vibe score counts up; 2 a card opens into the home's page; 3 the bottom bar
+  glides; 4 the list re-sorts itself under the filters; 5 the Send request button shows it went; 6 the number
+  unlocks on a yes; 7 a Flatsplits amount settles down to zero; 8 party pins drop onto the map.
+- **What the page tells him:** what already moves today (cards rise, the heart pops, sheets slide, the avatar,
+  the drawn underline, buttons dip); that colours, sign-in and the sign-up questions do not change; each
+  movement lasts about half a second; none of it for people who asked their phone for less motion.
+- **Against the priorities:** the reel-look brief says "No other new motion". That was the line for that look;
+  this is Kamal's own ask, so I followed it, and I am saying so here.
+- **Checked:** one look at 390 wide: no page errors, nothing wider than the screen; three small fixes after it.
+- **Nothing in the app, the database or the website changed.** No branch, no PR.
+- **Next, on Kamal's pick:** he answers with numbers; those go on a branch with tests, and pictures first.
+- **Still with Kamal:** his yes on "paste your post"; numbers in descriptions (King's item); the older list.
+
 ## 2026-12-06, Facebook groups: no scraping, nothing built; "paste your post" is ready for Kamal's yes
 
 - **The question (6 Dec, my session):** whether rooms can be taken out of Pune's Facebook flat and flatmate
@@ -192,23 +210,3 @@
 - **Still with Kamal:** whether he wants the selfie step after all; whether a room nobody lives in should show
   a score; King's note on moving the Escape's no-score note up; the blog's colours; and the list in the entries
   below.
-
-## 2026-11-22, Kamal asked why the Escape shows no vibe score: answered, nothing changed
-
-- **What was asked (Kamal, 22 Nov, in my session):** "Why in empty room escape vibe score is not showing ?"
-- **What I found (read-only; nothing changed, nothing shipped):** it is the rule of 16 Nov (#113), not a fault
-  and not the new colours. The room he was looking at says "People living there now: 0", so it has no household
-  to score people against: everyone in its Escape list comes without a score, and the note "No vibe scores for
-  this room" with "Say who lives there" sits above the list. His other open room has a household with answers,
-  and everyone in its list has a score.
-- **Checked:** the live database, counts only (people listed and people scored for each open room of a real
-  lister: four such rooms, one without scores, for this reason); and today's build in demo mode with the same two
-  cases: no rings and the note in one, a ring on every card in the other; no page errors.
-- **Told Kamal:** why; how to get scores there (say who lives there and answer the 12 questions; if he lives
-  there, his own answers are used); and that scoring a room nobody lives in against the owner would undo part of
-  his own rule of 16 Nov, so it is his call. Two pictures sent.
-- **Noticed, not changed:** on a phone the note starts low on the Escape's first screen and its button is under
-  the bottom bar until you scroll, so it is easy to miss. Left alone until asked.
-- **Need from King:** nothing.
-- **Still with Kamal:** whether a room nobody lives in should show a score after all; and the list in the entry
-  below (the strip behind the clock, the blog's colours and the rest).

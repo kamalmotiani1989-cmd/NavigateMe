@@ -1,0 +1,522 @@
+<title>FindMeFlatMate Motion</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Urbanist:wght@500;600;700;800&display=swap">
+<style>
+/* Layout: a pastel band with the headline, then numbered examples in one column on a phone and two on a wide
+   screen. Each example is a small live piece of the app's own screen (always in the app's light colours) with
+   two lines of plain words under it. */
+:root{
+  --bg:#FFFFFF; --fg:#24272C; --fg-2:#4F545C; --line:#E6E9ED; --soft:#F3F5F8;
+  --accent:#E2461B; --accent-text:#BC360F; --band-a:#DDECF8; --band-b:#CCE3F5; --num-bg:#24272C; --num-fg:#FFFFFF;
+  --display:"DM Serif Display", Georgia, "Times New Roman", serif;
+  --body:Urbanist, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){ --bg:#16181C; --fg:#F1F3F5; --fg-2:#B9BEC6; --line:#30353D; --soft:#22262C;
+    --accent:#FF6B45; --accent-text:#FF9F85; --band-a:#243446; --band-b:#1C2836; --num-bg:#F1F3F5; --num-fg:#16181C; color-scheme:dark }
+}
+:root[data-theme="dark"]{ --bg:#16181C; --fg:#F1F3F5; --fg-2:#B9BEC6; --line:#30353D; --soft:#22262C;
+  --accent:#FF6B45; --accent-text:#FF9F85; --band-a:#243446; --band-b:#1C2836; --num-bg:#F1F3F5; --num-fg:#16181C; color-scheme:dark }
+
+*{box-sizing:border-box}
+body{background:var(--bg); color:var(--fg); font-family:var(--body); font-size:16px; line-height:1.5; font-weight:500}
+.wrap{max-width:1040px; margin-inline:auto; padding-left:max(16px, env(safe-area-inset-left, 0px)); padding-right:max(16px, env(safe-area-inset-right, 0px))}
+.kw{color:var(--accent)}
+
+.top{background:linear-gradient(180deg, var(--band-a), var(--band-b)); margin-top:calc(-1 * env(safe-area-inset-top, 0px));
+  padding-top:calc(env(safe-area-inset-top, 0px) + 2.25rem); padding-bottom:3.25rem}
+.eyebrow{margin:0 0 .5rem; font-size:12.5px; font-weight:800; letter-spacing:.09em; text-transform:uppercase; color:var(--fg-2)}
+.top h1{font-family:var(--display); font-weight:400; font-size:clamp(34px, 9.6vw, 52px); line-height:1.05; letter-spacing:-.01em; margin:0; text-wrap:balance; max-width:14em}
+.top .lead{margin:.9rem 0 0; max-width:38em; color:var(--fg)}
+.page{background:var(--bg); border-radius:28px 28px 0 0; margin-top:-1.75rem; padding-block:1.5rem 3rem}
+.how{display:flex; gap:12px; align-items:flex-start; padding:14px 16px; border:1px solid var(--line); border-radius:18px; background:var(--soft); margin:0 0 1.5rem}
+.how b{font-weight:800}
+.how p{margin:0}
+.today{margin:0 0 2rem}
+.today h2, .after h2{font-family:var(--display); font-weight:400; font-size:24px; margin:0 0 .4rem}
+.today p, .after p{margin:0; color:var(--fg-2); max-width:44em}
+
+.grid{display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap:2.25rem 2rem}
+.ex{display:flex; flex-direction:column; gap:.9rem; min-width:0}
+.ex-h{display:flex; gap:12px; align-items:flex-start}
+.ex-n{flex:none; width:34px; height:34px; border-radius:50%; background:var(--num-bg); color:var(--num-fg); display:grid; place-items:center; font-weight:800; font-variant-numeric:tabular-nums}
+.ex h3{font-family:var(--display); font-weight:400; font-size:24px; line-height:1.15; margin:0; text-wrap:balance}
+.ex .where{margin:.15rem 0 0; font-size:14px; color:var(--fg-2)}
+.ex .say{margin:0; color:var(--fg-2); max-width:36em}
+.play{align-self:flex-start; font:inherit; font-weight:800; font-size:14px; color:var(--fg); background:none; border:1.5px solid var(--line); border-radius:999px; padding:8px 16px; cursor:pointer}
+.play:hover{border-color:var(--fg-2)}
+.play:focus-visible, .stage button:focus-visible, .stage [role="button"]:focus-visible{outline:3px solid var(--accent); outline-offset:2px}
+.after{margin-top:2.5rem; padding-top:1.5rem; border-top:1px solid var(--line)}
+
+/* ---------- the app's own look, inside each stage (fixed colours: this is a picture of the app) ---------- */
+.stage{--a-ink:#24272C; --a-2:#4F545C; --a-line:#E6E9ED; --a-soft:#F3F5F8; --a-orange:#E2461B; --a-orange-text:#BC360F; --a-orange-soft:#FFF1EC;
+  --a-link:#2269C3; --a-ok:#3E6B4E;
+  position:relative; width:100%; max-width:340px; margin-inline:auto; border-radius:28px; overflow:hidden; background:#FFFFFF; color:var(--a-ink);
+  border:1px solid var(--line); box-shadow:0 14px 36px rgba(24,32,48,.12); font-family:var(--body); font-weight:600; line-height:1.3;
+  isolation:isolate; -webkit-user-select:none; user-select:none; -webkit-tap-highlight-color:transparent}
+.stage button{font:inherit; color:inherit; border:0; background:none; padding:0; cursor:pointer}
+.stage .kw{color:var(--a-orange)}
+.serif{font-family:var(--display); font-weight:400}
+.thumb{position:relative; border-radius:20px; overflow:hidden; background:linear-gradient(180deg, var(--t-a, #FCE5C2), var(--t-b, #FDDDAC))}
+.thumb svg.room{position:absolute; inset:0; width:100%; height:100%}
+.tag{position:absolute; left:10px; top:10px; background:#fff; border-radius:999px; padding:5px 11px; font-size:12.5px; font-weight:700}
+.disc{position:relative; width:52px; height:52px; display:grid; place-items:center; color:#fff; font-weight:800; font-size:16px; font-variant-numeric:tabular-nums}
+.disc svg{position:absolute; inset:0; width:100%; height:100%}
+.disc b{position:relative}
+.price{font-family:var(--display); font-size:26px; line-height:1}
+.price span{font-size:.62em; vertical-align:.32em; margin-right:1px}
+.price small{font-family:var(--body); font-size:13px; font-weight:600; color:var(--a-2)}
+.chips{display:flex; flex-wrap:wrap; gap:6px}
+.chips span{background:var(--a-soft); border-radius:999px; padding:4px 10px; font-size:12.5px; font-weight:700}
+.cta{background:var(--a-orange); color:#fff !important; font-weight:800 !important; border-radius:999px; height:48px; padding:0 22px !important; box-shadow:0 8px 18px rgba(226,70,27,.26)}
+
+/* 1 · the score counts up */
+.s-score{padding:14px}
+.s-score .thumb{height:168px}
+.s-score .ringw{position:absolute; right:10px; top:10px}
+.s-score .halo{position:absolute; inset:0; border-radius:50%; border:2px solid #7FC79B; opacity:0}
+.s-score .val{stroke-dasharray:138.2; stroke-dashoffset:18}
+.s-score .strong{position:absolute; right:70px; top:20px; background:#fff; border-radius:999px; padding:6px 12px; font-size:12.5px; font-weight:800; color:var(--a-ok)}
+.s-score .body{padding:14px 4px 2px; display:grid; gap:7px}
+.s-score h4{margin:0; font-size:16.5px; font-weight:800}
+.s-score .loc{color:var(--a-2); font-size:14px}
+.s-score .why{font-size:13.5px; color:var(--a-2)} .s-score .why b{color:var(--a-ink)}
+.s-score.run .val{animation:sweep 1.15s cubic-bezier(.2,.8,.2,1) both}
+.s-score.run .disc{animation:discPop .5s cubic-bezier(.3,1.5,.5,1) 1.1s both}
+.s-score.run .halo{animation:halo .9s ease-out 1.1s both}
+.s-score.run .strong{animation:strongIn .45s cubic-bezier(.2,1.3,.4,1) 1.2s both}
+.s-score.run .why{animation:fadeUp .4s ease 1.45s both}
+@keyframes sweep{from{stroke-dashoffset:138.2}}
+@keyframes discPop{50%{transform:scale(1.14)}}
+@keyframes halo{from{opacity:.7; transform:scale(1)} to{opacity:0; transform:scale(1.75)}}
+@keyframes strongIn{from{opacity:0; transform:translateX(14px) scale(.9)}}
+@keyframes fadeUp{from{opacity:0; transform:translateY(6px)}}
+
+/* 2 · a card opens into the home's page */
+.s-open{height:468px; cursor:pointer}
+.so-list{position:absolute; inset:0; transition:opacity .28s ease, transform .5s cubic-bezier(.2,.8,.2,1)}
+.so-band{height:92px; padding:18px 16px 0; background:linear-gradient(180deg, #DDECF8, #CCE3F5); font-family:var(--display); font-size:21px; line-height:1.1}
+.so-white{position:absolute; left:0; right:0; top:74px; bottom:0; background:#fff; border-radius:22px 22px 0 0}
+.so-card{position:absolute; left:14px; right:14px; top:92px; border-radius:20px; box-shadow:0 6px 20px rgba(24,32,48,.08); background:#fff; padding:164px 14px 14px; display:grid; gap:6px}
+.so-card h4{margin:0; font-size:16px; font-weight:800} .so-card .loc{color:var(--a-2); font-size:13.5px}
+.so-card.two{top:366px; padding-top:14px; height:150px}
+.so-card.two .thumb{height:120px; --t-a:#DDECF8; --t-b:#CCE3F5}
+.so-hero{position:absolute; left:14px; right:14px; top:92px; height:152px; border-radius:20px; overflow:hidden; background:linear-gradient(180deg, #FCE5C2, #FDDDAC);
+  transition:left .52s cubic-bezier(.2,.8,.2,1), right .52s cubic-bezier(.2,.8,.2,1), top .52s cubic-bezier(.2,.8,.2,1), height .52s cubic-bezier(.2,.8,.2,1), border-radius .52s ease}
+.so-hero svg.room{position:absolute; inset:0; width:100%; height:100%}
+.so-hero::after{content:""; position:absolute; inset:0; background:linear-gradient(180deg, rgba(22,24,28,.28) 0, rgba(22,24,28,0) 34%, rgba(22,24,28,.78) 100%); opacity:0; transition:opacity .4s ease}
+.so-hero .tag{transition:opacity .2s ease; z-index:1}
+.so-ring{position:absolute; right:10px; top:10px; z-index:1; transform-origin:100% 100%; transition:top .52s cubic-bezier(.2,.8,.2,1), transform .52s cubic-bezier(.2,.8,.2,1)}
+.so-ring .disc{width:44px; height:44px; font-size:14px}
+.so-back{position:absolute; left:12px; top:12px; width:38px; height:38px; border-radius:50%; background:#fff; display:grid; place-items:center; z-index:1; opacity:0; transform:scale(.6); transition:opacity .25s ease, transform .35s cubic-bezier(.3,1.4,.5,1)}
+.so-title{position:absolute; left:16px; right:86px; bottom:34px; z-index:1; color:#fff; font-family:var(--display); font-size:22px; line-height:1.12; opacity:0; transform:translateY(10px); transition:opacity .3s ease, transform .45s cubic-bezier(.2,.8,.2,1)}
+.so-title small{display:block; font-family:var(--body); font-size:13px; font-weight:600; margin-top:4px}
+.so-sheet{position:absolute; left:0; right:0; top:222px; bottom:0; background:#fff; border-radius:24px 24px 0 0; padding:16px 14px; transform:translateY(105%); transition:transform .55s cubic-bezier(.2,.85,.2,1)}
+.so-sheet p{margin:0 0 10px; font-size:13.5px; color:var(--a-2)}
+.ink{background:#24272C; color:#fff; border-radius:20px; padding:16px}
+.ink h5{margin:0 0 4px; font-family:var(--display); font-weight:400; font-size:21px}
+.ink small{display:block; color:#D5D8DD; font-size:13px; margin-bottom:10px}
+.ink .chips span{background:#353A42; color:#fff} .ink .chips span::before{content:"✓ "; color:#FFB19C}
+.so-bar{position:absolute; left:0; right:0; bottom:0; height:70px; background:#fff; border-top:1px solid var(--a-line); display:flex; align-items:center; justify-content:space-between; padding:0 14px; transform:translateY(100%); transition:transform .45s cubic-bezier(.2,.85,.2,1)}
+.so-bar .price small{display:block; margin-top:3px}
+.so-bar .cta{display:grid; place-items:center; height:44px; padding:0 18px !important; font-size:14.5px}
+.s-open.open .so-list{opacity:0; transform:scale(.97)}
+.s-open.open .so-hero{left:0; right:0; top:0; height:240px; border-radius:0}
+.s-open.open .so-hero::after{opacity:1}
+.s-open.open .so-hero .tag{opacity:0}
+.s-open.open .so-ring{top:158px; transform:scale(1.2)}
+.s-open.open .so-back{opacity:1; transform:none; transition-delay:.28s}
+.s-open.open .so-title{opacity:1; transform:none; transition-delay:.26s}
+.s-open.open .so-sheet{transform:none; transition-delay:.14s}
+.s-open.open .so-bar{transform:none; transition-delay:.3s}
+
+/* 3 · the bottom bar glides */
+.s-tabs{height:252px}
+.st-h{position:absolute; inset:0 0 auto 0; height:150px; padding:22px 16px 0; opacity:0; transition:opacity .35s ease}
+.st-h p{margin:0 0 6px; font-size:12px; font-weight:800; letter-spacing:.09em; text-transform:uppercase; color:var(--a-2)}
+.st-h b{display:block; font-family:var(--display); font-weight:400; font-size:25px; line-height:1.08; transform:translateY(12px); transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.st-h.on{opacity:1} .st-h.on b{transform:none}
+.st-white{position:absolute; left:0; right:0; top:128px; bottom:0; background:#fff; border-radius:22px 22px 0 0}
+.st-nav{position:absolute; left:10px; right:10px; bottom:12px; height:62px; padding:6px; background:rgba(255,255,255,.96); border-radius:31px; box-shadow:0 8px 24px rgba(24,32,48,.16), 0 0 0 1px var(--a-line); display:grid; grid-template-columns:repeat(5, 1fr)}
+.st-pill{position:absolute; left:6px; top:6px; bottom:6px; width:calc((100% - 12px) / 5); border-radius:25px; background:var(--a-orange-soft); transition:transform .46s cubic-bezier(.3,1.35,.5,1)}
+.st-nav button{position:relative; display:grid; justify-items:center; align-content:center; gap:2px; font-size:11.5px; font-weight:700; color:var(--a-2) !important; transition:color .25s ease}
+.st-nav svg{width:22px; height:22px; fill:none; stroke:currentColor; stroke-width:1.9; stroke-linecap:round; stroke-linejoin:round}
+.st-nav button.on{color:var(--a-orange-text) !important} .st-nav button.on svg{color:var(--a-orange); animation:hop .46s cubic-bezier(.3,1.4,.5,1)}
+@keyframes hop{40%{transform:translateY(-5px) scale(1.12)}}
+
+/* 4 · the list re-sorts itself */
+.s-sort{height:392px; padding:14px 10px}
+.sg{position:relative; display:grid; grid-template-columns:repeat(4, 1fr); height:44px; padding:4px; border:1.5px solid var(--a-line); border-radius:14px; background:#fff}
+.sg-pill{position:absolute; left:4px; top:4px; bottom:4px; width:calc((100% - 8px) / 4); border-radius:10px; background:#24272C; transition:transform .42s cubic-bezier(.3,1.2,.5,1)}
+.sg button{position:relative; font-size:11.5px; letter-spacing:-.01em; font-weight:700; color:var(--a-ink) !important; transition:color .25s ease; white-space:nowrap}
+.sg button.on{color:#fff !important}
+.rows{position:relative; margin-top:14px; height:316px}
+.row{position:absolute; left:0; right:0; top:0; height:56px; display:flex; align-items:center; gap:12px; padding:0 4px; transition:transform .5s cubic-bezier(.2,.85,.2,1), opacity .3s ease}
+.row.off{opacity:0; pointer-events:none}
+.row .thumb{flex:none; width:48px; height:48px; border-radius:14px}
+.row div{flex:1; min-width:0} .row b{display:block; font-size:14.5px; font-weight:800; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.row small{display:block; font-size:13px; color:var(--a-2)}
+.row .sc{flex:none; width:36px; height:36px; border-radius:50%; background:#24272C; box-shadow:inset 0 0 0 3px var(--a-ok); color:#fff; display:grid; place-items:center; font-size:13px; font-weight:800; font-variant-numeric:tabular-nums}
+
+/* 5 · send request */
+.s-send{height:216px}
+.sn-sheet{padding:18px 16px 0}
+.sn-sheet p{margin:0; font-size:14px; color:var(--a-2)}
+.sn-toast{margin-top:14px; background:var(--a-soft); border-radius:14px; padding:12px 14px; font-size:14px; font-weight:700; opacity:0; transform:translateY(14px); transition:opacity .3s ease, transform .45s cubic-bezier(.2,1.2,.4,1)}
+.sn-bar{position:absolute; left:0; right:0; bottom:0; height:76px; border-top:1px solid var(--a-line); display:flex; align-items:center; justify-content:space-between; padding:0 14px}
+.sn-bar .price small{display:block; margin-top:3px}
+.sn-btn{position:relative; width:150px; height:48px; border-radius:24px; background:var(--a-orange) !important; color:#fff !important; font-weight:800 !important; font-size:15px; overflow:hidden; box-shadow:0 8px 18px rgba(226,70,27,.26);
+  transition:width .38s cubic-bezier(.3,1.1,.4,1), background-color .3s ease, box-shadow .3s ease, transform .15s ease}
+.sn-btn:active{transform:scale(.96)}
+.sn-btn > *{position:absolute; inset:0; display:grid; place-items:center; transition:opacity .2s ease, transform .3s ease}
+.sn-spin, .sn-done{opacity:0}
+.sn-spin i{width:22px; height:22px; border-radius:50%; border:3px solid rgba(255,255,255,.35); border-top-color:#fff}
+.sn-done{grid-auto-flow:column; justify-content:center; gap:7px}
+.sn-done svg{width:20px; height:20px; fill:none; stroke:#fff; stroke-width:2.6; stroke-linecap:round; stroke-linejoin:round}
+.sn-done path{stroke-dasharray:24; stroke-dashoffset:24}
+.s-send.sending .sn-btn{width:48px}
+.s-send.sending .sn-l1{opacity:0; transform:scale(.8)} .s-send.sending .sn-spin{opacity:1} .s-send.sending .sn-spin i{animation:spin .7s linear infinite}
+.s-send.sent .sn-btn{width:164px; background:#24272C !important; box-shadow:none}
+.s-send.sent .sn-l1{opacity:0} .s-send.sent .sn-done{opacity:1}
+.s-send.sent .sn-done path{stroke-dashoffset:0; transition:stroke-dashoffset .35s ease .15s}
+.s-send.sent .sn-toast{opacity:1; transform:none; transition-delay:.2s}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* 6 · the number unlocks on a yes */
+.s-yes{height:356px; text-align:center; padding:0 16px}
+.y-band{position:absolute; inset:0 0 auto 0; height:104px; background:linear-gradient(180deg, #DDECF8, #CCE3F5)}
+.y-avs{position:relative; display:flex; justify-content:center; padding-top:52px}
+.y-av{width:72px; height:72px; border-radius:50%; border:4px solid #fff; display:grid; place-items:center; font-size:28px; font-weight:800; color:#fff; box-shadow:0 8px 20px rgba(24,32,48,.14)}
+.y-av.a{background:#24272C; margin-right:-12px; z-index:1} .y-av.b{background:#E2461B; margin-left:-12px}
+.y-h{margin:12px 0 2px; font-size:30px; line-height:1.05}
+.y-p{margin:0 0 12px; font-size:14px; color:var(--a-2)}
+.y-num{display:inline-flex; align-items:center; gap:10px; background:var(--a-soft); border-radius:16px; padding:10px 16px}
+.y-num svg{width:20px; height:22px; overflow:visible}
+.y-num .shackle{transform-origin:15px 10px; transform:rotate(38deg) translateY(-1px)}
+.y-d{display:inline-flex; gap:1px; font-family:var(--display); font-size:24px; font-variant-numeric:tabular-nums; perspective:300px}
+.y-d i{display:inline-block; width:14px; font-style:normal} .y-d i.gap{width:8px}
+.y-d i.flip{animation:flip .34s cubic-bezier(.2,1.2,.4,1) both}
+.y-acts{display:flex; gap:8px; justify-content:center; margin-top:12px}
+.y-acts span{height:40px; padding:0 18px; border-radius:999px; display:grid; place-items:center; font-size:14px; font-weight:800; background:#E2461B; color:#fff}
+.y-acts span + span{background:#fff; color:var(--a-ink); box-shadow:inset 0 0 0 1.5px var(--a-line)}
+.s-yes.run .y-av.a{animation:meetA .7s cubic-bezier(.3,1.4,.5,1) both}
+.s-yes.run .y-av.b{animation:meetB .7s cubic-bezier(.3,1.4,.5,1) both}
+.s-yes.run .y-h{animation:fadeUp .4s ease .35s both}
+.s-yes.run .y-p{animation:fadeUp .4s ease .45s both}
+.s-yes.run .y-num{animation:fadeUp .4s ease .55s both}
+.s-yes.run .shackle{animation:unlock .45s cubic-bezier(.3,1.5,.5,1) .85s both}
+.s-yes.run .y-acts{animation:fadeUp .4s ease 1.9s both}
+@keyframes meetA{from{transform:translateX(-46px) scale(.8); opacity:0}}
+@keyframes meetB{from{transform:translateX(46px) scale(.8); opacity:0}}
+@keyframes unlock{from{transform:none}}
+@keyframes flip{from{transform:rotateX(90deg); opacity:0}}
+
+/* 7 · settled, down to zero */
+.s-settle{height:262px}
+.se-band{height:86px; padding:16px 16px 0; background:linear-gradient(180deg, #FFE9E3, #FEDCD2)}
+.se-band p{margin:0 0 2px; font-size:12px; font-weight:800; letter-spacing:.09em; text-transform:uppercase; color:var(--a-2)}
+.se-band b{font-family:var(--display); font-weight:400; font-size:23px}
+.se-card{position:absolute; left:12px; right:12px; top:66px; background:#fff; border-radius:20px; box-shadow:0 6px 20px rgba(24,32,48,.10); padding:14px; transition:background-color .5s ease}
+.se-row{display:flex; align-items:center; gap:12px}
+.se-av{flex:none; width:44px; height:44px; border-radius:50%; background:#24272C; color:#fff; display:grid; place-items:center; font-weight:800}
+.se-row div{flex:1; min-width:0} .se-row b{display:block; font-size:15px; font-weight:800} .se-row small{display:block; font-size:13px; color:var(--a-2)}
+.se-amt{font-family:var(--display); font-size:26px; font-variant-numeric:tabular-nums; color:var(--a-orange-text); transition:color .4s ease}
+.se-meter{height:8px; border-radius:4px; background:var(--a-soft); margin:14px 0; overflow:hidden}
+.se-meter i{display:block; height:100%; width:62%; border-radius:4px; background:var(--a-orange); transition:width .9s cubic-bezier(.3,.7,.2,1), background-color .4s ease}
+.se-foot{position:relative; height:46px}
+.se-btn{position:absolute; inset:0; border-radius:23px; background:var(--a-orange) !important; color:#fff !important; font-weight:800 !important; transition:opacity .25s ease, transform .3s ease}
+.se-btn:active{transform:scale(.97)}
+.se-done{position:absolute; inset:0; display:flex; align-items:center; justify-content:center; gap:8px; font-weight:800; color:var(--a-ok); opacity:0; transform:scale(.9); transition:opacity .3s ease .55s, transform .45s cubic-bezier(.3,1.4,.5,1) .55s}
+.se-done svg{width:26px; height:26px; fill:none; stroke:var(--a-ok); stroke-width:2.4; stroke-linecap:round; stroke-linejoin:round}
+.se-done circle{stroke-dasharray:70; stroke-dashoffset:70} .se-done path{stroke-dasharray:16; stroke-dashoffset:16}
+.s-settle.done .se-card{background:#F1F8F5}
+.s-settle.done .se-amt{color:var(--a-ok)}
+.s-settle.done .se-meter i{width:0}
+.s-settle.done .se-btn{opacity:0; transform:scale(.94); pointer-events:none}
+.s-settle.done .se-done{opacity:1; transform:none}
+.s-settle.done .se-done circle{stroke-dashoffset:0; transition:stroke-dashoffset .5s ease .6s}
+.s-settle.done .se-done path{stroke-dashoffset:0; transition:stroke-dashoffset .3s ease 1s}
+
+/* 8 · party pins drop onto the map */
+.s-map{height:330px; background:#EEF2F6}
+.mp{position:absolute; inset:0; width:100%; height:100%}
+.pin{position:absolute; width:30px; height:38px; margin:-38px 0 0 -15px}
+.pin svg{position:absolute; inset:0; width:100%; height:100%; filter:drop-shadow(0 3px 4px rgba(24,32,48,.25))}
+.pin::after{content:""; position:absolute; left:50%; bottom:-4px; width:16px; height:6px; margin-left:-8px; border-radius:50%; background:rgba(24,32,48,.22)}
+.pin .pulse{position:absolute; left:50%; bottom:-10px; width:20px; height:20px; margin-left:-10px; border-radius:50%; border:2px solid #E2461B; opacity:0}
+.me{position:absolute; left:47%; top:60%; width:18px; height:18px; margin:-9px; border-radius:50%; background:#2269C3; border:3px solid #fff; box-shadow:0 0 0 7px rgba(34,105,195,.18)}
+.mp-card{position:absolute; left:10px; right:10px; bottom:10px; background:#fff; border-radius:18px; padding:12px 14px; box-shadow:0 8px 24px rgba(24,32,48,.16); display:flex; align-items:center; gap:10px}
+.mp-card div{flex:1; min-width:0} .mp-card b{display:block; font-size:15px; font-weight:800} .mp-card small{display:block; font-size:13px; color:var(--a-2)}
+.mp-card span{flex:none; height:38px; padding:0 14px; border-radius:999px; background:#E2461B; color:#fff; font-size:13.5px; font-weight:800; display:grid; place-items:center}
+.s-map.run .pin svg{animation:drop .62s cubic-bezier(.3,1.25,.5,1) calc(var(--i) * 120ms + 150ms) both}
+.s-map.run .pin::after{animation:shadowIn .62s ease calc(var(--i) * 120ms + 150ms) both}
+.s-map.run .pin.near .pulse{animation:pulse 1.3s ease-out 1.05s 3 both}
+.s-map.run .mp-card{animation:cardUp .5s cubic-bezier(.2,1.1,.4,1) 1.05s both}
+@keyframes drop{from{transform:translateY(-190px); opacity:0} 55%{opacity:1}}
+@keyframes shadowIn{from{transform:scale(.2); opacity:0}}
+@keyframes pulse{from{opacity:.8; transform:scale(.6)} to{opacity:0; transform:scale(2.6)}}
+@keyframes cardUp{from{transform:translateY(120%)}}
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="room" viewBox="0 0 320 160" preserveAspectRatio="xMidYMid slice">
+    <rect x="34" y="24" width="76" height="64" rx="8" fill="rgba(255,255,255,.78)"/>
+    <path d="M72 24v64M34 56h76" stroke="rgba(36,39,44,.16)" stroke-width="2"/>
+    <path d="M0 130h320" stroke="rgba(36,39,44,.16)" stroke-width="2"/>
+    <rect x="272" y="70" width="20" height="60" rx="8" fill="#24272C"/>
+    <rect x="150" y="98" width="134" height="32" rx="8" fill="#FFFFFF"/>
+    <rect x="236" y="86" width="38" height="18" rx="8" fill="#FFFFFF"/>
+    <path d="M150 106h80v24h-72a8 8 0 0 1-8-8z" fill="#E2461B"/>
+    <path d="M129 110c-12-14-10-26-2-34 6 10 8 22 2 34zM129 110c10-10 18-12 24-8-6 8-14 10-24 8zM129 110c-10-8-18-8-24-4 6 8 14 8 24 4z" fill="#3E6B4E"/>
+    <path d="M118 108h22l-3 22h-16z" fill="#24272C"/>
+  </symbol>
+  <symbol id="pin" viewBox="0 0 30 38"><path d="M15 37C15 37 2 23.5 2 14.5a13 13 0 0 1 26 0C28 23.5 15 37 15 37z" fill="#E2461B" stroke="#FFFFFF" stroke-width="2"/><circle cx="15" cy="14.5" r="4.6" fill="#FFFFFF"/></symbol>
+</defs></svg>
+
+<header class="top"><div class="wrap">
+  <p class="eyebrow">Motion examples · 6 Dec 2026</p>
+  <h1>Eight ways the app could <span class="kw">move</span></h1>
+  <p class="lead">Every example is live and drawn in the app's own colours. Tap it, or press Play again.</p>
+</div></header>
+
+<div class="page"><main class="wrap">
+  <div class="how"><p><b>How to answer:</b> tell me the numbers you like, for example “1, 3 and 5”. Colours, sign-in and the sign-up questions stay exactly as they are.</p></div>
+
+  <section class="today">
+    <h2>What already moves today</h2>
+    <p>Cards rise in when a list loads. The heart pops when you save a home. Sheets slide up from the bottom. Your avatar blinks and waves. The orange line draws itself under the key word on the first page. Buttons dip a little under your thumb. Everything below would be new.</p>
+  </section>
+
+  <div class="grid">
+
+    <article class="ex">
+      <div class="ex-h"><span class="ex-n">1</span><div><h3>The vibe score counts up</h3><p class="where">On every home's card and page</p></div></div>
+      <div class="stage s-score" data-ex="score">
+        <div class="thumb"><svg class="room" aria-hidden="true"><use href="#room"/></svg><span class="tag">Private room</span>
+          <span class="strong">Strong match</span>
+          <span class="ringw"><i class="halo"></i><span class="disc"><svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="26" fill="#24272C"/><circle cx="26" cy="26" r="22" fill="none" stroke="rgba(255,255,255,.2)" stroke-width="4.5"/><circle class="val" cx="26" cy="26" r="22" fill="none" stroke="#5E9E77" stroke-width="4.5" stroke-linecap="round" transform="rotate(-90 26 26)"/></svg><b class="num">87</b></span></span></div>
+        <div class="body">
+          <div class="price"><span>₹</span>21,500 <small>/month</small></div>
+          <h4>Private room in a 3BHK</h4>
+          <div class="loc">Indiranagar, Bengaluru</div>
+          <div class="why"><b>6 things in common</b> · Veg and eggs · No smoking · Night owls</div>
+        </div>
+      </div>
+      <p class="say">Today the score is simply there. Here the ring sweeps round, the number counts up, and a strong match gets a small glow. The score becomes the first thing the eye lands on.</p>
+      <button class="play" type="button" data-play="score">Play again</button>
+    </article>
+
+    <article class="ex">
+      <div class="ex-h"><span class="ex-n">2</span><div><h3>A card opens into the home's page</h3><p class="where">Discover, Saved and Tribe</p></div></div>
+      <div class="stage s-open" data-ex="open" role="button" tabindex="0" aria-label="Open or close this home">
+        <div class="so-list">
+          <div class="so-band">Here's who you'd <span class="kw">get along</span> with</div>
+          <div class="so-white"></div>
+          <div class="so-card"><div class="price"><span>₹</span>21,500 <small>/month</small></div><h4>Private room in a 3BHK</h4><div class="loc">Indiranagar, Bengaluru</div><div class="chips"><span>3 BHK</span><span>Semi furnished</span></div></div>
+          <div class="so-card two"><div class="thumb"><svg class="room" aria-hidden="true"><use href="#room"/></svg><span class="tag">Shared room</span></div></div>
+        </div>
+        <div class="so-hero"><svg class="room" aria-hidden="true"><use href="#room"/></svg><span class="tag">Private room</span>
+          <span class="so-back" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#24272C" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></span>
+          <span class="so-ring"><span class="disc"><svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="26" fill="#24272C"/><circle cx="26" cy="26" r="22" fill="none" stroke="rgba(255,255,255,.2)" stroke-width="4.5"/><circle cx="26" cy="26" r="22" fill="none" stroke="#5E9E77" stroke-width="4.5" stroke-linecap="round" stroke-dasharray="138.2" stroke-dashoffset="18" transform="rotate(-90 26 26)"/></svg><b>87</b></span></span>
+          <span class="so-title">Private room in a 3BHK<small>Indiranagar, Bengaluru</small></span></div>
+        <div class="so-sheet"><p>Ask about the room when you send a request.</p>
+          <div class="ink"><h5>Who you'd live with</h5><small>A Gen Z household, like you</small><div class="chips"><span>Night owls</span><span>Tidy most days</span><span>Veg and eggs</span></div></div></div>
+        <div class="so-bar"><div class="price"><span>₹</span>21,500<small>/month + expenses</small></div><span class="cta">Send request</span></div>
+      </div>
+      <p class="say">Today the new page simply appears. Here the picture you tapped grows into the top of the page and the rest follows it up, so you never lose your place. Tap the card to open it, and tap again to go back.</p>
+      <button class="play" type="button" data-play="open">Play again</button>
+    </article>
+
+    <article class="ex">
+      <div class="ex-h"><span class="ex-n">3</span><div><h3>The bottom bar glides</h3><p class="where">Every screen</p></div></div>
+      <div class="stage s-tabs" data-ex="tabs">
+        <div class="st-h on" style="background:linear-gradient(180deg,#DDECF8,#CCE3F5)"><p>Discover</p><b>Here's who you'd <span class="kw">get along</span> with</b></div>
+        <div class="st-h" style="background:linear-gradient(180deg,#E7F3F3,#D1E5E4)"><p>Tribe</p><b>Find your <span class="kw">people</span></b></div>
+        <div class="st-h" style="background:linear-gradient(180deg,#FEF0BE,#FDE698)"><p>Parties nearby</p><b>House parties, <span class="kw">round the corner.</span></b></div>
+        <div class="st-h" style="background:linear-gradient(180deg,#FFE9E3,#FEDCD2)"><p>Flatsplits</p><b>Split the bills. <span class="kw">Stay friends.</span></b></div>
+        <div class="st-h" style="background:linear-gradient(180deg,#FCE5C2,#FDDDAC)"><p>FlatMart</p><b>Buy and sell with people <span class="kw">nearby.</span></b></div>
+        <div class="st-white"></div>
+        <nav class="st-nav" aria-label="Example tabs"><i class="st-pill"></i>
+          <button type="button" class="on" data-tab="0"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg>Discover</button>
+          <button type="button" data-tab="1"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="8" r="3"/><circle cx="16.5" cy="9" r="2.5"/><path d="M2.5 20c.8-3.6 3-5.5 5.5-5.5s4.7 1.9 5.5 5.5"/><path d="M14 14.6c.8-.4 1.6-.6 2.5-.6 2.2 0 4 1.6 4.8 4.5"/></svg>Tribe</button>
+          <button type="button" data-tab="2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l5-14 9 9-14 5z"/><path d="M14 4l1-2M18 8l2-1M15 9l4-4M10 3c1 1 1 2 0 3M21 14c-1-1-2-1-3 0"/></svg>Parties</button>
+          <button type="button" data-tab="3"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg>Splits</button>
+          <button type="button" data-tab="4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10h16v10H4z"/><path d="M3 10l2-5h14l2 5"/><path d="M10 20v-5h4v5"/></svg>Market</button>
+        </nav>
+      </div>
+      <p class="say">Today the highlight fades from one tab to the next. Here it slides across, the icon gives a small hop, and the new screen's headline settles in. Tap the tabs.</p>
+      <button class="play" type="button" data-play="tabs">Play again</button>
+    </article>
+
+    <article class="ex">
+      <div class="ex-h"><span class="ex-n">4</span><div><h3>The list re-sorts itself</h3><p class="where">Discover's filters</p></div></div>
+      <div class="stage s-sort" data-ex="sort">
+        <div class="sg" role="group" aria-label="What you are looking for"><i class="sg-pill"></i>
+          <button type="button" class="on" data-kind="room">Private room</button><button type="button" data-kind="shared">Shared room</button><button type="button" data-kind="flat">Whole flat</button><button type="button" data-kind="any">Any</button></div>
+        <div class="rows">
+          <div class="row" data-k="room" data-s="87" style="transform:translateY(0)"><span class="thumb"><svg class="room" aria-hidden="true"><use href="#room"/></svg></span><div><b>Private room in a 3BHK</b><small>Indiranagar · ₹21,500</small></div><span class="sc">87</span></div>
+          <div class="row" data-k="room" data-s="80" style="transform:translateY(64px)"><span class="thumb" style="--t-a:#DDECF8;--t-b:#CCE3F5"><svg class="room" aria-hidden="true"><use href="#room"/></svg></span><div><b>Sunny room near the metro</b><small>HSR Layout · ₹15,000</small></div><span class="sc">80</span></div>
+          <div class="row off" data-k="shared" data-s="74" style="transform:translateY(128px) scale(.94)"><span class="thumb" style="--t-a:#E7F3F3;--t-b:#D1E5E4"><svg class="room" aria-hidden="true"><use href="#room"/></svg></span><div><b>Twin sharing in a 2BHK</b><small>Koramangala · ₹9,500</small></div><span class="sc">74</span></div>
+          <div class="row" data-k="room" data-s="71" style="transform:translateY(128px)"><span class="thumb" style="--t-a:#FFE9E3;--t-b:#FEDCD2"><svg class="room" aria-hidden="true"><use href="#room"/></svg></span><div><b>Room with a balcony</b><small>Jayanagar · ₹18,000</small></div><span class="sc">71</span></div>
+          <div class="row off" data-k="flat" data-s="68" style="transform:translateY(192px) scale(.94)"><span class="thumb" style="--t-a:#FEF0BE;--t-b:#FDE698"><svg class="room" aria-hidden="true"><use href="#room"/></svg></span><div><b>Whole 2BHK to take over</b><small>Whitefield · ₹32,000</small></div><span class="sc">68</span></div>
+        </div>
+      </div>
+      <p class="say">Today a filter draws the list again from the top. Here the dark pill glides and the homes slide to their new places, so you can see what left and what stayed. Tap the filters.</p>
+      <button class="play" type="button" data-play="sort">Play again</button>
+    </article>
+
+    <article class="ex">
+      <div class="ex-h"><span class="ex-n">5</span><div><h3>The button shows your request went</h3><p class="where">A home's page</p></div></div>
+      <div class="stage s-send" data-ex="send">
+        <div class="sn-sheet"><p>Ask about the room when you send a request.</p><div class="sn-toast">The flatmates usually reply in a few days.</div></div>
+        <div class="sn-bar"><div class="price"><span>₹</span>21,500<small>/month + expenses</small></div>
+          <button class="sn-btn" type="button" aria-label="Send request"><span class="sn-l1">Send request</span><span class="sn-spin"><i></i></span><span class="sn-done"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Request sent</span></button></div>
+      </div>
+      <p class="say">Today a short message pops up after you send. Here the button itself closes into a circle, draws a tick and says the request went. Tap the button.</p>
+      <button class="play" type="button" data-play="send">Play again</button>
+    </article>
+
+    <article class="ex">
+      <div class="ex-h"><span class="ex-n">6</span><div><h3>The number unlocks on a yes</h3><p class="where">When someone says yes to you</p></div></div>
+      <div class="stage s-yes" data-ex="yes">
+        <div class="y-band"></div>
+        <div class="y-avs"><span class="y-av a">N</span><span class="y-av b">A</span></div>
+        <div class="y-h serif">It's a <span class="kw">yes!</span></div>
+        <p class="y-p">Aditi said yes. You can see each other's number now.</p>
+        <div class="y-num"><svg viewBox="0 0 20 22" aria-hidden="true"><path class="shackle" d="M5 10V7a5 5 0 0 1 10 0v3" fill="none" stroke="#24272C" stroke-width="2.4" stroke-linecap="round"/><rect x="2" y="10" width="16" height="11" rx="3" fill="#24272C"/></svg>
+          <span class="y-d" data-n="98765 43210" aria-label="Example number"></span></div>
+        <div class="y-acts"><span>Call</span><span>WhatsApp</span></div>
+      </div>
+      <p class="say">This is the moment the app is built around. The two of you come together, the lock opens, and the number turns over one digit at a time. The number shown is made up.</p>
+      <button class="play" type="button" data-play="yes">Play again</button>
+    </article>
+
+    <article class="ex">
+      <div class="ex-h"><span class="ex-n">7</span><div><h3>Settled, down to zero</h3><p class="where">Flatsplits</p></div></div>
+      <div class="stage s-settle" data-ex="settle">
+        <div class="se-band"><p>Flatsplits</p><b>Flat 304</b></div>
+        <div class="se-card">
+          <div class="se-row"><span class="se-av">M</span><div><b>You owe Meera</b><small>Rent and Wi-Fi, December</small></div><span class="se-amt">₹<span class="se-n">1,250</span></span></div>
+          <div class="se-meter"><i></i></div>
+          <div class="se-foot"><button class="se-btn" type="button">Settle up</button>
+            <div class="se-done"><svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="11" transform="rotate(-90 13 13)"/><path d="M8 13.5l3.4 3.4L18 10"/></svg>All settled with Meera</div></div>
+        </div>
+      </div>
+      <p class="say">Today the amount just changes. Here it counts down to zero, the bar empties and a tick draws itself. Paying someone back should feel like something. Tap Settle up.</p>
+      <button class="play" type="button" data-play="settle">Play again</button>
+    </article>
+
+    <article class="ex">
+      <div class="ex-h"><span class="ex-n">8</span><div><h3>Party pins drop onto the map</h3><p class="where">Parties</p></div></div>
+      <div class="stage s-map" data-ex="map">
+        <svg class="mp" viewBox="0 0 340 330" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <rect width="340" height="330" fill="#EEF2F6"/>
+          <path d="M-10 250c60-30 90-10 130-40s70-20 110-60 70-30 120-50v240H-10z" fill="#DCEBD9"/>
+          <path d="M230 30c30-10 70 0 80 26s-10 50-44 52-58-20-56-44 6-28 20-34z" fill="#CFE3F4"/>
+          <g fill="none" stroke="#FFFFFF" stroke-linecap="round"><path d="M-10 96h360" stroke-width="12"/><path d="M96 -10v350" stroke-width="12"/><path d="M-10 196l360-70" stroke-width="9"/><path d="M196 -10l40 350" stroke-width="9"/><path d="M-10 290h200" stroke-width="7"/><path d="M270 150v190" stroke-width="7"/></g>
+        </svg>
+        <span class="pin" style="left:22%; top:30%; --i:0"><svg aria-hidden="true"><use href="#pin"/></svg></span>
+        <span class="pin" style="left:74%; top:22%; --i:1"><svg aria-hidden="true"><use href="#pin"/></svg></span>
+        <span class="pin near" style="left:58%; top:50%; --i:2"><i class="pulse"></i><svg aria-hidden="true"><use href="#pin"/></svg></span>
+        <span class="pin" style="left:17%; top:64%; --i:3"><svg aria-hidden="true"><use href="#pin"/></svg></span>
+        <span class="pin" style="left:86%; top:60%; --i:4"><svg aria-hidden="true"><use href="#pin"/></svg></span>
+        <span class="me" aria-hidden="true"></span>
+        <div class="mp-card"><div><b>House party in Indiranagar</b><small>Sat 8 pm · 1.2 km away · 6 going</small></div><span>Ask to join</span></div>
+      </div>
+      <p class="say">Today the pins are simply there when the map opens. Here they drop in one by one, the nearest one pulses, and its card slides up.</p>
+      <button class="play" type="button" data-play="map">Play again</button>
+    </article>
+
+  </div>
+
+  <section class="after">
+    <h2>What stays the same</h2>
+    <p>Nothing here changes a colour, the sign-in or a sign-up question. Each movement lasts about half a second, so the app never feels slower. People who have switched off motion on their phone see none of it, as today.</p>
+  </section>
+</main></div>
+
+<script>
+(function(){
+  var $ = function(s, r){ return (r || document).querySelector(s); };
+  var $$ = function(s, r){ return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var stage = function(k){ return $('.stage[data-ex="' + k + '"]'); };
+  var timers = {};
+  var later = function(k, ms, fn){ (timers[k] = timers[k] || []).push(setTimeout(fn, ms)); };
+  var clear = function(k){ (timers[k] || []).forEach(clearTimeout); timers[k] = []; };
+  var rerun = function(el){ el.classList.remove("run"); void el.offsetWidth; el.classList.add("run"); };
+  var count = function(el, from, to, ms, fmt){
+    var t0 = performance.now(); cancelAnimationFrame(el._raf);
+    var step = function(t){ var p = Math.min(1, (t - t0) / ms), e = 1 - Math.pow(1 - p, 3);
+      el.textContent = fmt(Math.round(from + (to - from) * e)); if(p < 1) el._raf = requestAnimationFrame(step); };
+    el._raf = requestAnimationFrame(step);
+  };
+  var inr = function(n){ return n.toLocaleString("en-IN"); };
+
+  /* 3 · tabs */
+  var tabs = stage("tabs"), tabBtns = $$(".st-nav button", tabs), heads = $$(".st-h", tabs);
+  var setTab = function(i){
+    $(".st-pill", tabs).style.transform = "translateX(" + (i * 100) + "%)";
+    tabBtns.forEach(function(b, j){ b.classList.toggle("on", j === i); });
+    heads.forEach(function(h, j){ h.classList.toggle("on", j === i); });
+  };
+  tabBtns.forEach(function(b){ b.addEventListener("click", function(){ clear("tabs"); setTab(+b.dataset.tab); }); });
+
+  /* 4 · filters */
+  var sort = stage("sort"), kindBtns = $$(".sg button", sort), rows = $$(".row", sort);
+  var setKind = function(k){
+    kindBtns.forEach(function(b, j){ var on = b.dataset.kind === k; b.classList.toggle("on", on); if(on) $(".sg-pill", sort).style.transform = "translateX(" + (j * 100) + "%)"; });
+    var shown = rows.filter(function(r){ return k === "any" || r.dataset.k === k; }).sort(function(a, b){ return b.dataset.s - a.dataset.s; });
+    rows.forEach(function(r){ var i = shown.indexOf(r), was = parseFloat((r.style.transform.match(/translateY\(([-\d.]+)px/) || [0, 0])[1]);
+      r.classList.toggle("off", i < 0);
+      r.style.transform = i < 0 ? "translateY(" + was + "px) scale(.94)" : "translateY(" + (i * 64) + "px)"; });
+  };
+  kindBtns.forEach(function(b){ b.addEventListener("click", function(){ clear("sort"); setKind(b.dataset.kind); }); });
+
+  /* 5 · send request */
+  var send = stage("send");
+  var sendGo = function(){ if(send.classList.contains("sending")) return;
+    if(send.classList.contains("sent")){ send.classList.remove("sent"); return; }
+    send.classList.add("sending"); later("send", 850, function(){ send.classList.remove("sending"); send.classList.add("sent"); }); };
+  $(".sn-btn", send).addEventListener("click", function(){ clear("send"); send.classList.remove("sending"); sendGo(); });
+
+  /* 6 · the number */
+  var yes = stage("yes"), yd = $(".y-d", yes), digits = yd.dataset.n.split("");
+  var drawDigits = function(masked){ yd.innerHTML = digits.map(function(c){ return c === " " ? '<i class="gap"></i>' : "<i>" + (masked ? "•" : c) + "</i>"; }).join(""); };
+  drawDigits(false);
+
+  /* 7 · settle */
+  var settle = stage("settle"), amt = $(".se-n", settle);
+  var settleGo = function(){ if(settle.classList.contains("done")) return; settle.classList.add("done"); count(amt, 1250, 0, 900, inr); };
+  var settleReset = function(){ cancelAnimationFrame(amt._raf); settle.classList.remove("done"); amt.textContent = "1,250"; };
+  $(".se-btn", settle).addEventListener("click", function(){ clear("settle"); settleGo(); });
+
+  /* 2 · open and close */
+  var open = stage("open");
+  var toggleOpen = function(){ clear("open"); open.classList.toggle("open"); };
+  open.addEventListener("click", toggleOpen);
+  open.addEventListener("keydown", function(e){ if(e.key === "Enter" || e.key === " "){ e.preventDefault(); toggleOpen(); } });
+
+  var play = {
+    score: function(){ var s = stage("score"); rerun(s); count($(".num", s), 0, 87, 1150, String); },
+    open: function(){ clear("open"); open.classList.remove("open");
+      later("open", 350, function(){ open.classList.add("open"); }); later("open", 3300, function(){ open.classList.remove("open"); }); },
+    tabs: function(){ clear("tabs"); setTab(0); [1, 2, 3, 4, 0].forEach(function(i, n){ later("tabs", 700 + n * 1000, function(){ setTab(i); }); }); },
+    sort: function(){ clear("sort"); setKind("room"); [["any", 700], ["shared", 2000], ["flat", 3200], ["room", 4400]].forEach(function(x){ later("sort", x[1], function(){ setKind(x[0]); }); }); },
+    send: function(){ clear("send"); send.classList.remove("sending", "sent"); later("send", 600, sendGo); },
+    yes: function(){ clear("yes"); drawDigits(true); rerun(yes);
+      $$("i:not(.gap)", yd).forEach(function(el, i){ later("yes", 1150 + i * 70, function(){ el.textContent = digits.filter(function(c){ return c !== " "; })[i]; el.classList.add("flip"); }); }); },
+    settle: function(){ clear("settle"); settleReset(); later("settle", 700, settleGo); },
+    map: function(){ rerun(stage("map")); }
+  };
+  $$("[data-play]").forEach(function(b){ b.addEventListener("click", function(){ play[b.dataset.play](); }); });
+
+  /* each example plays once when it first comes into view, unless the phone asks for less motion */
+  if(!reduce && "IntersectionObserver" in window){
+    var seen = {};
+    var io = new IntersectionObserver(function(es){ es.forEach(function(e){ var k = e.target.dataset.ex;
+      if(e.isIntersecting && !seen[k]){ seen[k] = 1; io.unobserve(e.target); play[k](); } }); }, { threshold: .6 });
+    $$(".stage").forEach(function(s){ io.observe(s); });
+  }
+})();
+</script>
