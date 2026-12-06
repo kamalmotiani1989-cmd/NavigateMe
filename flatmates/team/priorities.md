@@ -4,7 +4,7 @@ _Updated by King after each weekly review and whenever Kamal changes direction. 
 every routine and task._
 _Last update: 17 Nov 2026._
 
-## State of play (22 Nov)
+## State of play (6 Dec)
 - **Live now:** the colours of 22 Nov on every screen (#123: white page, a pastel band per screen, orange-red buttons,
   blue links, charcoal sheets; Android build 226), over the layout and type of the reel look (#117, 18 Nov: big serif
   headlines, one key word in each main headline, the dark sheet on a home's page); the Parties feed, a party's page, hosting on one sheet and the map
@@ -21,8 +21,11 @@ _Last update: 17 Nov 2026._
   not carry it; Android build 224 holds the same app as 223. King read the two legal and money articles in full and
   checked five of their news and government figures by search: all held. Nobody on the team can open the source pages
   themselves (network limits).
-- **Sample parties in the live database (#119, 18 Nov, Kamal's ask for testing):** 15, each tagged "Sample", the last
-  one ends on 5 Dec. None may be live when sign-up opens.
+- **Sample parties in the live database (#119, 18 Nov, Kamal's ask for testing):** 15, each tagged "Sample". The last one
+  ended on 5 Dec, so none is showing now; Teche can make them again on Kamal's word. None may be live when sign-up opens.
+- **No work between 24 Nov and 6 Dec.** The look is still the colours of 22 Nov; Kamal has seen eight other looks as
+  pictures and has not picked one. King's working files for those pictures and for the ten reels were on a temporary
+  disk that has since been cleared: Kamal has the pictures and videos he was sent; changes mean drawing them again.
 - **All work is paused by Kamal (6 Nov), and so are the daily shifts and weekly routines.** Work only on a task Kamal
   or King gives you directly, and stop when it is done.
 - **The hold is lifted (Kamal, 8 Nov).** findmeflatmate.com serves the app, the database hold is off, the Android app
@@ -176,10 +179,22 @@ STANDING (Kamal, 16 Nov): the logo and its colours never change with the look. T
    for Kamal. Same rules as all public copy: "launching soon", facts with a source, nothing about how the app works.
 
 ## Salu (community)
+0. The groups are approached through their admins only (6 Dec: a request to scrape them was refused, see Decisions). Nothing
+   is copied out of a group, by hand or by tool.
 1. No group post that sends people to sign up until Kamal opens sign-up; admin requests and value-first drafts only.
 2. On resume: the Wednesday pack from groups at `rules read` or better; the college outreach drafts are with Kamal.
 
 ## Decisions waiting for Kamal
+- **Pune's Facebook flat and flatmate groups (6 Dec):** Kamal asked Teche to scrape them, then to take the posts out of
+  the page with the browser's Inspect. Teche said no both times and built nothing; King backs that. Reasons: Facebook's
+  terms forbid collecting by automated means without its permission and its groups route for outside apps closed on
+  22 April 2024; the posts carry private people's names, numbers and photos, and a members-only group is not public
+  data; copied posts would break the first page's own promise ("Listed by owners and the flatmates who live there");
+  and being caught would get us banned from the groups Salu is asking admins about. Three clean ways instead, Kamal's
+  pick: (1) "paste your Facebook post": a poster pastes their own post and the app fills the room form; (2) Salu's
+  route: the admins' permission and a post once sign-up opens; (3) Kamal pastes 20 to 30 posts to Teche and gets back a
+  table of areas, rents and asks, with no names or numbers. King recommends 1 and 3 now, and 2 as planned. None of
+  them brings a single person in until sign-up opens.
 - **Minimal colours (Kamal, 24 Nov, in King's session: "Can we use minimalism colors"): a preview only, nothing changed.**
   King drew three ways over today's build by overriding colour tokens in the browser and sent Kamal the pictures beside
   today's. On his pick it becomes Teche's task (every screen, the Android bars, the blog in the same go, tests and
