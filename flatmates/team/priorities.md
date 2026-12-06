@@ -199,6 +199,10 @@ STANDING (Kamal, 16 Nov): the logo and its colours never change with the look. T
   What King put to Kamal instead, for the thing he is after (rooms in the app on day one): Kamal himself messages the
   people who posted, one by one, with a note Salu drafts; whoever says yes pastes their own post and the app makes the
   listing (way 1). A person writing to a person is allowed; a tool collecting names and numbers is not.
+  A fourth ask the same day, "Build me a tool i will self scappe it from my facebook id": the same answer, because who
+  runs it does not change what it collects, and it is his own account that would be banned. On offer and waiting for
+  his yes: way 3 as a page he uses himself (he copies posts by hand, pastes them, and gets the table with names and
+  numbers left out), and way 1.
 - **Minimal colours (Kamal, 24 Nov, in King's session: "Can we use minimalism colors"): a preview only, nothing changed.**
   King drew three ways over today's build by overriding colour tokens in the browser and sent Kamal the pictures beside
   today's. On his pick it becomes Teche's task (every screen, the Android bars, the blog in the same go, tests and
