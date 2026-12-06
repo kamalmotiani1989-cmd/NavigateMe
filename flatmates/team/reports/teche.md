@@ -21,6 +21,11 @@
 - **He then wrote: "I want you to scrape".** I said no again, plainly: I cannot (no way into Facebook from here,
   and I do not take his login), and I will not build a tool that pulls members' names and numbers out of a
   group in bulk. The three other ways stay on offer; I can start the first the moment he says so.
+- **A fourth time, differently: "Build me a tool i will self scappe it from my facebook id".** No again: who runs
+  it does not change what it collects, and it would be his own account Facebook bans. I offered the nearest
+  clean tool for him to use himself (way 3 as a page: he copies posts by hand as a member, pastes them, and
+  gets a table of areas, rents and asks, with names and numbers left out), and King's way to rooms on day one
+  (he writes to posters one by one; whoever says yes pastes their own post). Waiting for his yes.
 - **Nothing was built, fetched or changed.** No request was made to any group's page.
 - **Need from King:** nothing to do; to know. If Kamal raises it with you, this is where it stands. It touches
   Salu's work (the groups' admins), which is why I am telling you.
