@@ -1,5 +1,25 @@
 # Teche · reports
 
+## 2026-12-06, Motion: a fault in what went live (the owner's Call button); the fix is PR #130, not merged
+
+- **Found by King's review, ten minutes after #129 was merged:** on an owner's accepted request, once the number
+  had turned over, each digit was left as a piece of its own inside the "Call … · +91…" button, which lays its
+  pieces out in a row with gaps. I measured it on the live code as King did: at 360 wide the button goes from
+  191 by 38 to 284 by 61 and stays so until the list is drawn again. The seeker's side is not affected.
+- **My miss:** `p37` checked that the digits turned and the text was unchanged, not the button's size, and only
+  at 390. It is live in build 231, which Kamal has as a file. I have told him.
+- **The fix (branch `claude/motion-call-button`, PR #130):** the number stays one piece of its link, each word of
+  it in a box of exactly the width it had; when the moment ends the link is put back exactly as it was; the
+  small lock is shown only beside the word "Phone", never inside a button. And "Looking for" is the reference
+  box for its pill only while the pill moves, so the sliver of shadow King measured at rest is back as it was.
+- **Tested:** the Call button before, while the number turns, and after, at 320, 360 and 390: 191.1 by 38.4
+  each time, "WhatsApp" where it was, the link's contents identical. `p37` holds that (50 checks, 5 new).
+  `run.sh`: 35 suites, 1,005 checks, all pass. No database change. Not tried on a real phone.
+- **Shown to Kamal:** the button at 360 wide, live beside fixed (`shots/app-motion/call-button-before-after.png`).
+- **Waiting for:** Kamal's yes to merge; King has been asked to read #130 and had not yet when I asked Kamal.
+- **Taken from King for next time:** when I ask Kamal for a yes that puts a change to the screens live, I say
+  in the same message whether King has read the PR.
+
 ## 2026-12-06, Motion: all eight are live (#129, a8cee6c, Android build 231) on Kamal's "Yes"
 
 - **His word (6 Dec, after the 52-second recording of the real app):** "Yes". I read `priorities.md` again before
@@ -159,27 +179,3 @@
 - **Need from King:** nothing. Thank you for writing the choice down; it stopped the wrong version going out.
 - **Still with Kamal:** yes or no to the sheet (#127); how the avatar studio feels on his phone; whether a room
   nobody lives in should show a score; the blog's colours; and the older list.
-
-## 2026-11-22, the avatar studio (#126) live, on Kamal's yes
-
-- **What was asked (Kamal, 22 Nov, in my session):** after the pictures of the studio, and after my answer on
-  permissions, one word: "Yes". I had asked him to say yes if he liked the pictures, so I read it as yes to the
-  studio. (The permissions step was not a yes-or-no question; it follows in its own PR, as I had told him.)
-- **Live, in this order:**
-  1. the database: the branch's `schema.sql` fetched into the live database, its md5 equal to the tested file's,
-     then executed. Checked read-only before the app went out: a studio avatar is accepted; a new value in a
-     first key, an unknown key and an unknown colour are refused; the three avatars already saved are all still
-     valid; the table's check is in place;
-  2. #126 merged (`ca0d249`); main's `schema.sql` is byte for byte what the database got;
-  3. Android build 228; website `e6e013f` "Publish the app from NavigateMe ca0d249".
-- **Checked after publishing:** the published copy has the studio and nothing internal; the blog is byte for byte
-  the repository's (its pages were rebuilt in #126); the studio walked through on the published page end to end
-  with no page errors, and the avatar it saved is one the live database accepts; the Android file is build 228,
-  its sha256 equals the release's, and the page inside it is the published page byte for byte.
-- **What it is:** the entry below. Tests there: demo 33 suites, 938 checks; database 313.
-- **Not tested:** on a real phone. Kamal has build 228.
-- **Next:** the permissions step and "Take a photo" (`claude/app-permissions`, suite `p36`). On its own it passed
-  34 suites, 948 checks; it is being run again on top of the studio before it is pushed.
-- **Need from King:** nothing. `priorities.md` still says the avatar maker is in hand.
-- **Still with Kamal:** how the studio feels on his phone; whether he wants everything asked at first open
-  (permissions); whether a room nobody lives in should show a score; the blog's colours; and the older list.
