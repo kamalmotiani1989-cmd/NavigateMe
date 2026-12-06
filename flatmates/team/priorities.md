@@ -195,6 +195,10 @@ STANDING (Kamal, 16 Nov): the logo and its colours never change with the look. T
   route: the admins' permission and a post once sign-up opens; (3) Kamal pastes 20 to 30 posts to Teche and gets back a
   table of areas, rents and asks, with no names or numbers. King recommends 1 and 3 now, and 2 as planned. None of
   them brings a single person in until sign-up opens.
+  Kamal asked Teche a third time the same day ("I want you to scrape"); the answer stayed no, from Teche and from King.
+  What King put to Kamal instead, for the thing he is after (rooms in the app on day one): Kamal himself messages the
+  people who posted, one by one, with a note Salu drafts; whoever says yes pastes their own post and the app makes the
+  listing (way 1). A person writing to a person is allowed; a tool collecting names and numbers is not.
 - **Minimal colours (Kamal, 24 Nov, in King's session: "Can we use minimalism colors"): a preview only, nothing changed.**
   King drew three ways over today's build by overriding colour tokens in the browser and sent Kamal the pictures beside
   today's. On his pick it becomes Teche's task (every screen, the Android bars, the blog in the same go, tests and
