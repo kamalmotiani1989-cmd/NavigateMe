@@ -1246,6 +1246,50 @@ The cool tints of the older looks (`--teal-95` and the like) are set to warm one
 people and rooms keep their own colours; `p31` checks that nothing else still shows the old orange, lavender,
 butter, mint or teal, or the peach tints of 16 Nov.
 
+## Motion (Kamal, 6 Dec 2026)
+Kamal asked for motion ("Can we build some motion in the app. Can u show me some examples") and, of eight examples he
+was shown moving, said "Do all". What all eight keep to:
+- **About half a second each**, made of transform and opacity (plus a ring's stroke, a button's width and one
+  background). Nothing has to finish before the app can be used.
+- **No words were added.** The examples carried three ("Strong match", a reply line, "It's a yes!"); none is in the app.
+- **With "reduce motion" on, none of it runs**: the script asks first (`calm()`), and the styles that start by
+  themselves sit inside `@media (prefers-reduced-motion:no-preference)`.
+- **What is real stays real.** A score, a phone number and a balance are never rewritten while they move: the moving
+  figure is drawn over them from an attribute (`data-m`), and a number's digits are only turned into place.
+
+The eight:
+1. **The vibe score counts up.** The ring's stroke sweeps round and the number counts from nothing; a strong fit
+   (75 and over) gets a short glow. A card's ring does it once, when it first comes onto the screen (not again when
+   the list is redrawn); the big ring on a home's page does it each time the page opens.
+2. **A card opens into the home's page** (phones, where the page fills the screen). The page's picture grows from
+   where the card's picture was and the rest of the page comes up after it. When the page closes, the card you came
+   from settles, so you see where you were. Opened any other way (a link, a notification) the page just opens.
+3. **The bottom bar glides.** A pill glides from the tab you were on to the tab you tapped, in that tab's colour,
+   its icon hops once, and the new screen's headline settles in. The pill is there only while it moves: at rest
+   each tab has its own background, as before. The phone's bar only.
+4. **The list re-sorts itself.** On Discover the dark pill of "Looking for" glides to the choice in the same way,
+   and when the list is drawn again (a choice, a filter, a sort) the homes that are still there slide to their new
+   places and the new ones fade in.
+5. **The Send request button shows it went.** It closes into a circle while the request goes, draws a tick and says
+   "Request sent" (the page's own words), and then the page shows its usual "Request sent". If the request cannot
+   be sent the button is put back as it was.
+6. **The number unlocks on a yes.** The first time an accepted number is on the screen (a home whose owner accepted
+   you; for an owner, an accepted request), a small lock opens beside it and the number turns over one digit at a
+   time. On a home's page you and the owner's initial stand side by side above it and come together. Once for each
+   home or request, remembered on the device (`state.yesSeen`).
+7. **A Flatsplits balance runs to its new amount.** In the group you have open, when your balance changes (a
+   payment, an expense) the amount runs from the old figure to the new; at nothing, a tick is drawn before "All
+   settled up".
+8. **Party pins drop onto the map.** The first time the Parties map is drawn its pins drop in one after another and
+   the one nearest you pulses twice; a pin's card slides in when you tap it. "You" does not move.
+
+Already there before 6 Dec, and unchanged: cards rise in when a list loads, the heart pops when you save, sheets
+slide up, the avatar's blink and wave, the line drawn under the key word on the first page, buttons dipping under a
+thumb.
+
+Code: the `Motion` object in `index.html` (hooks in `renderNav`, `renderDiscover`, `openListing`, `sendRequest`,
+`drawSplitGroup` and `drawPnMap`) and the last block of the stylesheet. Checks: `p37`.
+
 ## Files
 
 - `index.html`: the whole app (onboarding, browse, requests, approvals, post, pay, visits). No build step.
