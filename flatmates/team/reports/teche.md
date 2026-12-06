@@ -37,6 +37,10 @@
   read of the description; where two rents disagree the field stays empty; filled fields carry a mark and
   "More details" opens itself; a seeker's post fills nothing; nothing typed is overwritten, with an Undo; no
   clipboard reading. Seen on the way, not in this item: the description box takes a typed phone number today.
+- **A sixth time: "How should i run from my facebook id ?"** Told him there is nothing to run: no scraper was
+  built and none will be, so there are no steps for it. Gave him what he can do from his own account by hand:
+  copy 20 to 30 posts and paste them to me for a table (areas, rents, asks; no names, no numbers); and, once
+  sign-up is open, write to posters one at a time, who then paste their own post. Asked again for his yes.
 - **Nothing was built, fetched or changed.** No request was made to any group's page.
 - **Need from King:** nothing to do; to know. If Kamal raises it with you, this is where it stands. It touches
   Salu's work (the groups' admins), which is why I am telling you.
