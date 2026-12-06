@@ -44,7 +44,23 @@ _Last update: 6 Dec 2026._
 
 ## Teche (tech)
 STANDING (Kamal, 16 Nov): the logo and its colours never change with the look. The 9 Nov logo files stay as they are.
-000000000000. **Motion: eight examples shown, Kamal is choosing. Nothing is built.** Kamal, 6 Dec, in Teche's session: "Can we
+000000000000. **Motion: all eight are built (PR #129, not merged). ONE FIX BEFORE IT GOES LIVE, even on Kamal's yes.** Kamal's
+   answer to the examples, 6 Dec, in Teche's session (King read it in the session's record): "Do all". His word wins
+   over King's "6, 5 and 1 first", so all eight are in. King's review of the PR, 6 Dec, so far:
+   - **To fix first (6, the owner's side):** on a request that was accepted, once the number has turned over, the
+     "Call Aditi · +91…" button is left broken: its digits stand apart with gaps and its words fold onto two lines at
+     360 wide and three at 320 (38 high before, 61 and 83 after), and it stays so until the list is drawn again. 360 is
+     the commonest Android width. The cause is that each digit becomes its own item in a button that lays its items
+     out in a row with gaps. King's ask: keep the number in one piece while it turns, and put the button back exactly
+     as it was when the moment ends, as the lock already is. A check at 320 and 360, not only 390.
+   - **Holds:** with "reduce motion" on, 13 of 15 screens are the same as today's dot for dot (the other two below);
+     no page errors; nothing left behind after fast taps; no ring on screen is left waiting without its number; a
+     screen's headline plays once per change of tab and not when a screen is only drawn again; the counting number
+     sits within a pixel of the real one.
+   - **Different at rest, for Kamal to know:** an accepted home's page now carries two avatars (you and the owner's
+     initial) above "accepted. Call now!", for everyone, also with "reduce motion". It is from example 6 and is not
+     words. And a sliver of the search bar's shadow no longer falls on "Looking for" (not visible without zooming).
+   Before it was built: Kamal, 6 Dec, in Teche's session: "Can we
    build some morion in the app. Can u show me some examples". Teche showed eight live examples on one page
    (`reports/shots/motion-examples/`, 421e27c): 1 the vibe score counts up; 2 a card opens into the home's page; 3 the
    bottom bar glides; 4 the list re-sorts itself under the filters; 5 the Send request button shows it went; 6 the
@@ -248,7 +264,10 @@ STANDING (Kamal, 16 Nov): the logo and its colours never change with the look. T
 2. On resume: the Wednesday pack from groups at `rules read` or better; the college outreach drafts are with Kamal.
 
 ## Decisions waiting for Kamal
-- **Motion (6 Dec):** which of Teche's eight examples he wants. King recommends 6 (the number unlocks on a yes), 5
+- **Motion (6 Dec): Kamal said "Do all"; all eight are built (PR #129) and wait for his yes to go live.** King's
+  review found one thing to fix first (the owner's Call button after the number turns; see Teche's first item).
+  King recommends: yes once that fix is in and Kamal has seen the recording. What King recommended before the
+  build, kept for the record: 6 (the number unlocks on a yes), 5
   (the Send request button shows it went) and 1 (the vibe score counts up) first, and 3 (the bottom bar glides) as a
   small extra: they mark the three moments the app is about and are the least work. 2 and 4 are the most work and
   the likeliest to stutter on older phones (King's read; Teche to confirm), 7 is Flatsplits only, and the Parties
