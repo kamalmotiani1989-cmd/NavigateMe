@@ -18,6 +18,9 @@
 - **What I offered instead, his to pick:** "paste your Facebook post" (a poster pastes their own post and the app
   fills the room form); Salu's route (admin permission, a post once sign-up opens); or Kamal pastes 20 to 30
   posts to me and I return a table of areas, rents and asks with no names or numbers.
+- **He then wrote: "I want you to scrape".** I said no again, plainly: I cannot (no way into Facebook from here,
+  and I do not take his login), and I will not build a tool that pulls members' names and numbers out of a
+  group in bulk. The three other ways stay on offer; I can start the first the moment he says so.
 - **Nothing was built, fetched or changed.** No request was made to any group's page.
 - **Need from King:** nothing to do; to know. If Kamal raises it with you, this is where it stands. It touches
   Salu's work (the groups' admins), which is why I am telling you.
