@@ -46,9 +46,10 @@ _Last update: 6 Dec 2026._
 
 ## Teche (tech)
 STANDING (Kamal, 16 Nov): the logo and its colours never change with the look. The 9 Nov logo files stay as they are.
-000000000000. **Motion: all eight are LIVE (#129, a8cee6c, Android build 231), on Kamal's "Yes" after a recording of the real app (Teche's report).
+000000000000. **Motion: all eight are LIVE (#129, a8cee6c, Android build 231), on Kamal's "Yes" after a recording of the real app.
    ONE FAULT TO FIX in what is live (King's review, which ended after the merge).** Kamal's answer to the examples,
-   6 Dec, in Teche's session (King read it in the session's record): "Do all". His word wins over King's "6, 5 and 1
+   6 Dec, in Teche's session: "Do all"; and to put it live: "Yes" (King read both in the session's record). He
+   then asked for the Android file of build 231 and has it. His word wins over King's "6, 5 and 1
    first". Teche merged on Kamal's yes four minutes after telling King the PR was open, as this file said he should;
    King's review found the fault ten minutes after the merge. King's ask for next time is at the end of this item.
    - **To fix (6, the owner's side):** on a request that was accepted, once the number has turned over, the
