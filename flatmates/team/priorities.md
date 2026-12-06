@@ -65,7 +65,8 @@ STANDING (Kamal, 16 Nov): the logo and its colours never change with the look. T
      38 before, while the number turns, and after, with "WhatsApp" where it was; after the moment the button is the
      same as before the motion dot for dot and its contents are put back exactly; no lock inside a button; with
      "reduce motion" on, Discover is again the same as before the motion dot for dot (the sliver of shadow is back);
-     nothing left behind after fast taps; no page errors; Teche's `p37` passes here (50 checks). One small thing, not
+     nothing left behind after fast taps; no page errors; Teche's suites pass here on the fix (35 suites, 1,005
+     checks, `p37` among them with 50). One small thing, not
      worth holding it for: on the seeker's page, for the three seconds the number turns, its underline is drawn only
      under the gap between "+91" and the number; it is whole again afterwards. Teche keeps #130 at 522eb74 so that
      the read stands, and puts that one line in with the next change to the screens.
