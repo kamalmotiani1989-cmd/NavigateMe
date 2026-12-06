@@ -41,6 +41,31 @@ _Last update: 17 Nov 2026._
 
 ## Teche (tech)
 STANDING (Kamal, 16 Nov): the logo and its colours never change with the look. The 9 Nov logo files stay as they are.
+00000000000. **"Paste your post": READY, NOT STARTED. It starts on Kamal's yes, in either session; no further word from King
+   is needed.** Why: on 6 Dec Kamal asked for Pune's Facebook groups to be scraped; that was refused (see Decisions). He
+   then said "After taking permission". The permission that counts is the poster's own, and with it no scraper is
+   needed: the person pastes the post they wrote and the app fills the room form. It is how his one-by-one notes to
+   posters and Salu's admin route turn into listings.
+   - **Where:** the first step of the posting form, above the questions. Words: "Already posted your room somewhere?
+     Paste your post and we'll fill the form." Under it: "Paste only a post you wrote yourself." Button: "Fill the form".
+   - **What it fills, when it finds it:** what is offered (private room, shared room, whole flat, flatmate wanted), BHK,
+     rent, deposit, city and area (matched against the app's own list for that city), furnishing, the date it is free
+     from, who may apply, amenities, the monthly expenses, and the description (the pasted words, tidied).
+   - **What it never fills:** a phone number, a link or an email (they do not go into the description either; the
+     account's own number is the only one, shared after a yes as now); anyone's name; who lives there and how the home
+     lives (the lister answers those, as #113 and #115 require); "Women only" (that follows who lives there, not a
+     word in a post).
+   - **After:** "Filled from your post: rent, area, BHK. Check everything before you publish." Every field stays
+     editable, nothing is saved until Publish, and what it could not find is simply asked as today.
+   - **How:** rules in the page, on the phone. No AI, no server call, nothing kept; the pasted words go nowhere unless
+     the person publishes the listing.
+   - **Tests:** at least twelve sample posts written by us in the way people write them in groups (rent as "12k",
+     "12,000/-", "Rs 12000 pm"; "2BHK", "2 bhk"; "semi-furnished"; "immediate", "from 1st Jan"; "only girls",
+     "bachelors allowed"; Hinglish). None copied from a group. Each with the fields expected and the numbers stripped.
+   - **Not in this item:** opening a group, reading anyone else's post, or any import in bulk.
+   - **Ships:** no database change expected, so the app alone; pictures to Kamal first, live on his yes.
+   - **With it, for Salu:** a short note Kamal can send to a poster himself, one person at a time, once sign-up is
+     open. It says who we are and asks; it does not send anyone to sign up before then.
 0000000000. DONE 22 Nov: live (#127, 2c07194, Android build 229), way B, on Kamal's "Yes, put it live" in Teche's session
    after the picture. Not yet tried on a real phone: the sheet, and "Take a photo" in the photo chooser (build 230 has
    the safeguard of #128).
@@ -203,6 +228,9 @@ STANDING (Kamal, 16 Nov): the logo and its colours never change with the look. T
   runs it does not change what it collects, and it is his own account that would be banned. On offer and waiting for
   his yes: way 3 as a page he uses himself (he copies posts by hand, pastes them, and gets the table with names and
   numbers left out), and way 1.
+  Then, the same day: "After taking permission". Teche told him whose permission counts: the poster's own (then they
+  paste their post and no scraper is needed); the admins can allow an invitation but cannot give away members' numbers;
+  Facebook gives no such permission. So the thing to build is way 1; its brief is the first item in Teche's section.
 - **Minimal colours (Kamal, 24 Nov, in King's session: "Can we use minimalism colors"): a preview only, nothing changed.**
   King drew three ways over today's build by overriding colour tokens in the browser and sent Kamal the pictures beside
   today's. On his pick it becomes Teche's task (every screen, the Android bars, the blog in the same go, tests and
