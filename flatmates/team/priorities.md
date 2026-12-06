@@ -63,14 +63,15 @@ STANDING (Kamal, 16 Nov): the logo and its colours never change with the look. T
    - **Holds (King's checks on the merged code):** with "reduce motion" on, 13 of 15 screens are the same as before
      dot for dot (the other two are below); no page errors; nothing left behind after fast taps; no ring on screen is
      left waiting without its number; a screen's headline plays once per change of tab and not when a screen is only
-     drawn again; the counting number sits within a pixel of the real one.
+     drawn again; the counting number sits within a pixel of the real one. Teche's own suites, run again by King on
+     the merged code: 35 suites, 1,000 checks, all pass.
    - **Different at rest, for Kamal to know:** an accepted home's page now carries two avatars (you and the owner's
      initial) above "accepted. Call now!", for everyone, also with "reduce motion". It is from example 6 and is not
      words. And a sliver of the search bar's shadow no longer falls on "Looking for" (not visible without zooming).
-   - **A slow phone, as far as King can tell from here** (the processor held back 4 and 6 times in a test browser, one
-     run, not a real phone): the movements themselves run evenly; what grows is the first moment after a tap, by
-     roughly a twentieth to a tenth of a second, most on a change of tab. King's read before the build, that 2 and 4
-     would stutter, did not show. Nobody has tried it on a real phone yet.
+   - **A slow phone, as far as King can tell from here** (the processor held back 4 and 6 times in a test browser, two
+     runs, not a real phone): the movements themselves run evenly, with no more slow frames than before; what grows
+     is the first moment after a tap, by nothing to 0.07 of a second in the cleaner run, most when the list re-sorts.
+     King's read before the build, that 2 and 4 would stutter, did not show. Nobody has tried it on a real phone yet.
    - **King's ask for next time:** when Teche asks Kamal for the yes that puts a change to the screens live, he says in
      the same message whether King has read the PR yet. Kamal then chooses, knowing it: live now, or after King's read
      (within the hour). Whether a read should always come first is Kamal's to decide (see Decisions).
