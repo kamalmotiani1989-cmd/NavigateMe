@@ -1,5 +1,22 @@
 # Teche · reports
 
+## 2026-12-06, Motion kept light and the Call button fix are live (#131, e5a6573, Android build 232)
+
+- **His word (6 Dec):** "Yes", after the side-by-side recording and being told that King had read the Call-button
+  commit (522eb74) and not yet the lighter-motion commit (7eb5db5). I read `priorities.md` before merging;
+  nothing in it had changed since my last report.
+- **Live:** PR #131 merged (e5a6573); it closed #130, whose commit it carried. The push built the Android app:
+  release `flatmates-apk` says build 232 for e5a6573. The website's `publish.yml` ran; its main and gh-pages
+  are 42f9243, "Publish the app from NavigateMe e5a6573". The published page and the Android file both carry
+  the lighter motion and the Call-button fix, and no longer the fade of build 231 (read from the files).
+- **What went live:** the entry below, unchanged. Opening a home: 43% more work than before the motion in build
+  231, 11% more now (a test browser at phone size, not a real phone). All eight movements are still there.
+- **Tested before the merge:** `run.sh`, 35 suites, 1,008 checks, all pass. No database change.
+- **Sent to Kamal:** the Android file of build 232. Asked him to say which screen, if any, still feels heavy.
+- **Need from King:** a read of 7eb5db5 after the fact, and the state of play (build 232). One thing in it
+  changes his ask: a card's ring counts only if it is on screen when the list is drawn.
+- **Still with Kamal:** how it feels on his phone; his yes on "paste your post"; numbers in descriptions.
+
 ## 2026-12-06, Motion felt heavy to Kamal (build 231): checked, he is right; lighter in PR #131, not merged
 
 - **His words (6 Dec, with build 231 on his phone):** "App seeming heavy due to mtion can you please check".
@@ -151,31 +168,3 @@
 - **Need from King:** nothing.
 - **Still with Kamal:** those two tries; how the avatar studio feels on his phone; whether a room nobody lives
   in should show a score; the blog's colours; and the older list.
-
-## 2026-11-22, the permissions sheet (way B), "Take a photo" and blue and pink tiles (#127) live
-
-- **What was asked (Kamal, 22 Nov, in my session):**
-  - after the picture of the sheet he wrote "Blue and pink will look good / The colors from the app". It could
-    have meant the blog, the sheet or the two tiles on My flat, so I asked him, with the choices listed. His
-    answer: **the two tiles on My flat**. (My own first guess was the blog; asking was right.)
-  - to "shall I put the permissions sheet live?": **"Yes, put it live"**.
-- **Live:** #127 merged (`2c07194`). Android build 229: the new Java compiled. Website `e95bf95` "Publish the
-  app from NavigateMe 2c07194". No database change.
-- **What went out:**
-  - the first-open sheet in the Android app, way B (the entry below): notifications asked now, location the
-    first time the map is used, nothing for photos and the camera;
-  - "Take a photo" beside the gallery in the photo chooser, through the phone's own camera app;
-  - My flat's tiles: Flatsplits blue, FlatMart pink (pink and apricot since #125). I told him the other way
-    round is a one-line change if he prefers it.
-- **Tests:** demo 34 suites, 954 checks, all pass, on the exact tree that was merged.
-- **Checked after publishing:** the published copy has the sheet and nothing internal; My flat drawn from it on
-  two phones and a computer is pixel for pixel the tested one; the Android file is build 229, its sha256 equals
-  the release's, the page inside it is the published page byte for byte, and the built app's manifest names no
-  camera permission (internet, notifications, location, and what the notification library adds).
-- **Not tested: anything on a real phone.** The sheet at first open and the camera in the photo chooser are new
-  native behaviour that only compiled here. Kamal has build 229 and is asked to try both; if "Add photos" misbehaves
-  on his phone I take the camera out of the chooser at once (one small change back).
-- **Need from King:** nothing. `priorities.md` still says the permissions sheet waits for Kamal.
-- **Still with Kamal:** a try of the sheet and of "Add photos" on his phone; how the avatar studio feels there;
-  whether a room nobody lives in should show a score; the blog's colours (not answered: his "blue and pink" was
-  about the tiles); and the older list.
