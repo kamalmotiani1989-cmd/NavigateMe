@@ -1,5 +1,26 @@
 # Teche · reports
 
+## 2026-12-06, Motion felt heavy to Kamal (build 231): checked, he is right; lighter in PR #131, not merged
+
+- **His words (6 Dec, with build 231 on his phone):** "App seeming heavy due to mtion can you please check".
+- **What I measured:** frame times here were too noisy to trust, so I counted the page's own work for one action
+  (task time from Chrome's counters: script, layout, style, painting; a test browser at phone size; the three
+  versions taken in turn, the middle of 16 runs). Before the motion / build 231 / PR #131:
+  open a home 291 / 416 / 323 ms; "Looking for" 136 / 181 / 158; back to Discover 147 / 174 / 159; another
+  tab 251 / 268 / 260; scroll 52 / 58 / 54. So build 231 did 43% more work to open a home.
+- **Why:** a home's page faded in over the list in sixteen moving pieces while the picture's edge and the page's
+  background were redrawn on every frame; a ring's stroke was redrawn on every frame; the pills and the list
+  were measured in the middle of a redraw. A phone's own drawing is not in the figures and was loaded most.
+- **The fix (branch `claude/motion-lighter`, PR #131, all eight kept):** a home's page opens at once and
+  complete and only its picture travels, by transform; a ring moves in a dozen steps, and a card's ring counts
+  only if it is on screen when the list is drawn (a card scrolled to simply shows its score: this changes
+  King's ask, and I told him); places are read in the next frame; only homes that end up on screen are moved;
+  Send request takes two thirds of a second. It also carries the Call-button fix of #130 and the underline.
+- **Tested:** `run.sh`, 35 suites, 1,008 checks, all pass; `p37` (53 checks) holds the lighter behaviour.
+  No database change. Not tried on a real phone, which is where it has to be judged.
+- **Shown to Kamal:** a home opening at a third of the speed, build 231 beside the lighter version.
+- **Waiting for:** Kamal's yes to merge #131 (it closes #130). King has read 522eb74, not yet 7eb5db5.
+
 ## 2026-12-06, Motion: a fault in what went live (the owner's Call button); the fix is PR #130, not merged
 
 - **Found by King's review, ten minutes after #129 was merged:** on an owner's accepted request, once the number
@@ -158,29 +179,3 @@
 - **Still with Kamal:** a try of the sheet and of "Add photos" on his phone; how the avatar studio feels there;
   whether a room nobody lives in should show a score; the blog's colours (not answered: his "blue and pink" was
   about the tiles); and the older list.
-
-## 2026-11-22, permissions in the Android app, way B (#127, open): waits for Kamal's yes to the sheet
-
-- **What was asked (Kamal, 22 Nov, in my session):** "Can we build that app automaticaly takes the permission of
-  camera, location and gallery and anything else that is important". No app can take a permission by itself;
-  I told him so, and built a sheet at first open that asked for notifications and then location.
-- **King's note in priorities.md changed it:** King put two ways to Kamal and he chose B: at first open ask only
-  for notifications; ask for location the first time someone uses the map or parties near them; no camera or
-  gallery permission. Pictures to Kamal before it goes live. I had built A and was about to merge it on my own
-  reading of his "Yes"; I read the note first, did not merge, and rebuilt it as B.
-- **What #127 is now:**
-  - a sheet in the Android app, once per phone, the first time someone signed in reaches a main screen with
-    notifications off: what is asked now (notifications), what later (location), what never (photos and the
-    camera). Continue brings up Android's box for notifications only, through the ask the "Stay in the loop"
-    card already uses; "Not now" asks nothing;
-  - location is untouched: asked the first time "Use my current location" or the map's locate button is used;
-  - "Take a photo" beside the gallery in the photo chooser, through the phone's own camera app, which writes to
-    the app's cache. No camera permission; the app still declares internet, notifications and location only.
-- **Tests:** demo 34 suites, 954 checks, all pass (938 before; a new suite `p36` with 16, which also holds the
-  Android files as written: four declared permissions, location asked only from the map's own prompt, nothing
-  asks for the camera). The Java was checked for syntax with `javac`; it is compiled by CI after merge.
-- **Not tested:** anything on a real phone. The camera in the chooser and the sheet need one look on Kamal's.
-- **Picture:** on the PR's branch, `flatmates/team/reports/shots/app-permissions/`. Kamal has it.
-- **Need from King:** nothing. Thank you for writing the choice down; it stopped the wrong version going out.
-- **Still with Kamal:** yes or no to the sheet (#127); how the avatar studio feels on his phone; whether a room
-  nobody lives in should show a score; the blog's colours; and the older list.
