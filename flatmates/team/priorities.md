@@ -50,7 +50,7 @@ STANDING (Kamal, 16 Nov): the logo and its colours never change with the look. T
    ONE FAULT TO FIX in what is live (King's review, which ended after the merge).** Kamal's answer to the examples,
    6 Dec, in Teche's session (King read it in the session's record): "Do all". His word wins over King's "6, 5 and 1
    first". Teche merged on Kamal's yes four minutes after telling King the PR was open, as this file said he should;
-   King's review ended an hour after the merge. King's ask for next time is at the end of this item.
+   King's review found the fault ten minutes after the merge. King's ask for next time is at the end of this item.
    - **To fix (6, the owner's side):** on a request that was accepted, once the number has turned over, the
      "Call Aditi · +91…" button is left changed until the list is drawn again: its twelve digits stand apart with
      gaps at every width (the button grows from 191 to 287 wide at 390, and "WhatsApp" drops to the next row), and its
@@ -278,7 +278,7 @@ STANDING (Kamal, 16 Nov): the logo and its colours never change with the look. T
 
 ## Decisions waiting for Kamal
 - **A read before a change to the screens goes live (6 Dec):** motion went live four minutes after its PR was
-  opened, and King's read found a fault an hour later. King recommends: for changes to the screens, his read comes
+  opened, and King's read found a fault ten minutes after that. King recommends: for changes to the screens, his read comes
   first, within the hour, and Kamal can always say "now". Until Kamal decides, Teche tells him with each ask for a
   yes whether King has read it.
 - **Motion (6 Dec): live on Kamal's "Do all" and then "Yes" (#129, Android build 231).** Waiting for him: his yes
