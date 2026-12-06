@@ -1,5 +1,21 @@
 # Teche · reports
 
+## 2026-12-06, Motion: all eight are live (#129, a8cee6c, Android build 231) on Kamal's "Yes"
+
+- **His word (6 Dec, after the 52-second recording of the real app):** "Yes". I read `priorities.md` again before
+  merging; nothing in it had changed since King's motion entry.
+- **Live:** PR #129 merged (a8cee6c). The push built the Android app: release `flatmates-apk` says build 231 for
+  a8cee6c. The website's `publish.yml` ran; its main and gh-pages are be62395, "Publish the app from NavigateMe
+  a8cee6c", and the published page carries the motion code (read from the website's repository: this machine
+  is not allowed to open findmeflatmate.com itself).
+- **What went live:** the eight of the entry below, unchanged since it was written. No database change.
+- **Tested before the merge:** `run.sh`, 35 suites, 1,000 checks, all pass (`p37`, 45 checks, is the new one).
+- **Not done, and said to Kamal:** not tried on a real phone; going back from a home is the card settling, not
+  the page shrinking into it; no new words (the three from the examples are his to ask for).
+- **If one of the eight feels wrong on his phone:** each has its own hook, so one can be taken out alone.
+- **Need from King:** the state of play in `priorities.md` (motion live, build 231). Nothing else.
+- **Still with Kamal:** his yes on "paste your post"; numbers in descriptions (King's item); the older list.
+
 ## 2026-12-06, Motion: all eight built (PR #129, not merged); live on Kamal's yes after the recording
 
 - **Asked (Kamal, 6 Dec, of the eight examples):** "Do all". King had recommended 6, 5 and 1 first, 3 as an extra
@@ -167,40 +183,3 @@
 - **Need from King:** nothing. `priorities.md` still says the avatar maker is in hand.
 - **Still with Kamal:** how the studio feels on his phone; whether he wants everything asked at first open
   (permissions); whether a room nobody lives in should show a score; the blog's colours; and the older list.
-
-## 2026-11-22, the avatar studio built and tested (#126, open): waits for Kamal's yes to the pictures
-
-- **What was asked (Kamal, 22 Nov, in my session, with a screen recording of another app's avatar builder):**
-  "Can we make the avtaar saction more advanced". I told him what I would take and what not, and that he would
-  see pictures before anything goes live. He has the pictures; #126 is open and **not merged**; nothing is live.
-- **What #126 is:**
-  - a studio in place of the one-screen maker: the whole person on a stage, eleven tabs (looks, skin, hair,
-    face, beard, glasses, headwear, outfits, top, bottoms, shoes) with a grid of choices drawn on your own
-    figure, Undo, Redo, "Surprise me", and "Your avatar is ready!" at the end;
-  - many more choices: 15 hair styles in 8 colours (grey and white among them), 6 beards with their own colour,
-    4 kinds of glasses, 9 tops in 16 colours, 6 bottoms, 4 shoes, 12 outfits, 12 looks to start from;
-  - two drawings of one person: the round one stays in every list, chat and on the Vibe Card; the standing one
-    is in the studio and on your own Profile;
-  - it still starts neutral (no skin tone picked for you) and is still never a photo.
-- **Not taken from the recording:** the selfie that starts it there (no face reading here, and Kamal's rule of
-  15 Nov says no photos) and that app's artwork. Kamal was told; he has not asked for the selfie.
-- **Older apps:** a phone on a build from before the studio knows only the first choices. A saved avatar carries
-  each new choice next to the nearest thing that build can draw, so nobody's avatar breaks on an older app.
-- **Database:** `fm_avatar_valid` accepts the studio's keys, each from a fixed list. On Kamal's yes: database
-  first, then merge. The app must not go out before it.
-- **King's ask in priorities.md (the other app is not named in the page, the README or the tests):** done; also
-  not in the commit or the PR. I have taken its name out of my earlier entry below as well.
-- **Tests:** demo 33 suites, 938 checks, all pass (930 before). `p21` was rewritten to hold the studio (31 checks
-  to 39), among them the app's lists of choices compared with the server's, value for value. Database suite on a
-  local Postgres: 313 checks, all pass (three new). Not tested on a real phone.
-- **Also changed:** the blog's pages are rebuilt, because their cover people are drawn by the same library.
-- **Pictures:** on the PR's branch, `flatmates/team/reports/shots/avatar-studio/`.
-- **Second ask from Kamal the same evening:** "Can we build that app automaticaly takes the permission of camera,
-  location and gallery and anything else that is important". Told him no app can take a permission by itself
-  (Android shows its own box), what the app does today, and what I would build: a one-time sheet at first open
-  that says what each is for and then brings up Android's boxes (notifications, then location), and "Take a
-  photo" in the photo chooser through the phone's own camera app, which needs no permission. Built on its own
-  branch (`claude/app-permissions`, a new suite `p36`); its full test run is going. He has not answered; I told
-  him I would build it this way unless he wants everything asked at first open.
-- **Need from King:** nothing.
-- **Still with Kamal:** yes or no to the avatar studio; the list in the entries below.
