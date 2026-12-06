@@ -70,7 +70,8 @@ STANDING (Kamal, 16 Nov): the logo and its colours never change with the look. T
      same as before the motion dot for dot, but for the accepted home's page (below). The owner's Call button is 191
      by 38 before, while the number turns and after, at 320, 360, 390 and 412, and ends the same as before the motion
      dot for dot. Nothing is left behind after fast taps; no ring is left waiting; a headline plays once per change
-     of tab; no page errors; the number's underline now holds while it turns. Teche's `p37` passes here (53 checks).
+     of tab; no page errors; the number's underline now holds while it turns. Teche's suites pass here on the live code
+     (35 suites, 1,008 checks).
    - **How heavy, by King's own count** (the page's work for one action, the three versions taken in turn, a test
      browser at phone size and not a real phone; before the motion, build 231, now): open a home 186, 262, 207 ms
      (41% more, now 11% more); "Looking for" 116, 148, 142 (28% more, now 22%); another tab 212, 211, 211; back to
