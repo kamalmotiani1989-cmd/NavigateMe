@@ -6,6 +6,9 @@
 // and the page's own text: nothing starts by itself outside the "no preference" block, and no words were added.
 // What is real stays real throughout: the ring's number, the phone number and the balance are never rewritten while
 // they move; the moving figures are drawn over them from an attribute.
+// Kept light (Kamal, 6 Dec, of build 231: "App seeming heavy due to mtion can you please check"): a home's page opens
+// at once and complete, with only its picture travelling; a card you scroll to simply shows its score; the pills'
+// places are read in the next frame, not in the middle of a redraw. The checks below hold that too.
 const { chromium } = require('playwright');
 const fs = require('fs'), path = require('path');
 const O = process.argv[2], ok = (c, m) => console.log((c ? 'PASS ' : 'FAIL ') + m), errs = [], U = 'http://localhost:8765/';
@@ -52,8 +55,10 @@ const accept = p => p.evaluate(async () => {
   const r1 = await ringNow();
   ok(running && r1[0].text === r1[0].label.replace('% match', '') && +r1[0].text > 0,
     'the first card\'s ring counts up from nothing while its own number and its label stay the real score: ' + JSON.stringify(r1[0]));
-  ok(r1.slice(1).some(x => x.top > 844) && r1.slice(1).filter(x => x.top > 844).every(x => /m-wait/.test(x.cls) && x.m === null),
-    'rings further down the page have not started: they wait until they are on screen');
+  const lower = await p.evaluate(() => [...document.querySelectorAll('#view-discover .lcard .ring-wrap')].filter(w => w.getBoundingClientRect().top > innerHeight)
+    .map(w => ({ cls: w.className, m: w.dataset.m ?? null, shown: getComputedStyle(w.querySelector('svg.ring text')).opacity, text: w.querySelector('svg.ring text').textContent })));
+  ok(lower.length > 0 && lower.every(x => !/m-wait|m-run/.test(x.cls) && x.m === null && x.shown === '1' && +x.text >= 0),
+    'the cards further down the page simply show their scores: nothing waits and nothing will run while the list is scrolled (' + lower.length + ' cards)');
   await p.waitForTimeout(1900); await closeDlgs(p);
   const r2 = await ringNow();
   ok(!/m-run|m-wait/.test(r2[0].cls) && r2[0].m === null && r2[0].text === r1[0].text, 'a second later it has stopped at the score, with nothing left behind: ' + JSON.stringify(r2[0]));
@@ -61,9 +66,9 @@ const accept = p => p.evaluate(async () => {
     return { c: s.style.getPropertyValue('--c'), dash: v.getAttribute('stroke-dasharray') }; });
   ok(sweep.c && sweep.c === sweep.dash, 'each ring carries its own length for the sweep: ' + JSON.stringify(sweep));
   await p.evaluate(() => document.querySelectorAll('#view-discover .lcard .ring-wrap')[1].scrollIntoView({ block: 'center' }));
-  const second = await seen(p, () => { const w = document.querySelectorAll('#view-discover .lcard .ring-wrap')[1]; return /m-run/.test(w.className); });
-  ok(second, 'the next card\'s ring counts when it is scrolled into view');
-  await p.waitForTimeout(1500);
+  const second = await seen(p, () => { const w = document.querySelectorAll('#view-discover .lcard .ring-wrap')[1]; return /m-run|m-wait/.test(w.className); }, null, 900);
+  ok(!second, 'scroll to the next card: its score is simply there');
+  await p.waitForTimeout(300);
   await p.evaluate(() => { scrollTo(0, 0); return renderDiscover(); }); await p.waitForTimeout(500);
   const again = await p.evaluate(async () => { lastHtml.delete($('cardsA')); await renderDiscover(); return document.querySelector('#view-discover .lcard .ring-wrap').className; });
   await p.waitForTimeout(300);
@@ -117,17 +122,23 @@ const accept = p => p.evaluate(async () => {
   await p.click('#cardsA .card', { position:{ x: 60, y: 120 } });
   const grows = await seen(p, () => { const d = $('dlgListing'), h = document.querySelector('#lBody .hero-pic');
     return d.open && d.classList.contains('m-open') && h && h.getAnimations().some(a => /translate/.test(String((a.effect.getKeyframes()[0] || {}).transform))); });
-  const start = await p.evaluate(() => { const h = document.querySelector('#lBody .hero-pic'), a = h.getAnimations()[0], k = a ? a.effect.getKeyframes() : [];
-    return { from: k[0] && k[0].transform, clip: k[0] && k[0].clipPath, to: k[1] && k[1].transform, bg: getComputedStyle($('dlgListing')).animationName,
-      rest: getComputedStyle(document.querySelector('#lBody > :not(.hero-pic)')).animationName }; });
-  ok(grows && /scale\(0\.\d+\)/.test(start.from) && /inset/.test(start.clip) && start.to === 'none' && start.bg === 'mBg' && start.rest === 'mUp',
-    'tap a card: the page\'s picture grows from where the card\'s picture was, and the rest of the page comes up after it: ' + JSON.stringify(start));
+  const start = await p.evaluate(() => { const d = $('dlgListing'), h = document.querySelector('#lBody .hero-pic'), a = h.getAnimations()[0], k = a ? a.effect.getKeyframes() : [];
+    const rest = [...document.querySelectorAll('#lBody > :not(.hero-pic)')].filter(e => e.offsetParent);
+    return { from: k[0] && k[0].transform, to: k[1] && k[1].transform, props: k[0] ? Object.keys(k[0]).filter(x => !/^(offset|easing|composite|computedOffset)$/.test(x)).join() : '', ms: a && a.effect.getTiming().duration,
+      page: getComputedStyle(d).animationName + ' ' + getComputedStyle(d).backgroundColor, moving: document.getAnimations().filter(x => x.effect && x.effect.target && d.contains(x.effect.target) && x.effect.target !== h && !x.effect.target.closest('.ring-wrap')
+        && (!x.animationName || /^m[A-Z]/.test(x.animationName))).length,   // the page's own older movements (the compatibility ring fills) are not ours
+      rest: rest.length, shown: rest.every(e => getComputedStyle(e).opacity === '1' && getComputedStyle(e).animationName === 'none'), blur: getComputedStyle(d.querySelector('.mh-acts .x')).backdropFilter }; });
+  ok(grows && /translate\(/.test(start.from) && /scale\(0\.\d+\)/.test(start.from) && start.to === 'none' && start.props === 'transform' && start.ms <= 340,
+    'tap a card: the page\'s picture travels from where the card\'s picture was, moved by transform alone, in a third of a second: ' + JSON.stringify({ from: start.from, props: start.props, ms: start.ms }));
+  ok(start.page === 'none rgb(255, 255, 255)' && start.rest > 3 && start.shown && !start.moving && start.blur === 'none',
+    'and it is the only thing that moves: the page is there at once and complete, as before the motion, and the round buttons do not blur what moves under them: ' + JSON.stringify({ page: start.page, pieces: start.rest, shown: start.shown, moving: start.moving }));
   const big = await seen(p, () => { const w = document.querySelector('#lBody .hero-pic .ring-wrap'); return w && /m-run/.test(w.className); });
   ok(big, 'the big ring on the home\'s page counts up too');
   await p.waitForTimeout(1500);
   const done = await p.evaluate(() => { const d = $('dlgListing'), h = document.querySelector('#lBody .hero-pic'), w = h.querySelector('.ring-wrap');
     return { cls: d.className, origin: h.style.transformOrigin, anims: h.getAnimations().length, ring: w.className, text: w.querySelector('text').textContent, title: $('lTitle').textContent, id: currentId }; });
-  ok(done.cls === '' && !done.origin && !done.anims && !/m-run|m-wait/.test(done.ring) && done.id === from.id, 'when it has arrived nothing is left on the page: ' + JSON.stringify(done));
+  const blurBack = await p.evaluate(() => getComputedStyle($('dlgListing').querySelector('.mh-acts .x')).backdropFilter);
+  ok(done.cls === '' && !done.origin && !done.anims && !/m-run|m-wait/.test(done.ring) && done.id === from.id && /blur/.test(blurBack), 'when it has arrived nothing is left on the page: ' + JSON.stringify(done));
   await p.screenshot({ path: O + '/p37-home.png' });
   await p.evaluate(() => $('dlgListing').close());
   const lands = await seen(p, id => { const c = [...document.querySelectorAll('#view-discover .card[data-id]')].find(x => x.dataset.id === id);
@@ -181,11 +192,13 @@ const accept = p => p.evaluate(async () => {
   const turning = await seen(p, () => { const l = document.querySelector('#lBody .lock.open'); return l.classList.contains('m-yes') && l.querySelectorAll('a[href^="tel:"] .m-d').length > 0; });
   const y1 = await p.evaluate(() => { const l = document.querySelector('#lBody .lock.open'), a = l.querySelector('a[href^="tel:"]');
     return { text: a.textContent, href: a.getAttribute('href'), digits: a.querySelectorAll('.m-d').length, lock: l.querySelectorAll('.kv span .m-lock').length, lockShown: getComputedStyle(l.querySelector('.m-lock')).display,
-      one: a.children.length === 1 && a.firstElementChild.localName === 'm-tel' && a.childNodes.length === 1, cell: Math.round(a.closest('.kv > div').getBoundingClientRect().height * 10) / 10,
+      one: a.children.length === 1 && a.firstElementChild.localName === 'm-tel' && a.childNodes.length === 1,
+      line: [a, a.querySelector('m-tel'), a.querySelector('m-num'), a.querySelector('.m-d')].map(e => getComputedStyle(e).textDecorationLine).join(), cell: Math.round(a.closest('.kv > div').getBoundingClientRect().height * 10) / 10,
       flip: getComputedStyle(a.querySelector('.m-d')).animationName, meet: getComputedStyle(l.querySelector('.yes-avs .av')).animationName, seenKey: state.yesSeen['l:demo-2'], kept: JSON.parse(localStorage.getItem('fm_state')).yesSeen['l:demo-2'] }; });
   ok(turning && y1.text === y0.text && y1.href === y0.href && y1.digits === y0.text.replace(/\D/g, '').length && y1.flip === 'mFlip' && y1.meet === 'mMeetA' && y1.one && y1.cell === y0.cell,
     'on screen for the first time: the two come together and the number turns over digit by digit; the number and its link are not changed: ' + JSON.stringify(y1));
   ok(y1.lock === 1 && y1.lockShown === 'inline-block' && y1.seenKey === 1 && y1.kept === 1, 'a small lock opens beside "Phone", and the moment is remembered on this device');
+  ok(new Set(y1.line.split(',')).size === 1, 'the link\'s line runs under every piece of the number while it turns, as it does at rest: ' + y1.line);
   await p.screenshot({ path: O + '/p37-yes.png' });
   await p.waitForTimeout(3700);
   const y2 = await p.evaluate(() => { const l = document.querySelector('#lBody .lock.open'), a = l.querySelector('a[href^="tel:"]');
@@ -306,6 +319,11 @@ const accept = p => p.evaluate(async () => {
   const words = (js.match(/>[A-Z][a-z]+(?: [a-z]+)+</g) || []).concat(js.match(/toast\(/g) || []);
   ok(jsAt > 0 && js.length > 3000 && words.join() === '>Request sent<' && /calm\(\)/.test(js) && (js.match(/calm\(\)/g) || []).length >= 10,
     'the script adds no words (the button\'s "Request sent" is the page\'s own heading) and asks about reduce motion before each movement: ' + words.join());
+  const home = js.slice(js.indexOf('  home(id, fresh){'), js.indexOf('  landed(){')), frame = home.indexOf('requestAnimationFrame(');
+  const frames = (css.match(/@keyframes[^\n]*/g) || []).filter(k => !/^@keyframes mWipe/.test(k));
+  ok(frames.length >= 12 && !frames.some(k => /clip-path|background|width|height|inset|top|left/.test(k)) && !/clipPath/.test(js) && frame > 0 && home.indexOf('getBoundingClientRect') > frame
+      && !/offset(Left|Top|Width|Height)|getBoundingClientRect|getComputedStyle/.test(js.slice(js.indexOf('  nav(){'), js.indexOf('  pill(box, el, move){'))),
+    'kept light, as written: nothing repaints a large area frame by frame (no edge or background is animated), and neither a home\'s page nor the bar is measured in the middle of a redraw');
   ok(!errs.length, 'no page errors: ' + errs.join(' | '));
   await b.close();
 })();

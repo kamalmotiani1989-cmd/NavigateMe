@@ -1249,8 +1249,8 @@ butter, mint or teal, or the peach tints of 16 Nov.
 ## Motion (Kamal, 6 Dec 2026)
 Kamal asked for motion ("Can we build some motion in the app. Can u show me some examples") and, of eight examples he
 was shown moving, said "Do all". What all eight keep to:
-- **About half a second each**, made of transform and opacity (plus a ring's stroke, a button's width and one
-  background). Nothing has to finish before the app can be used.
+- **Half a second or less each**, made of transform and opacity (plus a ring's stroke and a button's width).
+  Nothing has to finish before the app can be used.
 - **No words were added.** The examples carried three ("Strong match", a reply line, "It's a yes!"); none is in the app.
 - **With "reduce motion" on, none of it runs**: the script asks first (`calm()`), and the styles that start by
   themselves sit inside `@media (prefers-reduced-motion:no-preference)`.
@@ -1258,21 +1258,24 @@ was shown moving, said "Do all". What all eight keep to:
   figure is drawn over them from an attribute (`data-m`), and a number's digits are only turned into place.
 
 The eight:
-1. **The vibe score counts up.** The ring's stroke sweeps round and the number counts from nothing; a strong fit
-   (75 and over) gets a short glow. A card's ring does it once, when it first comes onto the screen (not again when
-   the list is redrawn); the big ring on a home's page does it each time the page opens.
-2. **A card opens into the home's page** (phones, where the page fills the screen). The page's picture grows from
-   where the card's picture was and the rest of the page comes up after it. When the page closes, the card you came
-   from settles, so you see where you were. Opened any other way (a link, a notification) the page just opens.
+1. **The vibe score counts up.** The ring's stroke goes round and the number counts from nothing, together, in
+   about a dozen steps; a strong fit (75 and over) gets a short glow. A card's ring does it once, and only if the
+   card is on the screen when the list is drawn: a card you scroll to simply shows its score, so nothing runs while
+   the list moves and no score has to be waited for. The big ring on a home's page does it each time the page opens.
+2. **A card opens into the home's page** (phones, where the picture spans the screen). The page opens at once and
+   complete, as it did before the motion, and its picture alone travels from where the card's picture was to its
+   place at the top, in a third of a second. When the page closes, the card you came from settles, so you see where
+   you were. Opened any other way (a link, a notification) the page just opens.
 3. **The bottom bar glides.** A pill glides from the tab you were on to the tab you tapped, in that tab's colour,
    its icon hops once, and the new screen's headline settles in. The pill is there only while it moves: at rest
    each tab has its own background, as before. The phone's bar only.
 4. **The list re-sorts itself.** On Discover the dark pill of "Looking for" glides to the choice in the same way,
-   and when the list is drawn again (a choice, a filter, a sort) the homes that are still there slide to their new
-   places and the new ones fade in.
+   and when the list is drawn again because you changed something (a choice, a filter, a sort; not because you
+   came back to the screen) the homes that end up on the screen slide there from where they were and the new ones
+   fade in.
 5. **The Send request button shows it went.** It closes into a circle while the request goes, draws a tick and says
-   "Request sent" (the page's own words), and then the page shows its usual "Request sent". If the request cannot
-   be sent the button is put back as it was.
+   "Request sent" (the page's own words), and then the page shows its usual "Request sent": about two thirds of a
+   second in all. If the request cannot be sent the button is put back as it was.
 6. **The number unlocks on a yes.** The first time an accepted number is on the screen (a home whose owner accepted
    you; for an owner, an accepted request), a small lock opens beside it and the number turns over one digit at a
    time. On a home's page you and the owner's initial stand side by side above it and come together. Once for each
@@ -1285,6 +1288,26 @@ The eight:
    settled up".
 8. **Party pins drop onto the map.** The first time the Parties map is drawn its pins drop in one after another and
    the one nearest you pulses twice; a pin's card slides in when you tap it. "You" does not move.
+
+**Kept light** (Kamal, 6 Dec, of build 231: "App seeming heavy due to mtion can you please check"). As first built,
+a home's page faded in over the list piece by piece while its picture's edge was redrawn on every frame, a ring's
+stroke was redrawn on every frame, and the pills and the list were measured in the middle of a redraw. Now:
+- what moves is moved by the phone's compositor (transform and opacity), one piece at a time; nothing repaints a
+  large area frame by frame;
+- nothing is measured in the middle of a redraw: places are read in the next frame, when the page has been laid
+  out anyway;
+- nothing runs while the list is being scrolled, and nothing delays what you came to read.
+
+The page's own work for one action, in a test browser at phone size (script, layout, style and painting together;
+the middle of 16 runs taken in turn; not a real phone, and a phone's own drawing is not counted):
+
+| | before the motion | build 231 | kept light |
+|---|---|---|---|
+| open a home | 291 ms | 416 ms | 323 ms |
+| "Looking for" | 136 ms | 181 ms | 158 ms |
+| back to Discover | 147 ms | 174 ms | 159 ms |
+| another tab | 251 ms | 268 ms | 260 ms |
+| scroll the list | 52 ms | 58 ms | 54 ms |
 
 Already there before 6 Dec, and unchanged: cards rise in when a list loads, the heart pops when you save, sheets
 slide up, the avatar's blink and wave, the line drawn under the key word on the first page, buttons dipping under a
