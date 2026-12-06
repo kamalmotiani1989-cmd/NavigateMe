@@ -67,7 +67,8 @@ STANDING (Kamal, 16 Nov): the logo and its colours never change with the look. T
      "reduce motion" on, Discover is again the same as before the motion dot for dot (the sliver of shadow is back);
      nothing left behind after fast taps; no page errors; Teche's `p37` passes here (50 checks). One small thing, not
      worth holding it for: on the seeker's page, for the three seconds the number turns, its underline is drawn only
-     under the gap between "+91" and the number; it is whole again afterwards.
+     under the gap between "+91" and the number; it is whole again afterwards. Teche keeps #130 at 522eb74 so that
+     the read stands, and puts that one line in with the next change to the screens.
    - **Holds (King's checks on the merged code):** with "reduce motion" on, 13 of 15 screens are the same as before
      dot for dot (the other two are below); no page errors; nothing left behind after fast taps; no ring on screen is
      left waiting without its number; a screen's headline plays once per change of tab and not when a screen is only
