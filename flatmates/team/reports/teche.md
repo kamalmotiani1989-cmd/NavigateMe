@@ -41,6 +41,10 @@
   built and none will be, so there are no steps for it. Gave him what he can do from his own account by hand:
   copy 20 to 30 posts and paste them to me for a table (areas, rents, asks; no names, no numbers); and, once
   sign-up is open, write to posters one at a time, who then paste their own post. Asked again for his yes.
+- **Then a different question: "I want to learn scrapping how can i learn ?"** Answered it as asked: scraping
+  is an ordinary skill with plenty of fair uses. Gave a beginner's path (how a page is built, a little Python,
+  practice sites made for it, the rules that decide when it is fair) and a first project that would help us
+  (public pin codes and areas). Said once that skill does not change the answer on the Facebook groups.
 - **Nothing was built, fetched or changed.** No request was made to any group's page.
 - **Need from King:** nothing to do; to know. If Kamal raises it with you, this is where it stands. It touches
   Salu's work (the groups' admins), which is why I am telling you.
