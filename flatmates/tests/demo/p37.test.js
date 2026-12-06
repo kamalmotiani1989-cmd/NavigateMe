@@ -93,7 +93,7 @@ const accept = p => p.evaluate(async () => {
   // ------------------------------------------------------------ 4. the list re-sorts itself
   await p.evaluate(() => scrollTo(0, 260)); await p.waitForTimeout(250);
   const before = await p.evaluate(() => { const cur = document.querySelector('#dsLook [aria-pressed="true"]');
-    return { ids: [...document.querySelectorAll('#view-discover .card[data-id]')].map(c => c.dataset.id), cls: $('dsLook').className, left: cur.offsetLeft + 'px', bg: getComputedStyle(cur).backgroundColor }; });
+    return { ids: [...document.querySelectorAll('#view-discover .card[data-id]')].map(c => c.dataset.id), cls: $('dsLook').className, pos: getComputedStyle($('dsLook')).position, bg: getComputedStyle(cur).backgroundColor }; });
   await p.click('#dsLook [data-look=""]');
   const moving = await seen(p, () => document.getAnimations().some(a => a.effect && a.effect.target && a.effect.target.matches && a.effect.target.matches('#view-discover .card')
     && /translate/.test(String((a.effect.getKeyframes()[0] || {}).transform))));
@@ -101,13 +101,13 @@ const accept = p => p.evaluate(async () => {
     return { cls: box.className, x: box.style.getPropertyValue('--pill-x'), left: cur.offsetLeft + 'px', bg: getComputedStyle(cur).backgroundColor, pill: getComputedStyle(box, '::before').backgroundColor, look: cur.dataset.look,
       ids: [...document.querySelectorAll('#view-discover .card[data-id]')].map(c => c.dataset.id) }; });
   ok(moving, 'change what you are looking for: the homes that stay slide from where they were');
-  ok(before.cls === 'ds-look' && before.bg === 'rgb(36, 39, 44)' && /m-glide/.test(lk.cls) && lk.look === '' && lk.x === lk.left && lk.x !== before.left && lk.bg === 'rgba(0, 0, 0, 0)' && lk.pill === 'rgb(36, 39, 44)',
-    'and the dark pill of "Looking for" glides to the choice: ' + JSON.stringify({ from: before.left, x: lk.x, pill: lk.pill }));
+  ok(before.cls === 'ds-look' && before.pos === 'static' && before.bg === 'rgb(36, 39, 44)' && /m-glide/.test(lk.cls) && lk.look === '' && lk.x === lk.left && lk.bg === 'rgba(0, 0, 0, 0)' && lk.pill === 'rgb(36, 39, 44)',
+    'and the dark pill of "Looking for" glides to the choice: ' + JSON.stringify({ x: lk.x, pill: lk.pill }));
   await p.waitForTimeout(900);
   const rest = await p.evaluate(() => ({ anims: document.getAnimations().filter(a => a.effect && a.effect.target && a.effect.target.matches && a.effect.target.matches('#view-discover .card') && a.playState === 'running').length,
     moved: [...document.querySelectorAll('#view-discover .card[data-id]')].filter(c => getComputedStyle(c).transform !== 'none').length,
-    look: $('dsLook').className, bg: getComputedStyle(document.querySelector('#dsLook [aria-pressed="true"]')).backgroundColor }));
-  ok(!rest.anims && !rest.moved && lk.ids.length >= before.ids.length && rest.look === 'ds-look' && rest.bg === 'rgb(36, 39, 44)',
+    look: $('dsLook').className, pos: getComputedStyle($('dsLook')).position, bg: getComputedStyle(document.querySelector('#dsLook [aria-pressed="true"]')).backgroundColor }));
+  ok(!rest.anims && !rest.moved && lk.ids.length >= before.ids.length && rest.look === 'ds-look' && rest.pos === 'static' && rest.bg === 'rgb(36, 39, 44)',
     'under a second later every home is at rest in its place and the choice wears its own dark background: ' + JSON.stringify(rest));
   await p.click('#dsLook [data-look="room"]'); await p.waitForTimeout(900);
 
@@ -173,6 +173,7 @@ const accept = p => p.evaluate(async () => {
   await accept(p); await p.waitForTimeout(1200);
   const y0 = await p.evaluate(() => { const l = document.querySelector('#lBody .lock.open'), a = l.querySelector('a[href^="tel:"]');
     return { key: l.dataset.mYes, avs: l.querySelectorAll('.yes-avs .av').length, initial: l.querySelector('.yes-avs .av:last-child').textContent, name: (l.querySelector('.kv b') || {}).textContent, text: a.textContent, href: a.getAttribute('href'),
+      html: a.innerHTML, cell: Math.round(a.closest('.kv > div').getBoundingClientRect().height * 10) / 10,
       played: l.classList.contains('m-yes'), seenKey: (state.yesSeen || {})['l:demo-2'] || null, below: l.getBoundingClientRect().top > innerHeight }; });
   ok(y0.key === 'l:demo-2' && y0.avs === 2 && y0.initial === y0.name.trim()[0].toUpperCase() && y0.below && !y0.played && !y0.seenKey,
     'an accepted home: you and the owner\'s initial stand side by side over the number, and nothing plays while it is still below the screen: ' + JSON.stringify(y0));
@@ -180,28 +181,45 @@ const accept = p => p.evaluate(async () => {
   const turning = await seen(p, () => { const l = document.querySelector('#lBody .lock.open'); return l.classList.contains('m-yes') && l.querySelectorAll('a[href^="tel:"] .m-d').length > 0; });
   const y1 = await p.evaluate(() => { const l = document.querySelector('#lBody .lock.open'), a = l.querySelector('a[href^="tel:"]');
     return { text: a.textContent, href: a.getAttribute('href'), digits: a.querySelectorAll('.m-d').length, lock: l.querySelectorAll('.kv span .m-lock').length, lockShown: getComputedStyle(l.querySelector('.m-lock')).display,
+      one: a.children.length === 1 && a.firstElementChild.localName === 'm-tel' && a.childNodes.length === 1, cell: Math.round(a.closest('.kv > div').getBoundingClientRect().height * 10) / 10,
       flip: getComputedStyle(a.querySelector('.m-d')).animationName, meet: getComputedStyle(l.querySelector('.yes-avs .av')).animationName, seenKey: state.yesSeen['l:demo-2'], kept: JSON.parse(localStorage.getItem('fm_state')).yesSeen['l:demo-2'] }; });
-  ok(turning && y1.text === y0.text && y1.href === y0.href && y1.digits === y0.text.replace(/\D/g, '').length && y1.flip === 'mFlip' && y1.meet === 'mMeetA',
+  ok(turning && y1.text === y0.text && y1.href === y0.href && y1.digits === y0.text.replace(/\D/g, '').length && y1.flip === 'mFlip' && y1.meet === 'mMeetA' && y1.one && y1.cell === y0.cell,
     'on screen for the first time: the two come together and the number turns over digit by digit; the number and its link are not changed: ' + JSON.stringify(y1));
   ok(y1.lock === 1 && y1.lockShown === 'inline-block' && y1.seenKey === 1 && y1.kept === 1, 'a small lock opens beside "Phone", and the moment is remembered on this device');
   await p.screenshot({ path: O + '/p37-yes.png' });
   await p.waitForTimeout(3700);
-  const y2 = await p.evaluate(() => { const l = document.querySelector('#lBody .lock.open'), a = l.querySelector('a[href^="tel:"]'); return { cls: l.className, locks: l.querySelectorAll('.m-lock').length, text: a.textContent }; });
-  ok(y2.cls === 'lock open' && !y2.locks && y2.text === y0.text, 'a few seconds later the lock is gone and the box is as it always was: ' + JSON.stringify(y2));
+  const y2 = await p.evaluate(() => { const l = document.querySelector('#lBody .lock.open'), a = l.querySelector('a[href^="tel:"]');
+    return { cls: l.className, locks: l.querySelectorAll('.m-lock').length, bits: l.querySelectorAll('.m-d, m-tel, m-num').length, html: a.innerHTML, cell: Math.round(a.closest('.kv > div').getBoundingClientRect().height * 10) / 10 }; });
+  ok(y2.cls === 'lock open' && !y2.locks && !y2.bits && y2.html === y0.html && y2.cell === y0.cell, 'a few seconds later the lock is gone and the link is put back exactly as it was: ' + JSON.stringify(y2));
   await closeDlgs(p); await p.evaluate(() => openListing('demo-2')); await p.waitForTimeout(1000);
   await p.evaluate(() => document.querySelector('#lBody .lock.open').scrollIntoView({ block: 'center' })); await p.waitForTimeout(800);
   const y3 = await p.evaluate(() => { const l = document.querySelector('#lBody .lock.open'); return l.classList.contains('m-yes') || l.querySelectorAll('.m-d, .m-lock').length; });
   ok(!y3, 'the next time the same home is opened nothing plays again');
   await closeDlgs(p); await ctx.close();
-  // the owner's side: a request that was accepted, with the number on its Call button
-  ({ ctx, p } = await open(b, owner, 'requests'));
-  await p.waitForTimeout(1500); await closeDlgs(p);
-  const o0 = await p.evaluate(() => { const r = document.querySelector('#view-requests .req[data-m-yes="r:r37"]'), a = r && r.querySelector('a[href^="tel:"]');
-    if(a) a.scrollIntoView({ block: 'center' }); return !!a; });
-  const own = o0 && await seen(p, () => { const r = document.querySelector('#view-requests .req[data-m-yes="r:r37"]'); return r && r.classList.contains('m-yes') && r.querySelectorAll('a[href^="tel:"] .m-d').length === 12; }, null, 6000);
-  const o1 = await p.evaluate(() => { const a = document.querySelector('#view-requests .req[data-m-yes] a[href^="tel:"]'); return a ? { text: a.textContent.replace(/\s+/g, ' ').trim(), href: a.getAttribute('href'), seenKey: (state.yesSeen || {})['r:r37'] } : null; });
-  ok(own && o1 && /9833333333$/.test(o1.text) && o1.href === 'tel:+919833333333' && o1.seenKey === 1, 'an owner sees the same on a request that was accepted: the number on the Call button turns over, once: ' + JSON.stringify(o1));
-  await ctx.close();
+  // The owner's side: a request that was accepted, with the number on its Call button. That button lays its pieces out
+  // in a row with gaps; as first built (#129) each digit became a piece of its own and stayed one, so the button grew
+  // from 191 to 287 wide and folded onto two and three lines on narrower phones (King's review, 6 Dec). Now the number
+  // stays one piece in a box of the width it had, and the link is put back when the moment ends: checked at 320, 360
+  // and 390 wide, before, while it turns, and after.
+  for(const w of [320, 360, 390]){
+    ({ ctx, p } = await open(b, owner, 'requests', { viewport:{ width:w, height:844 } }));
+    await p.waitForTimeout(1500); await closeDlgs(p);
+    const call = () => p.evaluate(() => { const a = document.querySelector('#view-requests .req[data-m-yes="r:r37"] a[href^="tel:"]'), r = a.getBoundingClientRect(), wa = a.parentElement.querySelector('a[href*="wa.me"]');
+      return { w: Math.round(r.width * 10) / 10, h: Math.round(r.height * 10) / 10, wa: wa ? Math.round(wa.getBoundingClientRect().top - r.top) : null, html: a.innerHTML, text: a.textContent.replace(/\s+/g, ' ').trim(), href: a.getAttribute('href'),
+        digits: a.querySelectorAll('.m-d').length, pieces: a.childNodes.length, locks: a.closest('.req').querySelectorAll('.m-lock').length, played: (state.yesSeen || {})['r:r37'] || null }; });
+    const c0 = await call();
+    await p.evaluate(() => document.querySelector('#view-requests .req[data-m-yes="r:r37"] a[href^="tel:"]').scrollIntoView({ block: 'center' }));
+    const own = await seen(p, () => { const r = document.querySelector('#view-requests .req[data-m-yes="r:r37"]'); return r && r.classList.contains('m-yes') && r.querySelectorAll('a[href^="tel:"] .m-d').length === 12; }, null, 6000);
+    const c1 = await call(); await p.screenshot({ path: O + '/p37-call-' + w + '.png' });
+    await p.waitForTimeout(3800);
+    const c2 = await call();
+    ok(!c0.played && own && c1.played === 1 && /9833333333$/.test(c1.text) && c1.text === c0.text && c1.href === 'tel:+919833333333' && c1.digits === 12 && c1.pieces === 1 && !c1.locks,
+      w + ' wide, an owner\'s accepted request: the number on the Call button turns over as one piece of the button, once: ' + JSON.stringify({ text: c1.text, pieces: c1.pieces }));
+    ok(c1.w === c0.w && c1.h === c0.h && c1.wa === c0.wa && c2.w === c0.w && c2.h === c0.h && c2.wa === c0.wa && c2.html === c0.html && !c2.digits,
+      w + ' wide: the button is the same size before, while the number turns and after, WhatsApp stays where it was, and the link is put back exactly: '
+        + JSON.stringify({ before: [c0.w, c0.h, c0.wa], during: [c1.w, c1.h, c1.wa], after: [c2.w, c2.h, c2.wa] }));
+    await ctx.close();
+  }
 
   // ------------------------------------------------------------ 7. a Flatsplits balance runs to its new amount
   ({ ctx, p } = await open(b, seeker, 'splits'));

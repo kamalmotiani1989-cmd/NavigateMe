@@ -1276,7 +1276,10 @@ The eight:
 6. **The number unlocks on a yes.** The first time an accepted number is on the screen (a home whose owner accepted
    you; for an owner, an accepted request), a small lock opens beside it and the number turns over one digit at a
    time. On a home's page you and the owner's initial stand side by side above it and come together. Once for each
-   home or request, remembered on the device (`state.yesSeen`).
+   home or request, remembered on the device (`state.yesSeen`). While it turns, the number stays one piece of its
+   link in a box of the width it had, so a button never changes size (the owner's "Call … · +91…" button is checked
+   at 320, 360 and 390 wide); when the moment ends the link is put back exactly as it was. The lock is shown only
+   beside the word "Phone", never inside a button.
 7. **A Flatsplits balance runs to its new amount.** In the group you have open, when your balance changes (a
    payment, an expense) the amount runs from the old figure to the new; at nothing, a tick is drawn before "All
    settled up".

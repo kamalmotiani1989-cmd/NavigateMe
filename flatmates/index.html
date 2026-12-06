@@ -3016,12 +3016,12 @@ a:not([class]), .linkbtn, .pk-more, .lg-sms, .otp-more .linkbtn, #otpBack{color:
    1 the vibe score counts up · 2 a card opens into the home's page · 3 the bottom bar glides · 4 the list re-sorts
    itself · 5 the Send request button shows it went · 6 the number unlocks on a yes · 7 a Flatsplits balance runs to
    its new amount · 8 party pins drop onto the map. */
-.ds-look{position:relative}
 .yes-avs{margin:0 0 10px}
 span.m-lock.m-lock{display:inline-block; width:.78em; height:.86em; margin-right:.35em; vertical-align:-.04em}
 .m-lock svg{display:block; width:100%; height:100%; overflow:visible}
 .kv span span.m-lock.m-lock{margin:0 0 0 .45em; width:.95em; height:1.05em; color:var(--text)}
-.m-d{display:inline-block; font-style:normal}
+.m-d{display:inline-block; font-style:normal; text-decoration:inherit}
+m-num{display:inline-block; white-space:nowrap; text-decoration:inherit}
 .btn.m-off{opacity:.45; pointer-events:none}
 @media (prefers-reduced-motion:no-preference){
   /* 1 · the ring's stroke sweeps round while a number drawn from data-m counts up over the ring's own (hidden) number */
@@ -3049,6 +3049,7 @@ span.m-lock.m-lock{display:inline-block; width:.78em; height:.86em; margin-right
   /* 4 · "Looking for": the dark pill glides (the cards are moved by the script) */
   .ds-look.m-glide::before{content:""; position:absolute; left:0; top:0; width:var(--pill-w); height:var(--pill-h); border-radius:10px; background:var(--pill-c);
     transform:translate(var(--pill-x), var(--pill-y)); transition:transform .4s cubic-bezier(.3,1.2,.5,1), width .3s ease; pointer-events:none}
+  .ds-look.m-probe, .ds-look.m-glide{position:relative}
   .ds-look.m-glide button{position:relative; z-index:1; transition:color .2s}
   .ds-look.m-glide:not(.m-probe) button[aria-pressed="true"]{background:rgba(0,0,0,0); box-shadow:none}
   /* 5 · Send request closes into a circle while it sends, then draws a tick and says it went */
@@ -4080,11 +4081,13 @@ const Motion = {
   // the pill of `box` glides from the choice `from` to the choice `cur`, in the colour `cur` has by itself
   pill(box, from, cur){
     if(!from || from === cur || !from.offsetWidth || !cur.offsetWidth) return;
-    box.classList.add("m-probe"); const c = getComputedStyle(cur).backgroundColor; box.classList.remove("m-probe");
-    const s = box.style, put = el => { s.setProperty("--pill-x", el.offsetLeft + "px"); s.setProperty("--pill-y", el.offsetTop + "px");
-      s.setProperty("--pill-w", el.offsetWidth + "px"); s.setProperty("--pill-h", el.offsetHeight + "px"); };
-    if(!box.classList.contains("m-glide")){ put(from); s.setProperty("--pill-c", box._pillC || c); box.classList.add("m-glide"); void box.offsetWidth; }
-    put(cur); s.setProperty("--pill-c", c); box._pillC = c;
+    // read while the box is the reference for positions and each choice wears its own background
+    box.classList.add("m-probe");
+    const c = getComputedStyle(cur).backgroundColor, at = el => [el.offsetLeft, el.offsetTop, el.offsetWidth, el.offsetHeight], a = at(from), z = at(cur);
+    box.classList.remove("m-probe");
+    const s = box.style, put = g => ["x", "y", "w", "h"].forEach((k, i) => s.setProperty("--pill-" + k, g[i] + "px"));
+    if(!box.classList.contains("m-glide")){ put(a); s.setProperty("--pill-c", box._pillC || c); box.classList.add("m-glide"); void box.offsetWidth; }
+    put(z); s.setProperty("--pill-c", c); box._pillC = c;
     clearTimeout(box._pillT);
     // when it has arrived the choice's own background takes over, without a fade of its own
     box._pillT = setTimeout(() => { box.classList.add("m-still"); box.classList.remove("m-glide"); void box.offsetWidth; setTimeout(() => box.classList.remove("m-still"), 60); }, 470);
@@ -4141,22 +4144,31 @@ const Motion = {
   /* 6 · a yes. The first time an accepted number is on screen (a home that accepted you, a request with a number),
      the two avatars come together, a lock opens beside the number and the number turns over one digit at a time.
      Once for each, remembered on this device. The number itself is never changed or hidden: each digit is only
-     turned into place. */
+     turned into place, and when the moment ends the link is exactly as it was before. */
   yes(el){
     const key = el.dataset.mYes; state.yesSeen = state.yesSeen || {};
     if(state.yesSeen[key] || calm()) return;
     state.yesSeen[key] = 1; save();
-    const a = el.querySelector('a[href^="tel:"]');
+    const a = el.querySelector('a[href^="tel:"]'), undo = [];
     if(a){ let i = 0;
+      // The link's text goes inside one wrapper, so a button that lays its pieces out in a row with gaps still sees
+      // one piece; and each word with digits goes in a box of exactly the width it had, so nothing around it moves
+      // while its digits turn. When the moment ends the text is put back as it was.
       [...a.childNodes].forEach(n => { if(n.nodeType !== 3 || !/\d/.test(n.data)) return;
-        const f = document.createDocumentFragment();
-        n.data.split(/(\d)/).forEach(s => { if(!s) return; if(!/^\d$/.test(s)) return f.appendChild(document.createTextNode(s));
-          const d = document.createElement("i"); d.className = "m-d"; d.style.setProperty("--i", i++); d.textContent = s; f.appendChild(d); });
-        n.replaceWith(f); });
+        const tel = document.createElement("m-tel"), r = document.createRange(); let at = 0;
+        n.data.split(/(\s+)/).forEach(w => { const from = at; at += w.length;
+          if(!/\d/.test(w)){ if(w) tel.appendChild(document.createTextNode(w)); return; }
+          r.setStart(n, from); r.setEnd(n, at);
+          const box = document.createElement("m-num"), wide = r.getBoundingClientRect().width; if(wide) box.style.width = wide + "px";
+          w.split(/(\d)/).forEach(c => { if(!c) return; if(!/^\d$/.test(c)) return box.appendChild(document.createTextNode(c));
+            const d = document.createElement("i"); d.className = "m-d"; d.style.setProperty("--i", i++); d.textContent = c; box.appendChild(d); });
+          tel.appendChild(box); });
+        const text = n.cloneNode(); n.replaceWith(tel); undo.push(() => { if(tel.isConnected) tel.replaceWith(text); }); });
+      // the small lock opens beside the word "Phone" where there is one; a button keeps to its own size and gets none
       const cell = a.closest(".kv > div"), lab = cell && cell.querySelector(":scope > span");
-      if(lab) lab.insertAdjacentHTML("beforeend", M_LOCK); else a.insertAdjacentHTML("afterbegin", M_LOCK); }
+      if(lab) lab.insertAdjacentHTML("beforeend", M_LOCK); }
     el.classList.add("m-yes");
-    setTimeout(() => { el.classList.remove("m-yes"); el.querySelectorAll(".m-lock").forEach(x => x.remove()); }, 3400);
+    setTimeout(() => { el.classList.remove("m-yes"); el.querySelectorAll(".m-lock").forEach(x => x.remove()); undo.forEach(f => f()); }, 3400);
   },
   /* 7 · Flatsplits. When your balance in the group you have open changes (a payment, an expense), the amount runs
      from the old one to the new; when it reaches nothing, a tick is drawn before "All settled up". */
