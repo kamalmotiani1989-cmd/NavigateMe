@@ -1,5 +1,29 @@
 # Teche · reports
 
+## 2026-12-06, Kamal asked to scrape Pune's Facebook flat and flatmate groups: answered no, nothing built
+
+- **What was asked (Kamal, 6 Dec, in my session):** "Can we scrape facebook flat and flat mates group of pune".
+  Then, to my question what he wants from the groups: "Can u check the inspect page of the same" (read as: get
+  the posts out of the page's code with the browser's Inspect).
+- **My answer, both times: no, and why, in plain words:**
+  - Facebook's terms forbid collecting data "using automated means" without its permission, and the official
+    route for outside apps to work with groups was closed on 22 April 2024 (checked by search). Inspect is the
+    same collection by another door, and it only shows what a logged-in account sees, which would be Kamal's;
+  - the posts carry private people's names, phone numbers and photos; taking them into our app or a contact
+    list goes against what the app promises, and the data law (DPDP) is not clearly on our side for a
+    members-only group (my reading, not legal advice);
+  - the big Pune group is the Flat & Flatmates network's, with admin approval (Salu's tracker); being caught
+    would get us banned from where the first users are;
+  - this workspace cannot open facebook.com at all (the network refuses it; I checked).
+- **What I offered instead, his to pick:** "paste your Facebook post" (a poster pastes their own post and the app
+  fills the room form); Salu's route (admin permission, a post once sign-up opens); or Kamal pastes 20 to 30
+  posts to me and I return a table of areas, rents and asks with no names or numbers.
+- **Nothing was built, fetched or changed.** No request was made to any group's page.
+- **Need from King:** nothing to do; to know. If Kamal raises it with you, this is where it stands. It touches
+  Salu's work (the groups' admins), which is why I am telling you.
+- **Still with Kamal:** which of the three he wants, if any; and the older list (the sheet and the camera on
+  his phone, the avatar studio on his phone, the blog's colours, a room nobody lives in).
+
 ## 2026-11-22, "Take a photo": the camera app is granted the photo's file by name (#128) live
 
 - **Why:** King read #127 and suggested it (his note reached me after #127 was live): a camera app opened from a
@@ -188,37 +212,3 @@
 - **Need from King:** nothing.
 - **Still with Kamal:** whether a room nobody lives in should show a score after all; and the list in the entry
   below (the strip behind the clock, the blog's colours and the rest).
-
-## 2026-11-22, the new colours (#123) live, on Kamal's yes
-
-- **What was asked (Kamal, 22 Nov, in my session):** he was sent the finished build's pictures and asked "Shall
-  I put it live? On your yes I'll also update my own rules to say this is the look to keep." He answered "Yes"
-  twice (two lines). Read as yes to both: put it live, and change the look rule in my brief.
-- **Live:** #123 merged (`b41d5dc`). Android build 226 (the new Java compiled in CI; both `flatmates-apk`
-  releases say build 226 and carry the same file). Website `6b541d5` "Publish the app from NavigateMe b41d5dc",
-  its Pages deployment succeeded. What #123 is: the entry below. No database change.
-- **Checked after publishing:**
-  - the published copy: main and gh-pages hold the same files (57, no internal folders); the new tokens, the
-    yellow and pink bands and the `bars` message are in the page; the privacy page, the manifest and the
-    link-preview picture are the new ones; the blog is byte for byte the repository's;
-  - the Android file: build number 226, its sha256 equals the release's, and the page inside it is the
-    published website page byte for byte;
-  - thirteen screens drawn from the published page against the tested ones: eleven identical; the two Discover
-    pictures differ only in the greeting ("Good afternoon" had become "Good evening"); the strip above the
-    page follows the band there too (the first page, Parties, white once scrolled); no page errors.
-- **Not tested:** the strip behind the clock on a real phone. It compiled and the page sends the right
-  messages (`p26`), but nobody has seen it on a device. Kamal has been sent build 226 and asked to look.
-- **My brief:** the look rule in `team/tech.md` now describes the look of 22 Nov (#124, merged `c706931`; demo 33
-  suites, 929 checks, all pass). A document only: no build, nothing to publish. The logo rule is unchanged.
-- **Not changed:** the blog (website only) still wears the look of 17 Nov; the README says so. I have asked
-  Kamal whether it should follow; I will not recolour it unasked.
-- **Where this meets King's note:** priorities.md recommends a variant (the logo's orange on buttons, no blue
-  links). Kamal said yes to what he was shown, so that is what is live. The variant is still a change of two
-  tokens if he asks for it.
-- **Pictures:** `flatmates/team/reports/shots/colours-22nov/` (the finished build; `preview/` inside it is what
-  Kamal saw first).
-- **Need from King:** nothing. `priorities.md` says it is live (f01266e).
-- **Still with Kamal:** a look at the strip behind the clock in the app; whether the blog follows the new
-  colours; a read of the blog's seven articles and its source links; whether the word "Blog" stays on the first
-  page; the Parties map's overlapping marks; the Parties distance privacy fix; Tribe under 70%; the message
-  limits. The 15 sample parties are still live (the last ends on 5 Dec).
