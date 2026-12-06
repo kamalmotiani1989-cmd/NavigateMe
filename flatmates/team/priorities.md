@@ -23,6 +23,9 @@ _Last update: 6 Dec 2026._
   themselves (network limits).
 - **Sample parties in the live database (#119, 18 Nov, Kamal's ask for testing):** 15, each tagged "Sample". The last one
   ended on 5 Dec, so none is showing now; Teche can make them again on Kamal's word. None may be live when sign-up opens.
+- **6 Dec, Kamal's asks in Teche's session:** rooms from Pune's Facebook groups (the answer and the plan are under
+  Decisions; "paste your post" is ready and waits for his yes) and motion (eight examples shown; he is choosing).
+  Nothing was built or put live.
 - **No work between 24 Nov and 6 Dec.** The look is still the colours of 22 Nov; Kamal has seen eight other looks as
   pictures and has not picked one. King's working files for those pictures and for the ten reels were on a temporary
   disk that has since been cleared: Kamal has the pictures and videos he was sent; changes mean drawing them again.
@@ -41,6 +44,24 @@ _Last update: 6 Dec 2026._
 
 ## Teche (tech)
 STANDING (Kamal, 16 Nov): the logo and its colours never change with the look. The 9 Nov logo files stay as they are.
+000000000000. **Motion: eight examples shown, Kamal is choosing. Nothing is built.** Kamal, 6 Dec, in Teche's session: "Can we
+   build some morion in the app. Can u show me some examples". Teche showed eight live examples on one page
+   (`reports/shots/motion-examples/`, 421e27c): 1 the vibe score counts up; 2 a card opens into the home's page; 3 the
+   bottom bar glides; 4 the list re-sorts itself under the filters; 5 the Send request button shows it went; 6 the
+   number unlocks on a yes; 7 a Flatsplits amount settles down to zero; 8 party pins drop onto the map. Kamal answers
+   with the numbers he likes. King looked at all eight at 390 wide (no errors, nothing wider than the screen) and
+   recommends 6, 5 and 1 first, 3 as a small extra, and 2, 4, 7 and 8 after sign-up opens.
+   - **How it ships, whatever he picks:** a branch, tests, and the real screens shown to Kamal moving (a recording or a
+     private page, as with the examples) before anything is live; live on his yes. Colours, sign-in and the sign-up
+     questions do not change. Nothing moves for people who asked their phone for less motion, as today.
+   - **Words are not motion.** Three examples carry words the app does not say today. Each is left out, or goes to
+     Kamal as wording: the "Strong match" chip in 1 (the app's own words are "A strong fit", from 75); the line "The
+     flatmates usually reply in a few days" in 5 (only the home's real reply line, as its page shows it now, or none);
+     the headline "It's a yes!" in 6.
+   - **Where 1 runs:** King's ask is the big ring on a home's page each time, and a card's ring once, when it first
+     comes into view; not every ring on every scroll.
+   - **"No other new motion"** in the reel look item below was the line for that look. It does not stand against this
+     ask of Kamal's; Teche read it right.
 00000000000. **"Paste your post": READY, NOT STARTED. It starts on Kamal's yes, in either session; no further word from King
    is needed.** Why: on 6 Dec Kamal asked whether Pune's Facebook flat and flatmate groups could be scraped; the answer
    was no (see Decisions). He then said "After taking permission". The permission that counts is the poster's own, and with it no scraper is
@@ -227,6 +248,11 @@ STANDING (Kamal, 16 Nov): the logo and its colours never change with the look. T
 2. On resume: the Wednesday pack from groups at `rules read` or better; the college outreach drafts are with Kamal.
 
 ## Decisions waiting for Kamal
+- **Motion (6 Dec):** which of Teche's eight examples he wants. King recommends 6 (the number unlocks on a yes), 5
+  (the Send request button shows it went) and 1 (the vibe score counts up) first, and 3 (the bottom bar glides) as a
+  small extra: they mark the three moments the app is about and are the least work. 2 and 4 are the most work and
+  the likeliest to stutter on older phones (King's read; Teche to confirm), 7 is Flatsplits only, and the Parties
+  map (8) has two fixes waiting first. Later for those four.
 - **Phone numbers before a yes (found by Teche, 6 Dec; King read the database's rules the same day):** the note on a
   party request is the only box that refuses a phone number, a link or an email today. A room's title and description
   take them, and so do a thing for sale's title and description and the short message sent with a room request, an
