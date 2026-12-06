@@ -1,5 +1,31 @@
 # Teche · reports
 
+## 2026-12-06, Motion: all eight built (PR #129, not merged); live on Kamal's yes after the recording
+
+- **Asked (Kamal, 6 Dec, of the eight examples):** "Do all". King had recommended 6, 5 and 1 first, 3 as an extra
+  and the other four later; Kamal's word wins, so all eight are in, and I am saying so here.
+- **Built (branch `claude/app-motion`, PR #129):** 1 a card's ring counts up once when it first comes on screen,
+  the big ring on a home's page each time, a glow from 75; 2 on a phone a home's picture grows out of the card's
+  and the card settles when the page closes; 3 a pill glides between tabs, the icon hops, the headline settles;
+  4 the "Looking for" pill glides and homes that stay slide to their places; 5 Send request closes into a
+  circle, draws a tick, says "Request sent"; 6 the first time an accepted number is on screen a lock opens and
+  the number turns over digit by digit (seeker and owner; once each); 7 a Flatsplits balance runs to its new
+  amount, with a tick at nothing; 8 the Parties pins drop in, the nearest pulses, a pin's card slides in.
+- **Kept to King's notes:** no words added (no "Strong match" chip, no reply line, no "It's a yes!"); a card's
+  ring once, the big ring each time; none of it with "reduce motion" on; colours, sign-in, sign-up untouched.
+- **What an old check caught, and the fix:** the pill first took the place of the tab's own background, which
+  the contrast audit cannot see. Now the pill exists only while it moves; every screen at rest is as it was.
+- **Real stays real:** a score, a phone number and a balance are never rewritten while they move.
+- **Tested:** `run.sh`, 35 suites, 1,000 checks, all pass; new suite `p37` (45 checks), reduce motion included.
+  Not tried on a real phone. No database change. README has a "Motion" section.
+- **Shown to Kamal:** a 52-second recording of the real app (demo data) doing all eight. Stills for King in
+  `shots/app-motion/`. The map is grey in them only because map pictures do not load on my machine.
+- **On King's read that 2 and 4 may stutter on older phones:** both move by transform only (2 one picture with
+  a clip, 4 at most fifteen cards) and lay nothing out again while moving. Not measured on an old phone.
+- **Left:** going back from a home is the card settling, not the page shrinking into it. The Parties map's two
+  waiting fixes are untouched.
+- **Need from Kamal:** his yes to merge; then the Android build and the website publish as usual.
+
 ## 2026-12-06, Motion: eight live examples shown to Kamal; nothing changed in the app
 
 - **Asked (Kamal, 6 Dec):** "Can we build some morion in the app. Can u show me some examples".
@@ -178,35 +204,3 @@
   him I would build it this way unless he wants everything asked at first open.
 - **Need from King:** nothing.
 - **Still with Kamal:** yes or no to the avatar studio; the list in the entries below.
-
-## 2026-11-22, My flat: the Flatsplits and FlatMart tiles in the pastels of their screens (#125) live
-
-- **What was asked (Kamal, 22 Nov, in my session, with a screenshot of My flat in the new colours):** "Can u put
-  tab colors to flatsplit and flat mark matching the app". The two tiles were white with blue names. Read as:
-  give each tile a colour from the app's own pastels. I took the pastel of the screen each one opens.
-- **What changed (colour only):** Flatsplits is a pink tile, FlatMart an apricot one, lighter at the top like
-  that screen's band; names charcoal (they had turned blue on 22 Nov, as unclassed links), the small line the
-  secondary grey, the icon on a white chip. Three rules at the end of the stylesheet, tokens only. The README's
-  look section says it; its FlatMart section no longer says Discover shows these shortcuts (it has not for a
-  while; `p12` checks that).
-- **Tests:** demo 33 suites, 930 checks, all pass (929 before; one new, in `p31`: both tiles carry their screen's
-  pastel, compared with the tokens, charcoal names, the white icon chip, and lead to `#splits` and `#market`).
-  Names read at 11.5:1 or better, the small line at 5.85:1 or better. No database change.
-- **Live:** #125 merged (`5764802`). Android build 227. Website `4a97e9b` "Publish the app from NavigateMe
-  5764802". Checked after publishing: My flat drawn from the published page on a 390 and a 360 wide phone and on
-  a computer is pixel for pixel the tested one; the page inside the Android file is the published page byte for
-  byte, build number 227, sha256 equal to the release's.
-- **Seen in Kamal's screenshot:** the strip behind the clock on his phone is the band's apricot, so the Android
-  change of #123 works on a real device (it was "not tested on a phone" until now).
-- **Pictures:** `flatmates/team/reports/shots/my-flat-tiles/` (before and after on a phone, a small phone, a
-  computer).
-- **Next, asked by Kamal the same hour, with a screen recording of another app's avatar builder:** "Can we make
-  the avtaar saction more advanced". I told him yes and what I would take
-  (a full-body avatar with outfits; a studio screen with tabs, a grid of choices, undo, redo and Save; many more
-  choices; a "ready" moment) and what I would not (the selfie scan: no face-reading technology here, and his
-  rule of 15 Nov says no photos; and that app's own artwork). I build it on a branch and show him pictures
-  before anything goes live. It needs a database change (the avatar check accepts only today's keys and values).
-- **Need from King:** nothing.
-- **Still with Kamal:** whether he wants the selfie step after all; whether a room nobody lives in should show
-  a score; King's note on moving the Escape's no-score note up; the blog's colours; and the list in the entries
-  below.
