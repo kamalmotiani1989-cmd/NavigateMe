@@ -3009,6 +3009,88 @@ a:not([class]), .linkbtn, .pk-more, .lg-sms, .otp-more .linkbtn, #otpBack{color:
 .extras a{color:var(--text); background:linear-gradient(180deg, var(--p-blue-a) 0, var(--p-blue-b) 100%) var(--p-blue-a); box-shadow:none}
 .extras a + a{background:linear-gradient(180deg, var(--p-pink-a) 0, var(--p-pink-b) 100%) var(--p-pink-a)}
 .extras a i, .extras a + a i{background:var(--surface); color:var(--ink)}
+/* ------------------------------------------------------------------------------------------------ motion, 6 Dec 2026
+   Kamal, of eight examples he was shown moving: "Do all". Each movement is about half a second, is made of transform
+   and opacity (plus one stroke, one width and one background), adds no words, and is switched on by the script only
+   when the phone has not asked for less motion (the rules that start by themselves sit in the media query below).
+   1 the vibe score counts up · 2 a card opens into the home's page · 3 the bottom bar glides · 4 the list re-sorts
+   itself · 5 the Send request button shows it went · 6 the number unlocks on a yes · 7 a Flatsplits balance runs to
+   its new amount · 8 party pins drop onto the map. */
+.ds-look{position:relative}
+.yes-avs{margin:0 0 10px}
+span.m-lock.m-lock{display:inline-block; width:.78em; height:.86em; margin-right:.35em; vertical-align:-.04em}
+.m-lock svg{display:block; width:100%; height:100%; overflow:visible}
+.kv span span.m-lock.m-lock{margin:0 0 0 .45em; width:.95em; height:1.05em; color:var(--text)}
+.m-d{display:inline-block; font-style:normal}
+.btn.m-off{opacity:.45; pointer-events:none}
+@media (prefers-reduced-motion:no-preference){
+  /* 1 · the ring's stroke sweeps round while a number drawn from data-m counts up over the ring's own (hidden) number */
+  .ring-wrap.m-wait .val{stroke-dashoffset:var(--c)}
+  .ring-wrap.m-wait text, .ring-wrap.m-run text{opacity:0}
+  .ring-wrap.m-run .val{animation:mSweep .9s cubic-bezier(.2,.8,.2,1) both}
+  .ring-wrap.m-run::after{content:attr(data-m); position:absolute; inset:0; display:grid; place-items:center; color:#fff; font:800 14px/1 var(--body);
+    font-variant-numeric:tabular-nums; pointer-events:none}
+  .hero-pic .ring-wrap.m-run::after{font-size:22px}
+  .ring-wrap.m-glow::before{content:""; position:absolute; inset:0; border-radius:50%; border:2px solid rgba(255,255,255,.85); animation:mHalo .75s ease-out both; pointer-events:none}
+  /* 2 · the home's page on a phone: its picture grows out of the card's (the script moves it); the rest comes up after */
+  #dlgListing.m-open{animation:mBg .34s ease both}
+  #dlgListing.m-open::backdrop{background:rgba(0,0,0,0)}
+  #dlgListing.m-open .mh-acts, #dlgListing.m-open #lBody > :not(.hero-pic){animation:mUp .44s cubic-bezier(.2,.8,.2,1) .1s both}
+  #dlgListing.m-open .hp-title{animation:mFade .3s ease .22s both}
+  /* 3 · a pill glides from the tab you were on to the tab you tapped (it is there only while it moves; at rest each
+     tab has its own background); the icon hops; the new screen's headline settles in */
+  .nav.m-glide::before{content:""; position:absolute; left:0; top:0; width:var(--pill-w); height:var(--pill-h); border-radius:999px; background:var(--pill-c);
+    transform:translate(var(--pill-x), var(--pill-y)); transition:transform .42s cubic-bezier(.3,1.3,.5,1), width .3s ease, background-color .3s ease; pointer-events:none}
+  .nav.m-glide .tab{z-index:1; transition:color .2s}
+  .nav.m-still .tab, .ds-look.m-still button{transition:none}
+  .nav.m-glide:not(.m-probe) .tab[aria-current="true"]{background:rgba(0,0,0,0)}
+  .tab.m-hop svg{animation:mHop .42s cubic-bezier(.3,1.4,.5,1) var(--hop-d, 0ms)}
+  #appMain > section:not([hidden]) .home-band h1{animation:mHead .42s cubic-bezier(.2,.8,.2,1) both}
+  /* 4 · "Looking for": the dark pill glides (the cards are moved by the script) */
+  .ds-look.m-glide::before{content:""; position:absolute; left:0; top:0; width:var(--pill-w); height:var(--pill-h); border-radius:10px; background:var(--pill-c);
+    transform:translate(var(--pill-x), var(--pill-y)); transition:transform .4s cubic-bezier(.3,1.2,.5,1), width .3s ease; pointer-events:none}
+  .ds-look.m-glide button{position:relative; z-index:1; transition:color .2s}
+  .ds-look.m-glide:not(.m-probe) button[aria-pressed="true"]{background:rgba(0,0,0,0); box-shadow:none}
+  /* 5 · Send request closes into a circle while it sends, then draws a tick and says it went */
+  .btn.m-send{flex:none; min-width:0; padding-left:0; padding-right:0; margin-left:auto; margin-right:auto; overflow:hidden; white-space:nowrap; pointer-events:none;
+    transition:width .28s cubic-bezier(.3,1.1,.4,1), background-color .25s ease, box-shadow .25s ease}
+  .btn-block.m-send{display:flex}
+  .l-bar .btn.m-send{margin-right:0}
+  .btn.m-sent{background:var(--ink); color:#fff; box-shadow:none}
+  .m-spin{width:20px; height:20px; border-radius:50%; border:3px solid rgba(255,255,255,.35); border-top-color:#fff; animation:mSpin .7s linear infinite}
+  .btn.m-sent svg{flex:none; width:20px; height:20px}
+  .btn.m-sent path{stroke-dasharray:24; animation:mDraw .32s ease .08s both}
+  /* 6 · a yes: the two avatars come together, the lock opens, the number turns over digit by digit */
+  .m-yes .yes-avs .av:first-child{animation:mMeetA .6s cubic-bezier(.3,1.4,.5,1) both}
+  .m-yes .yes-avs .av:last-child{animation:mMeetB .6s cubic-bezier(.3,1.4,.5,1) both}
+  .m-yes .m-lock .sh{transform-origin:15px 10px; transform:rotate(38deg) translateY(-1px); animation:mUnlock .45s cubic-bezier(.3,1.5,.5,1) .3s both}
+  .m-yes .m-d{animation:mFlip .34s cubic-bezier(.2,1.2,.4,1) calc(.75s + var(--i,0) * 60ms) both}
+  /* 7 · a balance that changed runs to its new amount (drawn from data-m over the real one); at zero a tick is drawn */
+  .fs-bal > b.m-count{position:relative; -webkit-text-fill-color:rgba(0,0,0,0)}
+  .fs-bal > b.m-count::after{content:attr(data-m); position:absolute; left:0; right:0; top:0; -webkit-text-fill-color:currentColor}
+  .fs-bal > b.m-tick::before{content:"✓ "; display:inline-block; color:var(--ok); animation:mWipe .45s ease both}
+  /* 8 · the Parties map: pins drop in one after another, the one nearest you pulses twice, a mark's card slides in */
+  .m-drop .pn-pin{animation:mPin .55s cubic-bezier(.3,1.25,.5,1) calc(var(--i,0) * 90ms + 120ms) both}
+  .m-drop .pn-pin.m-near::after{content:""; position:absolute; inset:-2px; border-radius:50%; border:2px solid var(--orange); animation:mPulse 1.1s ease-out 1s 2 both; pointer-events:none}
+  .pn-map-card:not([hidden]){animation:mCard .32s cubic-bezier(.2,1.1,.4,1) both}
+}
+@keyframes mSweep{from{stroke-dashoffset:var(--c)}}
+@keyframes mHalo{from{opacity:.85; transform:scale(1)} to{opacity:0; transform:scale(1.7)}}
+@keyframes mBg{from{background-color:rgba(255,255,255,0)}}
+@keyframes mUp{from{opacity:0; transform:translateY(26px)}}
+@keyframes mFade{from{opacity:0}}
+@keyframes mHop{40%{transform:translateY(-4px) scale(1.12)}}
+@keyframes mHead{from{opacity:0; transform:translateY(10px)}}
+@keyframes mSpin{to{transform:rotate(360deg)}}
+@keyframes mDraw{from{stroke-dashoffset:24}}
+@keyframes mMeetA{from{opacity:0; transform:translateX(-30px) scale(.8)}}
+@keyframes mMeetB{from{opacity:0; transform:translateX(30px) scale(.8)}}
+@keyframes mUnlock{from{transform:none}}
+@keyframes mFlip{from{opacity:0; transform:rotateX(90deg)}}
+@keyframes mWipe{from{clip-path:inset(0 100% 0 0)}}
+@keyframes mPin{from{translate:0 -180px; opacity:0} 60%{opacity:1}}
+@keyframes mPulse{from{opacity:.8; transform:scale(1)} to{opacity:0; transform:scale(1.9)}}
+@keyframes mCard{from{opacity:0; transform:translateY(-14px)}}
 </style>
 </head>
 <body>
@@ -3910,6 +3992,195 @@ function setHtml(el, html){
   el.innerHTML = html; lastHtml.set(el, { html, first: el.firstChild }); return true;
 }
 const showSkeleton = (id, n, rows) => { const el = $(id); if(api.live && el && !el.children.length) el.innerHTML = skeletonHtml(n, rows); };
+/* ============================================================== motion
+   Kamal, 6 Dec 2026: "Can we build some motion in the app. Can u show me some examples", then, of the eight he was
+   shown moving, "Do all". Each one is about half a second, adds no words, never has to finish before the app can be
+   used, and none of it runs when the phone asks for less motion (calm()).
+   1 the vibe score counts up · 2 a card opens into the home's page · 3 the bottom bar glides · 4 the list re-sorts
+   itself · 5 the Send request button shows it went · 6 the number unlocks on a yes · 7 a Flatsplits balance runs to
+   its new amount · 8 party pins drop onto the map. */
+const calm = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+const mWait = ms => new Promise(r => setTimeout(r, ms));
+const M_TICK = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>`;
+const M_LOCK = `<span class="m-lock" aria-hidden="true"><svg viewBox="0 0 20 22"><path class="sh" d="M5 10V7a5 5 0 0 1 10 0v3" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><rect x="2" y="10" width="16" height="11" rx="3" fill="currentColor"/></svg></span>`;
+const Motion = {
+  // a number that runs from one value to another: `put` gets each step, `done` runs once at the end (also if the
+  // screen is not being painted, so nothing is ever left half way)
+  count(put, from, to, ms, done){
+    const t0 = performance.now(); let over = false;
+    const end = () => { if(over) return; over = true; put(to); if(done) done(); };
+    const step = t => { if(over) return; const p = Math.min(1, (t - t0) / ms); put(Math.round(from + (to - from) * (1 - Math.pow(1 - p, 3)))); if(p < 1) requestAnimationFrame(step); else end(); };
+    requestAnimationFrame(step); setTimeout(end, ms + 500);
+  },
+  /* 1 · the score ring. The stroke sweeps round and a number counts up; a strong fit (75 and over) gets a glow at the
+     end. The counting number is drawn by the stylesheet from data-m, so the ring's own text is the real score
+     throughout. A card's ring does it once, when it first comes into view; the big ring on a home's page each time. */
+  ringSeen: new Set(), io: null,
+  ring(wrap, delay){
+    const t = wrap && wrap.querySelector("svg.ring text"), pct = t ? +t.textContent : NaN;
+    if(!(pct >= 0) || calm()) return;
+    wrap.classList.add("m-wait");
+    setTimeout(() => { if(!wrap.isConnected){ return; }
+      wrap.dataset.m = "0"; wrap.classList.remove("m-wait"); wrap.classList.add("m-run");
+      Motion.count(v => { wrap.dataset.m = v; }, 0, pct, 900, () => { wrap.classList.remove("m-run"); delete wrap.dataset.m;
+        if(pct >= 75){ wrap.classList.add("m-glow"); setTimeout(() => wrap.classList.remove("m-glow"), 800); } });
+    }, delay || 0);
+  },
+  // finds the rings of cards and the accepted numbers that have not had their moment, and waits for each to be on screen
+  scan(){
+    if(calm() || !("IntersectionObserver" in window)) return;
+    if(!Motion.io) Motion.io = new IntersectionObserver(es => es.forEach(e => { if(!e.isIntersecting) return; Motion.io.unobserve(e.target);
+      if(e.target.closest("[data-m-yes]")) return Motion.yes(e.target.closest("[data-m-yes]"));
+      const c = e.target.closest("[data-id]"); if(c) Motion.ringSeen.add(c.dataset.id); Motion.ring(e.target); }), { threshold: .6 });
+    document.querySelectorAll(".lcard .ring-wrap:not([data-mr])").forEach(w => { w.dataset.mr = "1";
+      const c = w.closest("[data-id]"); if(!c || Motion.ringSeen.has(c.dataset.id)) return;
+      w.classList.add("m-wait"); Motion.io.observe(w); });
+    document.querySelectorAll("[data-m-yes]:not([data-mr])").forEach(el => { el.dataset.mr = "1";
+      if(!(state.yesSeen || {})[el.dataset.mYes]) Motion.io.observe(el.querySelector('a[href^="tel:"]') || el); });
+  },
+  /* 2 · a card opens into the home's page. On a phone, where the page fills the screen, its picture grows from where
+     the card's picture was and the rest of the page comes up after it. When the page closes, the card you came from
+     settles, so you see where you were. */
+  origin: null, back: null,
+  from(card){ const t = card.querySelector(".thumb"); Motion.origin = t && !calm() ? { id: card.dataset.id, rect: t.getBoundingClientRect(), t: Date.now() } : null; },
+  home(id, fresh){
+    const d = $("dlgListing"), hero = $("lBody").querySelector(".hero-pic"), o = Motion.origin; Motion.origin = null;
+    if(!fresh || !hero || calm()) return;
+    const mine = o && o.id === id && Date.now() - o.t < 6000;
+    const grow = mine && hero.animate && o.rect.width > 0 && d.getBoundingClientRect().width >= innerWidth - 1;
+    Motion.back = mine ? id : null;
+    const ring = hero.querySelector(".ring-wrap"); if(ring) Motion.ring(ring, grow ? 380 : 120);
+    if(!grow) return;
+    const r1 = hero.getBoundingClientRect(), r0 = o.rect, s = r0.width / r1.width, cut = Math.max(0, 1 - r0.height / (r1.height * s)) * 100;
+    d.classList.add("m-open"); hero.style.transformOrigin = "0 0";
+    const end = () => { d.classList.remove("m-open"); hero.style.transformOrigin = ""; };
+    const an = hero.animate([{ transform: `translate(${r0.left - r1.left}px,${r0.top - r1.top}px) scale(${s})`, clipPath: `inset(0 0 ${cut}% 0 round 20px)` },
+      { transform: "none", clipPath: "inset(0 0 0% 0 round 0px)" }], { duration: 460, easing: "cubic-bezier(.2,.8,.2,1)" });
+    an.onfinish = end; an.oncancel = end; setTimeout(end, 800);
+  },
+  landed(){
+    const id = Motion.back; Motion.back = null; if(!id || calm()) return;
+    const t = [...document.querySelectorAll("#appMain > section:not([hidden]) .card[data-id]")].find(c => c.dataset.id === id);
+    const th = t && t.querySelector(".thumb");
+    if(th && th.animate) th.animate([{ transform: "scale(1.05)", opacity: .7 }, { transform: "none", opacity: 1 }], { duration: 300, easing: "cubic-bezier(.2,.8,.2,1)" });
+  },
+  /* 3 · the bottom bar. A pill glides from the tab you were on to the tab you tapped and takes that tab's colour; the
+     icon of the new tab hops once. The pill is drawn by the bar itself (so it outlives each redraw of the tabs) and is
+     there only while it moves: at rest every tab has its own background, exactly as before. The phone's bar only. */
+  navAt: "", hopAt: -1e9,
+  nav(){
+    const nav = $("nav"), cur = nav.querySelector('.tab[aria-current="true"]'), was = Motion.navAt;
+    Motion.navAt = cur ? cur.dataset.view : "";
+    if(!cur || calm() || getComputedStyle(nav).position !== "fixed") return;
+    if(was && was !== cur.dataset.view){ Motion.hopAt = performance.now(); Motion.pill(nav, [...nav.querySelectorAll(".tab")].find(t => t.dataset.view === was), cur); }
+    // the tabs are often drawn twice in a row (the screen, then its counts): a hop under way carries on from where it was
+    const hop = performance.now() - Motion.hopAt;
+    if(hop < 420){ cur.style.setProperty("--hop-d", -Math.round(hop) + "ms"); cur.classList.add("m-hop"); }
+  },
+  // the pill of `box` glides from the choice `from` to the choice `cur`, in the colour `cur` has by itself
+  pill(box, from, cur){
+    if(!from || from === cur || !from.offsetWidth || !cur.offsetWidth) return;
+    box.classList.add("m-probe"); const c = getComputedStyle(cur).backgroundColor; box.classList.remove("m-probe");
+    const s = box.style, put = el => { s.setProperty("--pill-x", el.offsetLeft + "px"); s.setProperty("--pill-y", el.offsetTop + "px");
+      s.setProperty("--pill-w", el.offsetWidth + "px"); s.setProperty("--pill-h", el.offsetHeight + "px"); };
+    if(!box.classList.contains("m-glide")){ put(from); s.setProperty("--pill-c", box._pillC || c); box.classList.add("m-glide"); void box.offsetWidth; }
+    put(cur); s.setProperty("--pill-c", c); box._pillC = c;
+    clearTimeout(box._pillT);
+    // when it has arrived the choice's own background takes over, without a fade of its own
+    box._pillT = setTimeout(() => { box.classList.add("m-still"); box.classList.remove("m-glide"); void box.offsetWidth; setTimeout(() => box.classList.remove("m-still"), 60); }, 470);
+  },
+  /* 4 · Discover. The dark pill of "Looking for" glides the same way, and when the list is drawn again the homes that
+     are still there slide to their new places while the new ones fade in. */
+  lookAt: null,
+  look(){
+    const box = $("dsLook"), cur = box.querySelector('[aria-pressed="true"]'), was = Motion.lookAt;
+    Motion.lookAt = cur ? cur.dataset.look : null;
+    if(!cur || calm() || was === null || was === cur.dataset.look) return;
+    Motion.pill(box, [...box.querySelectorAll("[data-look]")].find(x => x.dataset.look === was), cur);
+  },
+  rects(){
+    if(calm() || $("view-discover").hidden) return null;
+    const m = new Map(); document.querySelectorAll("#view-discover .card[data-id]").forEach(c => { const r = c.getBoundingClientRect(); if(r.height) m.set(c.dataset.id, r); });
+    return m.size ? m : null;
+  },
+  flip(was){
+    if(!was || calm()) return;
+    const H = innerHeight; let n = 0;
+    document.querySelectorAll("#view-discover .card[data-id]").forEach(c => {
+      const a = was.get(c.dataset.id); if(!c.animate) return;
+      if(!a){ const b = c.getBoundingClientRect(); if(b.height && b.top < H && b.bottom > 0) c.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 320, easing: "ease" }); return; }
+      c.style.animation = "none";   // it was here already: it slides from where it was instead of rising in again
+      const b = c.getBoundingClientRect(), dx = a.left - b.left, dy = a.top - b.top;
+      if(!b.height || (Math.abs(dx) < 1 && Math.abs(dy) < 1) || (a.top > H * 1.5 && b.top > H * 1.5) || (a.bottom < -H && b.bottom < -H) || n++ > 14) return;
+      c.animate([{ transform: `translate(${dx}px,${Math.max(-H, Math.min(H, dy))}px)` }, { transform: "none" }], { duration: 440, easing: "cubic-bezier(.2,.8,.2,1)" });
+    });
+  },
+  /* 5 · Send request. The button closes into a circle while the request goes, then draws a tick and says it went;
+     after that the page shows its usual "Request sent". If it could not be sent, the button is put back as it was. */
+  send(btn){
+    const none = { ok: async () => {}, fail(){} };
+    if(!btn || !btn.isConnected || calm()) return none;
+    const w = btn.offsetWidth, h = btn.offsetHeight, html = btn.innerHTML, t0 = performance.now();
+    if(!w) return none;
+    const others = [...document.querySelectorAll('#lBody [data-action="request"]')].filter(b => b !== btn);
+    others.forEach(b => b.classList.add("m-off"));
+    btn.style.width = w + "px"; btn.style.height = h + "px"; btn.classList.add("m-send"); void btn.offsetWidth; btn.style.width = h + "px";
+    btn.setAttribute("aria-label", btn.textContent.trim()); btn.setAttribute("aria-busy", "true");
+    btn.innerHTML = `<span class="m-spin" aria-hidden="true"></span>`;
+    return {
+      async ok(){
+        await mWait(Math.max(0, 280 - (performance.now() - t0))); if(!btn.isConnected) return;
+        btn.classList.add("m-sent"); btn.removeAttribute("aria-busy"); btn.setAttribute("aria-label", "Request sent");
+        btn.innerHTML = M_TICK + `<span>Request sent</span>`; btn.style.width = Math.max(h, Math.min(w, 176)) + "px";
+        await mWait(640);
+      },
+      fail(){ btn.classList.remove("m-send", "m-sent"); btn.style.width = ""; btn.style.height = ""; btn.innerHTML = html; btn.removeAttribute("aria-busy"); btn.removeAttribute("aria-label");
+        others.forEach(b => b.classList.remove("m-off")); }
+    };
+  },
+  /* 6 · a yes. The first time an accepted number is on screen (a home that accepted you, a request with a number),
+     the two avatars come together, a lock opens beside the number and the number turns over one digit at a time.
+     Once for each, remembered on this device. The number itself is never changed or hidden: each digit is only
+     turned into place. */
+  yes(el){
+    const key = el.dataset.mYes; state.yesSeen = state.yesSeen || {};
+    if(state.yesSeen[key] || calm()) return;
+    state.yesSeen[key] = 1; save();
+    const a = el.querySelector('a[href^="tel:"]');
+    if(a){ let i = 0;
+      [...a.childNodes].forEach(n => { if(n.nodeType !== 3 || !/\d/.test(n.data)) return;
+        const f = document.createDocumentFragment();
+        n.data.split(/(\d)/).forEach(s => { if(!s) return; if(!/^\d$/.test(s)) return f.appendChild(document.createTextNode(s));
+          const d = document.createElement("i"); d.className = "m-d"; d.style.setProperty("--i", i++); d.textContent = s; f.appendChild(d); });
+        n.replaceWith(f); });
+      const cell = a.closest(".kv > div"), lab = cell && cell.querySelector(":scope > span");
+      if(lab) lab.insertAdjacentHTML("beforeend", M_LOCK); else a.insertAdjacentHTML("afterbegin", M_LOCK); }
+    el.classList.add("m-yes");
+    setTimeout(() => { el.classList.remove("m-yes"); el.querySelectorAll(".m-lock").forEach(x => x.remove()); }, 3400);
+  },
+  /* 7 · Flatsplits. When your balance in the group you have open changes (a payment, an expense), the amount runs
+     from the old one to the new; when it reaches nothing, a tick is drawn before "All settled up". */
+  balWas: null,
+  bal(gid, mine){
+    const was = Motion.balWas; Motion.balWas = { gid, mine };
+    const el = document.querySelector("#fsGroup .fs-bal > b");
+    if(!el || calm() || !was || was.gid !== gid || was.mine === mine) return;
+    const whole = v => rupees(Math.round(v / 100) * 100);
+    el.dataset.m = whole(was.mine); el.classList.add("m-count");
+    Motion.count(v => { el.dataset.m = whole(v); }, Math.abs(was.mine), Math.abs(mine), 800, () => { el.classList.remove("m-count"); delete el.dataset.m; if(!mine) el.classList.add("m-tick"); });
+  },
+  /* 8 · the Parties map. The first time the map is drawn its pins drop in one after another and the one nearest you
+     pulses twice; the styles do it while the map carries this class. */
+  pinT: 0,
+  pins(box){ if(!box || calm()) return; box.classList.add("m-drop"); clearTimeout(Motion.pinT); Motion.pinT = setTimeout(() => box.classList.remove("m-drop"), 3200); },
+  start(){
+    $("dlgListing").addEventListener("close", () => Motion.landed());
+    if(window.MutationObserver){ let due = false;
+      new MutationObserver(() => { if(due) return; due = true; Promise.resolve().then(() => { due = false; Motion.scan(); }); }).observe($("appMain"), { childList: true, subtree: true }); }
+    Motion.scan();
+  }
+};
+if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", () => Motion.start()); else setTimeout(() => Motion.start(), 0);
 // On hold (see README, "On hold"): the server answers every request with 'on-hold'; only Coming soon shows.
 // Private preview: 7 taps on the logo of the Coming soon screen open the door to the sign-in. The server still
 // decides: only numbers in fm_settings.hold_allow get past it; anyone else is back on Coming soon on signing in.
@@ -6354,7 +6625,7 @@ function kwHtml(text, word, line){
 }
 function ringSvg(pct, size, cls){
   const sw = Math.max(3, Math.round(size / 11)), r = size/2 - sw/2 - 1, c = 2 * Math.PI * r;
-  return `<svg class="ring ${cls || ""}" width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" role="img" aria-label="${pct}% match">
+  return `<svg class="ring ${cls || ""}" width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" role="img" aria-label="${pct}% match" style="--c:${c.toFixed(1)}">
     <circle cx="${size/2}" cy="${size/2}" r="${r}" fill="rgba(0,0,0,.45)"/>
     <circle class="trk" cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke-width="${sw}"/>
     <circle class="val" cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="${ringColor(pct)}" stroke-width="${sw}"
@@ -6571,6 +6842,7 @@ function renderNav(){
   $("topActs").innerHTML = allowed.filter(n => TOP.includes(n)).map(n => `<button class="hd-ic" type="button" data-view="${n}" aria-current="${n === currentView}"
     aria-label="${TAB[n][0]}${count(n) ? ` (${count(n)} new)` : ""}" title="${TAB[n][0]}">${TAB[n][1]}${count(n) ? `<i class="badge" aria-hidden="true">${count(n)}</i>` : ""}</button>`).join("")
     + (allowed.includes("saved") ? `<button class="hd-ic hd-saved" type="button" data-view="saved" aria-current="${currentView === "saved"}" aria-label="Saved" title="Saved">${TAB.saved[1]}</button>` : "");
+  Motion.nav();
 }
 $("nav").addEventListener("click", e => { const t = e.target.closest(".tab"); if(t) go(t.dataset.view); });
 $("topActs").addEventListener("click", e => { const t = e.target.closest("[data-view]"); if(t) go(t.dataset.view); });
@@ -8129,7 +8401,7 @@ function distFrom(f){
 let browseSeq = 0, cityRows = [];
 async function renderDiscover(){
   avSync();
-  const seq = ++browseSeq, f = prefs(), near = f.near && f.near.lat ? f.near : null;
+  const seq = ++browseSeq, f = prefs(), near = f.near && f.near.lat ? f.near : null, mWas = Motion.rects();
   nearNow = near;
   showSkeleton("cardsA", 4);
   if(!near && $("fSort").value === "near") $("fSort").value = "match";
@@ -8154,6 +8426,7 @@ async function renderDiscover(){
 
   const look = f.look || "";
   $("dsLook").innerHTML = LOOKS.map(([k, t]) => `<button type="button" data-look="${k}" aria-pressed="${look === k}">${t}</button>`).join("");
+  Motion.look();
   const ff = near ? Object.assign({}, f, { areas: [] }) : f;
   let list = applyFilters(rows, ff).filter(l => lookRank(look, l.kind) >= 0);
   // Every home shows, whatever its vibe score, from the highest score to the lowest (Kamal, 15 Nov). A home whose
@@ -8203,6 +8476,7 @@ async function renderDiscover(){
   const across = Math.max(1, getComputedStyle($("cardsA")).gridTemplateColumns.split(" ").filter(Boolean).length);
   setHtml($("cardsA"), list.length ? items.slice(0, across).join("") : emptyHtml(rows, f));
   setHtml($("cardsB"), items.slice(across).join(""));
+  Motion.flip(mWas);
 }
 // When nothing matches, offer the changes that would bring homes back, with counts.
 let suggestions = [];
@@ -8515,7 +8789,7 @@ function onCardClick(e){
     if(currentView === "saved") renderSaved();
     return;
   }
-  const c = e.target.closest("[data-id]"); if(c) openListing(c.dataset.id);
+  const c = e.target.closest("[data-id]"); if(c){ Motion.from(c); openListing(c.dataset.id); }
 }
 function onCardKey(e){
   if(e.target.closest("[data-save]")) return;
@@ -8545,8 +8819,9 @@ async function openListing(id){
   let lock = "", bar = "";
   if(contact){
     if(!l.is_owner && contact.contact_phone) bar = listingBar(l, contact, `<a class="btn btn-accent" href="tel:+91${esc(contact.contact_phone)}">Call ${esc((contact.contact_name || "the owner").split(" ")[0])}</a>`);
-    lock = `<div class="lock open">
-      ${l.is_owner ? "" : `<p style="margin:0 0 4px;font-weight:800;color:var(--ok)">✓ ${esc(contact.contact_name || "The owner")} accepted. Call now!</p>
+    lock = `<div class="lock open"${l.is_owner ? "" : ` data-m-yes="l:${esc(id)}"`}>
+      ${l.is_owner ? "" : `<div class="bond-avs yes-avs" aria-hidden="true">${avMine()}<span class="av" style="background:${colorFor(contact.contact_name || id)}">${esc(((contact.contact_name || "").trim()[0] || "").toUpperCase())}</span></div>
+        <p style="margin:0 0 4px;font-weight:800;color:var(--ok)">✓ ${esc(contact.contact_name || "The owner")} accepted. Call now!</p>
         <p class="hint" style="margin:0 0 10px">${esc(othersLine(l))}Good homes get rented out within days, so don't wait.</p>`}
       <div class="kv" style="margin-top:0">
         <div><span>Owner</span><b>${esc(contact.contact_name)}</b>${l.owner_verified && !isSample(l) ? ` <span class="verified">✓ Phone verified</span>` : ""}</div>
@@ -8704,6 +8979,7 @@ async function openListing(id){
   if(fresh){ $("dlgListing").scrollTop = 0; $("lBody").scrollTop = 0; }
   listingShownId = id;
   wireGallery($("lBody").querySelector(".hero-pic"));
+  Motion.home(id, fresh); Motion.scan();
   if(!contact && l.geo) drawApproxMap("approxMap", l.geo);
 }
 // Photo gallery: dots and a counter over the photos, arrows for a mouse. The photos themselves scroll sideways,
@@ -8770,24 +9046,29 @@ $("lBody").addEventListener("click", async e => {
     if(r) await api.withdraw(r.id);
     toast("Request withdrawn"); await openListing(currentId); return refreshCurrent();
   }
-  if(act === "request") return sendRequest(currentId, ($("reqMsg") || {}).value || "");
+  if(act === "request") return sendRequest(currentId, ($("reqMsg") || {}).value || "", a);
 });
-async function sendRequest(id, message){
+async function sendRequest(id, message, btn){
   // First ever request: reveal the welcome gift, then carry on with the request.
   if(CHARGES_ON && !roomPass() && !state.giftSeen && onGift() && contactsLeft() > 0) return openGift(() => sendRequest(id, message));
   if(CHARGES_ON && !roomPass() && !contactsLeft()) return openPay(() => sendRequest(id, message), "room30");
+  const mo = Motion.send(btn);
   try{
     const r = await api.sendRequest(id, message.trim());
+    if(r.error) mo.fail();
     if(r.error === "no-credits") return openPay(() => sendRequest(id, message), "room30");
     if(r.error === "vibe-required" || r.error === "profile-required"){
       toast("First, a few quick questions about how you live. Then you can send your request.");
       state.onboarded.seeker = false; save(); $("dlgListing").close(); route(); return;
     }
     if(r.error){ toast(REQ_ERR[r.error] || "Couldn't send the request right now."); return; }
+    const shown = $("dlgListing").open; await mo.ok();
     toast("Request sent. We'll let you know when they reply.");
     track("request_room", { city: currentListing && currentListing.id === id ? currentListing.city : "" });
-    await openListing(id); refreshCurrent();
-  }catch(err){ console.error(err); toast("Couldn't send the request right now. Please try again."); }
+    // someone who closed the page while the button was still showing its tick is not brought back to it
+    if(!shown || $("dlgListing").open) await openListing(id);
+    refreshCurrent();
+  }catch(err){ mo.fail(); console.error(err); toast("Couldn't send the request right now. Please try again."); }
 }
 function refreshCurrent(){
   if(currentView === "saved") renderSaved(); else if(currentView === "account") renderAccount();
@@ -8862,7 +9143,7 @@ function incomingHtml(r, l){
   const first = (r.name || "They").split(" ")[0];
   reqCompat.set(String(r.id), { me: hh, them: v, meName: "Your home", themName: (r.name || "Them").split(" ")[0],
     myInts: hh.interests, theirInts: r.interests, title: (r.name || "Someone") + " · " + (r.listing_title || "") });
-  return `<article class="req${r.unseen ? " new" : ""}">
+  return `<article class="req${r.unseen ? " new" : ""}"${r.status === "approved" && r.phone ? ` data-m-yes="r:${esc(r.id)}"` : ""}>
     <div>${r.match_pct != null ? ringSvg(r.match_pct, 64) : avSpan("request", r.id)}</div>
     <div style="min-width:0">
       <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><h3>${esc(r.name || "Someone")}</h3>${genBadge(v.gen)}${onTimeBadge(r)}${verTag(r)}<span class="req-pill ${esc(r.status)}">${esc((r.by === "owner" ? INVITE_TXT : STATUS_TXT)[r.status] || r.status)}</span></div>
@@ -10877,6 +11158,7 @@ function drawSplitGroup(){
     ${ev ? "" : `<p class="fs-party-hint">${ic("party", 16)} Having people over or going on a trip? <button class="linkbtn" type="button" data-fs-event="party" data-fs-from-flat>Start a separate group</button>
       so it stays out of the flat's monthly bills.</p>`}
     <button class="fs-fab" type="button" data-fs="add" aria-label="Add expense">+</button>`;
+  Motion.bal(d.group.id, mine);
 }
 function fsRowHtml(e){
   const d = fsData, dt = new Date(e.spent_on + "T00:00:00"), mon = dt.toLocaleDateString("en-IN", { month:"short" }), share = Number(e.splits[d.me] || 0);
@@ -12926,13 +13208,15 @@ async function drawPnMap(shown, total){
     catch(err){ console.error(err); if(seq === pnMapSeq && $("pnMapHint")) $("pnMapHint").textContent = "Couldn't load the map. Check your connection and try again, or switch to List."; return; }
     if(!pnMap || seq !== pnMapSeq || !$("pnMapEl")) return;   // the screen was redrawn meanwhile
   }
-  const marks = [...groups.entries()].map(([key, ps]) => ({ lat: +ps[0].zone.lat, lng: +ps[0].zone.lng, key,
-    html: `<span class="pn-pin${key === pnMapSel ? " on" : ""}" data-pn-pin="${esc(key)}" title="${esc(ps.length === 1 ? ps[0].title : ps.length + " parties here")}">${ptKind(ps[0].occasion)[0]}${ps.length > 1 ? `<i>${ps.length}</i>` : ""}</span>` }));
+  const mNear = at ? [...groups.entries()].map(([key, ps]) => [key, (ps[0].zone.lat - at.lat) ** 2 + (ps[0].zone.lng - at.lng) ** 2]).sort((x, y) => x[1] - y[1])[0] : null;
+  const marks = [...groups.entries()].map(([key, ps], i) => ({ lat: +ps[0].zone.lat, lng: +ps[0].zone.lng, key,
+    html: `<span class="pn-pin${key === pnMapSel ? " on" : ""}${mNear && mNear[0] === key ? " m-near" : ""}" style="--i:${Math.min(i, 10)}" data-pn-pin="${esc(key)}" title="${esc(ps.length === 1 ? ps[0].title : ps.length + " parties here")}">${ptKind(ps[0].occasion)[0]}${ps.length > 1 ? `<i>${ps.length}</i>` : ""}</span>` }));
   if(at) marks.push({ lat: at.lat, lng: at.lng, me: true, html: `<span class="pn-me"><b>You</b><i></i></span>` });
   pnMap.pins(marks, m => { if(m.me) return; pnMapSel = m.key;
     document.querySelectorAll(".pn-pin.on").forEach(x => x.classList.remove("on"));
     const el = document.querySelector(`.pn-pin[data-pn-pin="${m.key}"]`); if(el) el.classList.add("on");
     drawPnMapCard(); });
+  if(!pnMapFit && on.length) Motion.pins(box);
   pnMapRings.forEach(r => r.remove()); pnMapRings = marks.filter(m => !m.me).map(m => pnMap.circle({ lat: m.lat, lng: m.lng }, PN_ZONE_M));
   const fit = marks.map(m => m.lat + "," + m.lng).join(";");
   if(fit !== pnMapFit){ pnMapFit = fit; if(marks.length > 1) pnMap.fit(marks.map(m => ({ lat: m.lat, lng: m.lng })), 14); else if(marks.length) pnMap.setView({ lat: marks[0].lat, lng: marks[0].lng }, 13); }
