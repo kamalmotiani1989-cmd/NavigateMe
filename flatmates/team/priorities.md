@@ -60,6 +60,14 @@ STANDING (Kamal, 16 Nov): the logo and its colours never change with the look. T
      seeker's side (the number on an accepted home's page) is fine. King's ask: keep the number in one piece while it
      turns; put the button back exactly as it was when the moment ends, as the lock already is; a check at 320, 360
      and 390. It goes live the usual way, on Kamal's yes; King recommends yes.
+   - **The fix is PR #130 (522eb74), built by Teche within the half hour, NOT MERGED: it waits for Kamal's yes. King has
+     read it (6 Dec) and recommends yes.** What King checked on it: at 320, 360, 390 and 412 the Call button is 191 by
+     38 before, while the number turns, and after, with "WhatsApp" where it was; after the moment the button is the
+     same as before the motion dot for dot and its contents are put back exactly; no lock inside a button; with
+     "reduce motion" on, Discover is again the same as before the motion dot for dot (the sliver of shadow is back);
+     nothing left behind after fast taps; no page errors; Teche's `p37` passes here (50 checks). One small thing, not
+     worth holding it for: on the seeker's page, for the three seconds the number turns, its underline is drawn only
+     under the gap between "+91" and the number; it is whole again afterwards.
    - **Holds (King's checks on the merged code):** with "reduce motion" on, 13 of 15 screens are the same as before
      dot for dot (the other two are below); no page errors; nothing left behind after fast taps; no ring on screen is
      left waiting without its number; a screen's headline plays once per change of tab and not when a screen is only
@@ -284,7 +292,7 @@ STANDING (Kamal, 16 Nov): the logo and its colours never change with the look. T
   first, within the hour, and Kamal can always say "now". Until Kamal decides, Teche tells him with each ask for a
   yes whether King has read it.
 - **Motion (6 Dec): live on Kamal's "Do all" and then "Yes" (#129, Android build 231).** Waiting for him: his yes
-  to the fix of the owner's Call button (Teche's first item; King recommends yes), and a try on his own phone,
+  to the fix of the owner's Call button (PR #130; King has read it and recommends yes), and a try on his own phone,
   which nobody has done. What King recommended before the build, kept for the record: 6 (the number unlocks on a
   yes), 5
   (the Send request button shows it went) and 1 (the vibe score counts up) first, and 3 (the bottom bar glides) as a
