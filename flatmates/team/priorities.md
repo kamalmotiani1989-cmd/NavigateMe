@@ -17,8 +17,8 @@ _Last update: 6 Dec 2026._
   photo chooser; My flat's tiles now Flatsplits blue and FlatMart pink, Kamal's pick (#127, 22 Nov). Android build 229.
   The camera app is given the right to write the photo by name, and it is taken back after (#128, King's suggestion).
   Android build 230.
-  Motion: eight movements (#129, 6 Dec, Kamal's ask; one fault on the owner's Call button waits for a fix). Android
-  build 231.
+  Motion: eight movements, kept light after build 231 felt heavy on Kamal's phone, with the owner's Call button put
+  right (#129 and #131, 6 Dec, Kamal's asks). Android build 232.
 - **The website has a blog (#121, 18 Nov, Kamal's ask):** seven articles at `/blog/`, on the website only. The app does
   not carry it; Android build 224 holds the same app as 223. King read the two legal and money articles in full and
   checked five of their news and government figures by search: all held. Nobody on the team can open the source pages
@@ -26,8 +26,8 @@ _Last update: 6 Dec 2026._
 - **Sample parties in the live database (#119, 18 Nov, Kamal's ask for testing):** 15, each tagged "Sample". The last one
   ended on 5 Dec, so none is showing now; Teche can make them again on Kamal's word. None may be live when sign-up opens.
 - **6 Dec, Kamal's asks in Teche's session:** rooms from Pune's Facebook groups (the answer and the plan are under
-  Decisions; "paste your post" is ready and waits for his yes) and motion (eight examples, "Do all", built and
-  live the same morning as #129).
+  Decisions; "paste your post" is ready and waits for his yes) and motion (eight examples, "Do all", live the same
+  morning as #129; it felt heavy on his phone, and the lighter #131 went live that afternoon as build 232).
 - **No work between 24 Nov and 6 Dec.** The look is still the colours of 22 Nov; Kamal has seen eight other looks as
   pictures and has not picked one. King's working files for those pictures and for the ten reels were on a temporary
   disk that has since been cleared: Kamal has the pictures and videos he was sent; changes mean drawing them again.
@@ -46,63 +46,44 @@ _Last update: 6 Dec 2026._
 
 ## Teche (tech)
 STANDING (Kamal, 16 Nov): the logo and its colours never change with the look. The 9 Nov logo files stay as they are.
-000000000000. **Motion: all eight are LIVE (#129, a8cee6c, Android build 231), on Kamal's "Yes" after a recording of the real app.
-   ONE FAULT TO FIX in what is live (King's review, which ended after the merge).** Kamal's answer to the examples,
-   6 Dec, in Teche's session: "Do all"; and to put it live: "Yes" (King read both in the session's record). He
-   then asked for the Android file of build 231 and has it. His word wins over King's "6, 5 and 1
-   first". Teche merged on Kamal's yes four minutes after telling King the PR was open, as this file said he should;
-   King's review found the fault ten minutes after the merge. King's ask for next time is at the end of this item.
-   - **To fix (6, the owner's side):** on a request that was accepted, once the number has turned over, the
-     "Call Aditi · +91…" button is left changed until the list is drawn again: its twelve digits stand apart with
-     gaps at every width (the button grows from 191 to 287 wide at 390, and "WhatsApp" drops to the next row), and its
-     words fold onto two lines at 360 and three at 320 (38 high before; 61 and 83 after). 360 is the commonest Android
-     width. Cause: each digit becomes its own item in a button that lays its items out in a row with gaps of 8. The
-     seeker's side (the number on an accepted home's page) is fine. King's ask: keep the number in one piece while it
-     turns; put the button back exactly as it was when the moment ends, as the lock already is; a check at 320, 360
-     and 390. It goes live the usual way, on Kamal's yes; King recommends yes.
-   - **The fix is PR #130 (522eb74), built by Teche within the half hour, NOT MERGED: it waits for Kamal's yes. King has
-     read it (6 Dec) and recommends yes.** What King checked on it: at 320, 360, 390 and 412 the Call button is 191 by
-     38 before, while the number turns, and after, with "WhatsApp" where it was; after the moment the button is the
-     same as before the motion dot for dot and its contents are put back exactly; no lock inside a button; with
-     "reduce motion" on, Discover is again the same as before the motion dot for dot (the sliver of shadow is back);
-     nothing left behind after fast taps; no page errors; Teche's suites pass here on the fix (35 suites, 1,005
-     checks, `p37` among them with 50). One small thing, not
-     worth holding it for: on the seeker's page, for the three seconds the number turns, its underline is drawn only
-     under the gap between "+91" and the number; it is whole again afterwards. Teche keeps #130 at 522eb74 so that
-     the read stands, and puts that one line in with the next change to the screens.
-   - **Holds (King's checks on the merged code):** with "reduce motion" on, 13 of 15 screens are the same as before
-     dot for dot (the other two are below); no page errors; nothing left behind after fast taps; no ring on screen is
-     left waiting without its number; a screen's headline plays once per change of tab and not when a screen is only
-     drawn again; the counting number sits within a pixel of the real one. Teche's own suites, run again by King on
-     the merged code: 35 suites, 1,000 checks, all pass.
-   - **Different at rest, for Kamal to know:** an accepted home's page now carries two avatars (you and the owner's
-     initial) above "accepted. Call now!", for everyone, also with "reduce motion". It is from example 6 and is not
-     words. And a sliver of the search bar's shadow no longer falls on "Looking for" (not visible without zooming).
-   - **A slow phone, as far as King can tell from here** (the processor held back 4 and 6 times in a test browser, two
-     runs, not a real phone): the movements themselves run evenly, with no more slow frames than before; what grows
-     is the first moment after a tap, by nothing to 0.07 of a second in the cleaner run, most when the list re-sorts.
-     King's read before the build, that 2 and 4 would stutter, did not show. Nobody has tried it on a real phone yet.
-   - **King's ask for next time:** when Teche asks Kamal for the yes that puts a change to the screens live, he says in
-     the same message whether King has read the PR yet. Kamal then chooses, knowing it: live now, or after King's read
-     (within the hour). Whether a read should always come first is Kamal's to decide (see Decisions).
-   Before it was built: Kamal, 6 Dec, in Teche's session: "Can we
-   build some morion in the app. Can u show me some examples". Teche showed eight live examples on one page
-   (`reports/shots/motion-examples/`, 421e27c): 1 the vibe score counts up; 2 a card opens into the home's page; 3 the
-   bottom bar glides; 4 the list re-sorts itself under the filters; 5 the Send request button shows it went; 6 the
-   number unlocks on a yes; 7 a Flatsplits amount settles down to zero; 8 party pins drop onto the map. Kamal answers
-   with the numbers he likes. King looked at all eight at 390 wide (no errors, nothing wider than the screen) and
-   recommends 6, 5 and 1 first, 3 as a small extra, and 2, 4, 7 and 8 after sign-up opens.
-   - **How it ships, whatever he picks:** a branch, tests, and the real screens shown to Kamal moving (a recording or a
-     private page, as with the examples) before anything is live; live on his yes. Colours, sign-in and the sign-up
-     questions do not change. Nothing moves for people who asked their phone for less motion, as today.
-   - **Words are not motion.** Three examples carry words the app does not say today. Each is left out, or goes to
-     Kamal as wording: the "Strong match" chip in 1 (the app's own words are "A strong fit", from 75); the line "The
-     flatmates usually reply in a few days" in 5 (only the home's real reply line, as its page shows it now, or none);
-     the headline "It's a yes!" in 6.
-   - **Where 1 runs:** King's ask is the big ring on a home's page each time, and a card's ring once, when it first
-     comes into view; not every ring on every scroll.
-   - **"No other new motion"** in the reel look item below was the line for that look. It does not stand against this
-     ask of Kamal's; Teche read it right.
+000000000000. **Motion: all eight are live and kept light (#129, then #131 with the Call button fix; e5a6573, Android build 232,
+   6 Dec). Nothing waits here but Kamal's own try of build 232 on his phone.** The day in order; Kamal's words are
+   from the record of Teche's session, which King read, but for the one marked:
+   - "Can we build some morion in the app. Can u show me some examples": eight examples
+     (`reports/shots/motion-examples/`): 1 the vibe score counts up; 2 a card opens into the home's page; 3 the bottom
+     bar glides; 4 the list re-sorts itself; 5 the Send request button shows it went; 6 the number unlocks on a yes;
+     7 a Flatsplits amount settles to zero; 8 party pins drop onto the map. King recommended 6, 5 and 1 first, 3 as an
+     extra, and 2, 4, 7 and 8 later as the most work. Kamal: "Do all". His word won.
+   - "Yes" to a recording of the real app: live as #129 (build 231), five minutes after its PR was opened. King's
+     read ten minutes later found one fault: on an owner's accepted request the Call button was left with its digits
+     apart and its words folded, at every width. Teche fixed it within the half hour (#130); King read the fix: it held.
+   - "App seeming heavy due to mtion can you please check" (Teche's report), of build 231 on Kamal's own phone. He was
+     right. Teche counted the page's own work: opening a home took 43% more than before the motion. King's stand-in
+     for a slow phone, run before Kamal tried it, had said the cost was small: it watched for slow frames and missed
+     the extra work spread over all of them. Kept as a rule for King: a count of the work, or a real phone, before
+     calling a movement light.
+   - "Yes" to a side-by-side recording, told that King had read the Call button commit and not the lighter one: live
+     as #131 (build 232). A home's page now opens at once and only its picture travels; a ring moves in a dozen
+     steps; a card's ring counts only if it is on screen when the list is drawn (this changes King's earlier ask, and
+     King agrees: no score is ever waited for); nothing is measured in the middle of a redraw.
+   - **King's read of what is live (6 Dec, after the fact): it holds.** With "reduce motion" on, the screens are the
+     same as before the motion dot for dot, but for the accepted home's page (below). The owner's Call button is 191
+     by 38 before, while the number turns and after, at 320, 360, 390 and 412, and ends the same as before the motion
+     dot for dot. Nothing is left behind after fast taps; no ring is left waiting; a headline plays once per change
+     of tab; no page errors; the number's underline now holds while it turns. Teche's `p37` passes here (53 checks).
+   - **How heavy, by King's own count** (the page's work for one action, the three versions taken in turn, a test
+     browser at phone size and not a real phone; before the motion, build 231, now): open a home 186, 262, 207 ms
+     (41% more, now 11% more); "Looking for" 116, 148, 142 (28% more, now 22%); another tab 212, 211, 211; back to
+     Discover 115, 136, 132. With the processor held back four times: open a home 50% more, now 17%; "Looking for"
+     55% more, now 32%; the other two level with before. Teche's figures say the same for opening a home (43%, 11%).
+   - **If it still feels heavy on Kamal's phone:** the list re-sorting itself (4) is the heaviest of what is left,
+     then a home opening (2). Each of the eight has its own hook and can be taken out alone, on Kamal's word.
+   - **Different at rest, by "Do all":** an accepted home's page carries two avatars (you and the owner's initial)
+     above "accepted. Call now!", also with "reduce motion". No words were added anywhere.
+   - **Standing, for changes to the screens:** when Teche asks Kamal for the yes that puts one live, he says in the
+     same message whether King has read it, and Kamal chooses knowing it. King reads within the hour. (On 6 Dec the
+     second read came after the yes: King's session was restarted and took up the message forty minutes late.)
+   - **"No other new motion"** in the reel look item below was the line for that look, not a rule against this.
 00000000000. **"Paste your post": READY, NOT STARTED. It starts on Kamal's yes, in either session; no further word from King
    is needed.** Why: on 6 Dec Kamal asked whether Pune's Facebook flat and flatmate groups could be scraped; the answer
    was no (see Decisions). He then said "After taking permission". The permission that counts is the poster's own, and with it no scraper is
@@ -289,18 +270,14 @@ STANDING (Kamal, 16 Nov): the logo and its colours never change with the look. T
 2. On resume: the Wednesday pack from groups at `rules read` or better; the college outreach drafts are with Kamal.
 
 ## Decisions waiting for Kamal
-- **A read before a change to the screens goes live (6 Dec):** motion went live four minutes after its PR was
-  opened, and King's read found a fault ten minutes after that. King recommends: for changes to the screens, his read comes
-  first, within the hour, and Kamal can always say "now". Until Kamal decides, Teche tells him with each ask for a
-  yes whether King has read it.
-- **Motion (6 Dec): live on Kamal's "Do all" and then "Yes" (#129, Android build 231).** Waiting for him: his yes
-  to the fix of the owner's Call button (PR #130; King has read it and recommends yes), and a try on his own phone,
-  which nobody has done. What King recommended before the build, kept for the record: 6 (the number unlocks on a
-  yes), 5
-  (the Send request button shows it went) and 1 (the vibe score counts up) first, and 3 (the bottom bar glides) as a
-  small extra: they mark the three moments the app is about and are the least work. 2 and 4 are the most work and
-  the likeliest to stutter on older phones (King's read; Teche to confirm), 7 is Flatsplits only, and the Parties
-  map (8) has two fixes waiting first. Later for those four.
+- **Motion (6 Dec): all eight are live and kept light (Android build 232).** Waiting for Kamal: how build 232 feels on
+  his phone. If a screen still feels heavy he names it; King would take out the list re-sorting (4) first, then the
+  home opening (2). See Teche's first item.
+- **A read before a change to the screens goes live (6 Dec):** twice on 6 Dec a change went live before King had read
+  it. The first time a fault was live for three hours (the owner's Call button); the second time Kamal chose it,
+  knowing.
+  King recommends: for changes to the screens his read comes first, within the hour, and Kamal can always say "now".
+  Until Kamal decides, Teche tells him with each ask for a yes whether King has read it.
 - **Phone numbers before a yes (found by Teche, 6 Dec; King read the database's rules the same day):** the note on a
   party request is the only box that refuses a phone number, a link or an email today. A room's title and description
   take them, and so do a thing for sale's title and description and the short message sent with a room request, an
