@@ -66,6 +66,23 @@ STANDING (Kamal, 16 Nov): the logo and its colours never change with the look. T
    - **Ships:** no database change expected, so the app alone; pictures to Kamal first, live on his yes.
    - **With it, for Salu:** a short note Kamal can send to a poster himself, one person at a time, once sign-up is
      open. It says who we are and asks; it does not send anyone to sign up before then.
+   - **Seven changes from Teche after reading this against the form, all agreed by King (6 Dec); where they differ from
+     the lines above, these win:**
+     1. One closed row that opens on a tap, not an open box, so listers with nothing to paste still meet the questions
+        first. Not shown while editing a listing.
+     2. "Men only" is the same case as "Women only": neither is ever chosen from a post. "Who may apply" fills only
+        "Bachelors welcome", on or off. For "only girls" or "only boys" the summary says: "Your post says women only.
+        Choose that yourself under More details if everyone living there is a woman." (and the same for men).
+     3. The promise about the description is the one rules can keep: numbers, links, emails and whole contact lines
+        never go in. A name inside a sentence cannot be found by rules, so the summary asks the person to read the
+        description once for names. The description is still filled.
+     4. A wrong number is worse than a blank: where two readings of the rent disagree it is left empty and asked as
+        today. Each filled field carries a small "from your post" mark until it is touched, and "More details" and
+        "Monthly costs" open themselves when something inside was filled.
+     5. A post from someone looking for a room fills nothing: "This reads like a post from someone looking for a room.
+        This form is for a room you are offering."
+     6. It fills only what the person has not touched, never over what they typed, and the summary has an "Undo".
+     7. A plain box to paste into. The app never asks to read the clipboard.
 0000000000. DONE 22 Nov: live (#127, 2c07194, Android build 229), way B, on Kamal's "Yes, put it live" in Teche's session
    after the picture. Not yet tried on a real phone: the sheet, and "Take a photo" in the photo chooser (build 230 has
    the safeguard of #128).
@@ -210,6 +227,11 @@ STANDING (Kamal, 16 Nov): the logo and its colours never change with the look. T
 2. On resume: the Wednesday pack from groups at `rules read` or better; the college outreach drafts are with Kamal.
 
 ## Decisions waiting for Kamal
+- **Phone numbers in a listing's description (found by Teche, 6 Dec):** today the description box takes a phone number
+  typed by hand, and neither the page nor the database checks it. That lets a lister hand out a number before any yes,
+  which is the one thing the first page promises does not happen ("your number is shared only if you both say yes").
+  King recommends: numbers, links and emails are refused in a listing's title and description, in the page and in the
+  database, as party notes already are. A database change: on Kamal's word, database first.
 - **Pune's Facebook flat and flatmate groups (6 Dec):** Kamal asked Teche to scrape them, then to take the posts out of
   the page with the browser's Inspect. Teche said no both times and built nothing; King backs that. Reasons: Facebook's
   terms forbid collecting by automated means without its permission and its groups route for outside apps closed on
