@@ -2,7 +2,7 @@
 
 _Updated by King after each weekly review and whenever Kamal changes direction. Employees read this at the start of
 every routine and task._
-_Last update: 17 Nov 2026._
+_Last update: 6 Dec 2026._
 
 ## State of play (6 Dec)
 - **Live now:** the colours of 22 Nov on every screen (#123: white page, a pastel band per screen, orange-red buttons,
@@ -42,8 +42,8 @@ _Last update: 17 Nov 2026._
 ## Teche (tech)
 STANDING (Kamal, 16 Nov): the logo and its colours never change with the look. The 9 Nov logo files stay as they are.
 00000000000. **"Paste your post": READY, NOT STARTED. It starts on Kamal's yes, in either session; no further word from King
-   is needed.** Why: on 6 Dec Kamal asked for Pune's Facebook groups to be scraped; that was refused (see Decisions). He
-   then said "After taking permission". The permission that counts is the poster's own, and with it no scraper is
+   is needed.** Why: on 6 Dec Kamal asked whether Pune's Facebook flat and flatmate groups could be scraped; the answer
+   was no (see Decisions). He then said "After taking permission". The permission that counts is the poster's own, and with it no scraper is
    needed: the person pastes the post they wrote and the app fills the room form. It is how his one-by-one notes to
    posters and Salu's admin route turn into listings.
    - **Where:** the first step of the posting form, above the questions. Words: "Already posted your room somewhere?
@@ -227,32 +227,30 @@ STANDING (Kamal, 16 Nov): the logo and its colours never change with the look. T
 2. On resume: the Wednesday pack from groups at `rules read` or better; the college outreach drafts are with Kamal.
 
 ## Decisions waiting for Kamal
-- **Phone numbers in a listing's description (found by Teche, 6 Dec):** today the description box takes a phone number
-  typed by hand, and neither the page nor the database checks it. That lets a lister hand out a number before any yes,
-  which is the one thing the first page promises does not happen ("your number is shared only if you both say yes").
-  King recommends: numbers, links and emails are refused in a listing's title and description, in the page and in the
-  database, as party notes already are. A database change: on Kamal's word, database first.
-- **Pune's Facebook flat and flatmate groups (6 Dec):** Kamal asked Teche to scrape them, then to take the posts out of
-  the page with the browser's Inspect. Teche said no both times and built nothing; King backs that. Reasons: Facebook's
-  terms forbid collecting by automated means without its permission and its groups route for outside apps closed on
-  22 April 2024; the posts carry private people's names, numbers and photos, and a members-only group is not public
-  data; copied posts would break the first page's own promise ("Listed by owners and the flatmates who live there");
-  and being caught would get us banned from the groups Salu is asking admins about. Three clean ways instead, Kamal's
-  pick: (1) "paste your Facebook post": a poster pastes their own post and the app fills the room form; (2) Salu's
-  route: the admins' permission and a post once sign-up opens; (3) Kamal pastes 20 to 30 posts to Teche and gets back a
-  table of areas, rents and asks, with no names or numbers. King recommends 1 and 3 now, and 2 as planned. None of
-  them brings a single person in until sign-up opens.
-  Kamal asked Teche a third time the same day ("I want you to scrape"); the answer stayed no, from Teche and from King.
-  What King put to Kamal instead, for the thing he is after (rooms in the app on day one): Kamal himself messages the
-  people who posted, one by one, with a note Salu drafts; whoever says yes pastes their own post and the app makes the
-  listing (way 1). A person writing to a person is allowed; a tool collecting names and numbers is not.
-  A fourth ask the same day, "Build me a tool i will self scappe it from my facebook id": the same answer, because who
-  runs it does not change what it collects, and it is his own account that would be banned. On offer and waiting for
-  his yes: way 3 as a page he uses himself (he copies posts by hand, pastes them, and gets the table with names and
-  numbers left out), and way 1.
-  Then, the same day: "After taking permission". Teche told him whose permission counts: the poster's own (then they
-  paste their post and no scraper is needed); the admins can allow an invitation but cannot give away members' numbers;
-  Facebook gives no such permission. So the thing to build is way 1; its brief is the first item in Teche's section.
+- **Phone numbers before a yes (found by Teche, 6 Dec; King read the database's rules the same day):** the note on a
+  party request is the only box that refuses a phone number, a link or an email today. A room's title and description
+  take them, and so do a thing for sale's title and description and the short message sent with a room request, an
+  invite or an offer; neither the page nor the database checks. So a number can be handed out before any yes, which is
+  the one thing the first page promises does not happen ("your number is shared only if you both say yes"). A listing
+  that says "WhatsApp me" also sends a seeker straight to a stranger on a chat app, the setting of the token scam our
+  own blog article warns about, and it is how a broker would use the app. King recommends one rule for every box that
+  is read before a yes, in the page and in the database, in the party note's own words ("Leave numbers and links
+  out"); it must not trip on a rent, a deposit or a PIN code. On Kamal's yes it is Teche's task: he lists the boxes
+  first; a database change, so database first. Separate from "paste your post", which leaves numbers out by itself.
+- **Rooms from Pune's Facebook groups (6 Dec): the answer, and the plan.** Collecting posts out of a group with a tool
+  is not something Teche builds or King asks for, whatever the tool and whoever would run it. Reasons: Facebook's
+  terms forbid collecting by automated means without its permission, and its route for outside apps to work with
+  groups closed on 22 April 2024; the posts carry private people's names, numbers and photos, and a members-only group
+  is not public data; copied posts would break the first page's own promise ("Listed by owners and the flatmates who
+  live there"); and it would cost us the groups whose admins Salu is asking. A copied post is also not a listing: a
+  room goes live only when the person offering it signs in and publishes it. The permission that counts is the poster's own (Kamal,
+  6 Dec: "After taking permission"); the admins can allow an invitation but cannot give away members' numbers.
+  Three clean ways, Kamal's pick: (1) "paste your post", the first item in Teche's section: a poster pastes their own
+  post and the app fills the room form; with it Kamal writes to posters himself, one person at a time, with a note
+  Salu drafts (a person writing to a person is allowed); (2) Salu's route: the admins' permission and a post once
+  sign-up opens; (3) Kamal copies 20 to 30 posts by hand and gets back a table of areas, rents and asks, with no names
+  or numbers. King recommends 1 and 3 now, and 2 as planned. None of them brings a single person in until sign-up
+  opens, so the keys for WhatsApp or SMS sign-in come first.
 - **Minimal colours (Kamal, 24 Nov, in King's session: "Can we use minimalism colors"): a preview only, nothing changed.**
   King drew three ways over today's build by overriding colour tokens in the browser and sent Kamal the pictures beside
   today's. On his pick it becomes Teche's task (every screen, the Android bars, the blog in the same go, tests and
@@ -309,8 +307,8 @@ STANDING (Kamal, 16 Nov): the logo and its colours never change with the look. T
   far out and the marks overlap until you pinch in. Teche has offered to fix it. King recommends yes.
 - **The blog:** Kamal's read of the seven articles, and whether the word "Blog" stays in the first page's small print
   (website only). King recommends it stays: it is the only way in from the first page.
-- **The repository:** two housekeeping questions King put to Kamal on 18 Nov in his session. On his yes they become
-  Teche's tasks here.
+- **The repository:** two housekeeping questions King put to Kamal on 18 Nov in his session, and again on 6 Dec. On
+  his yes they become Teche's tasks here.
 - **On Kamal's phone (Android build 222 and the website):** a look at the new look on a real phone, and at Parties,
   Map. Teche cannot open either from his machine.
 - Should Tribe matches under 70% be announced? King recommends no: show them, don't notify.
