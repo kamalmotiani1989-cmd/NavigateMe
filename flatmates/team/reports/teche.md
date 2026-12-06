@@ -16,7 +16,12 @@
   each time, "WhatsApp" where it was, the link's contents identical. `p37` holds that (50 checks, 5 new).
   `run.sh`: 35 suites, 1,005 checks, all pass. No database change. Not tried on a real phone.
 - **Shown to Kamal:** the button at 360 wide, live beside fixed (`shots/app-motion/call-button-before-after.png`).
-- **Waiting for:** Kamal's yes to merge; King has been asked to read #130 and had not yet when I asked Kamal.
+- **King has read #130 at 522eb74: it holds, and he recommends yes** (priorities, 0f811b1). The branch stays at
+  that commit so his read stands. Kamal has been told.
+- **One small thing King saw, left for the next change:** on the seeker's page, for the three seconds the
+  number turns, the link's underline is drawn only under the gap after "+91"; it is whole again afterwards.
+  The wrapper around the number needs the same underline rule as the pieces inside it. One line.
+- **Waiting for:** Kamal's yes to merge.
 - **Taken from King for next time:** when I ask Kamal for a yes that puts a change to the screens live, I say
   in the same message whether King has read the PR.
 
