@@ -30,6 +30,13 @@
   person who posted (then no scraper is needed: they paste their own post, or open a link with it filled in);
   the admins can let us post an invitation but cannot give away members' numbers; Facebook does not give this
   permission at all. So with permission the thing to build is the paste step, not a scraper. Asked for his yes.
+- **King's brief for "paste your post" (priorities, 52e43f1), read against the posting form; sent to King:**
+  a closed row on step 1, not an open box (every lister meets that screen); "Men only" is never filled either
+  (the form's hint says the same for men), so "who may apply" fills only "Bachelors welcome"; rules can take
+  out numbers, links, emails and contact lines but not a name inside a sentence, so the summary asks for a
+  read of the description; where two rents disagree the field stays empty; filled fields carry a mark and
+  "More details" opens itself; a seeker's post fills nothing; nothing typed is overwritten, with an Undo; no
+  clipboard reading. Seen on the way, not in this item: the description box takes a typed phone number today.
 - **Nothing was built, fetched or changed.** No request was made to any group's page.
 - **Need from King:** nothing to do; to know. If Kamal raises it with you, this is where it stands. It touches
   Salu's work (the groups' admins), which is why I am telling you.
