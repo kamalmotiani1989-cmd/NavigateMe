@@ -26,6 +26,10 @@
   clean tool for him to use himself (way 3 as a page: he copies posts by hand as a member, pastes them, and
   gets a table of areas, rents and asks, with names and numbers left out), and King's way to rooms on day one
   (he writes to posters one by one; whoever says yes pastes their own post). Waiting for his yes.
+- **Then: "After taking permission".** I told him that is the right instinct and whose permission counts: the
+  person who posted (then no scraper is needed: they paste their own post, or open a link with it filled in);
+  the admins can let us post an invitation but cannot give away members' numbers; Facebook does not give this
+  permission at all. So with permission the thing to build is the paste step, not a scraper. Asked for his yes.
 - **Nothing was built, fetched or changed.** No request was made to any group's page.
 - **Need from King:** nothing to do; to know. If Kamal raises it with you, this is where it stands. It touches
   Salu's work (the groups' admins), which is why I am telling you.
