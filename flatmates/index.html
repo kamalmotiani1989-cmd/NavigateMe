@@ -3120,6 +3120,14 @@ input:focus, select:focus, textarea:focus{box-shadow:inset 0 0 0 2px var(--orang
 .d-row #fSort{box-shadow:inset 0 0 0 1.5px var(--line)}   /* the sort choice sits in a row of buttons and keeps their edge */
 .p-where .ps-box:focus-within{box-shadow:0 0 0 2px var(--orange)}
 
+.btn-sm:not(:where(#view-welcome, #view-onboard) *), .seg button:not(:where(#view-welcome, #view-onboard) *), .ds-look button{min-height:44px}
+.pk-more, .gift-pill, .linkbtn:not(:where(#view-welcome, #view-onboard) *){position:relative}
+.heart::after{content:""; position:absolute; inset:-4px; border-radius:50%}
+.mini .heart::after, .cmp .heart::after{inset:-7px}
+.pk-more::after{content:""; position:absolute; inset:-12px -8px}
+.linkbtn:not(:where(#view-welcome, #view-onboard) *)::after, .gift-pill::after{content:""; position:absolute; inset:-5px 0}
+.exp-row .exp-on, .exp-row .exp-use{min-height:44px}
+
 /* ===== end of the visible pass ===== */
 </style>
 </head>
