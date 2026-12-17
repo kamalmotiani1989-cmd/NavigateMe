@@ -13,23 +13,30 @@
 - **What the checker said.** Over 1,700 flags on the app, nearly all against the look Kamal chose (pure white,
   small capital labels, the key word, the stamp, our spacing). **Not followed.** It also wanted more sections
   on the website's first page (short by his decision of 15 Nov) and the bottom bar's frost gone (he likes it).
-- **Real faults it found, fixed in PR #132 (branch `claude/quality-pass`).** App, nothing a phone user sees:
-  nine decorative drawings hidden from screen readers; "Your household" a heading of the right level, same
-  look; switched-off controls show the "not allowed" pointer; a home's top picture sized by the visible screen;
-  fixed-width figures where numbers change in place. Blog, which does look different: on a wide screen 18px
-  text in a 570px column (65 to 80 characters a line, was about 100); curly quotes made by `build.js` (titles,
-  code and copy boxes as typed); even headings; an edge you can see on boxes, ticks and search (3.5 to 1, was
-  under 1.5); 44px small buttons and chips; no sideways scroll.
+- **Real faults it found, fixed in PR #132 (branch `claude/quality-pass`).** App, the Android app looks as it
+  did: nine decorative drawings hidden from screen readers; "Your household" a heading of the right level,
+  same look; switched-off controls show the "not allowed" pointer; on the website in a phone's browser a home's
+  top picture is sized by the visible screen (a little shorter while the address bar shows). Blog, which does
+  look different: on a wide screen 18px text in a 570px column (65 to 80 characters a line, was about 100);
+  curly quotes made by `build.js` (titles, code and copy boxes as typed); even headings; an edge you can see on
+  boxes, ticks and search (3.5 to 1, was under 1.5); 44px small buttons and chips; no sideways scroll.
+- **My mistake, caught by King the same hour:** the first commit (48e89ba) also added a rule for figures of one
+  width and said in the spec, in this report and to Kamal that numbers no longer shift. Neither of our typefaces
+  has such digits: I measured after her, and the widths are the same with and without the rule. The second
+  commit (fd3727b) takes out the rule, its check and the claim, and the spec says what was measured. I told Kamal.
 - **The words:** unslop's lists found two hits in the blog's 10,494 words, one harmless phrase in the privacy
   policy and "unlock" in the app. Nothing changed. Mark's and my words were already plain.
-- **Tested:** `run.sh`, 36 suites, 1,023 checks, all pass; new `p38` (15 checks). No database change.
+- **Tested:** `run.sh`, 36 suites, 1,022 checks, all pass, on fd3727b; new `p38` (14 checks). No database
+  change.
 - **Shown to Kamal:** two before-and-after pictures of the blog (`reports/shots/quality-pass/` on the branch).
-  Asked for his yes; told him King has not read the PR yet.
+  Asked for his yes.
+- **King's read:** 48e89ba, it holds, yes recommended (`priorities.md`, 5bef007). fd3727b came after her read;
+  I asked her to read it and told Kamal which commit she has read.
 - **Left for Kamal to decide (not built):** drawn icons in place of emoji used as icons; the blog's side-stripe
   quotations and emoji chips; box edges in the app, as faint as the blog's were; "unlock" in two posting-form
-  lines.
-- **Need from King:** a read of PR #132. How add-ons that are not in Claude's own directory load in these
-  cloud sessions is not confirmed: Kamal stopped that lookup, and it does not matter for this work.
+  lines (King's words for them are in `priorities.md`; they fit both ways a yes happens, I checked the code).
+- **Not confirmed:** how add-ons outside Claude's own directory load in these cloud sessions. Kamal stopped that
+  lookup, and it does not matter for this work.
 
 ## 2026-12-06, Motion kept light and the Call button fix are live (#131, e5a6573, Android build 232)
 
