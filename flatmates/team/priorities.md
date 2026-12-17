@@ -106,8 +106,26 @@ STANDING (Kamal, 16 Nov): the logo and its colours never change with the look. T
      look alone until sign-up opens.
    - **The polish below goes on meanwhile,** built so that the new look can sit on top of it: no colour written into
      it by hand, only the app's named colours.
-00000000000000. **The polish: BEING BUILT (branch `claude/polish`, not pushed yet). It goes live after King's read, with before-and-after
-   pictures to Kamal at the same time, because Kamal said so.** Kamal, 17 Dec, in Teche's session (read by King in
+00000000000000. **The polish: PR #133 (aea716d) is built and NOT MERGED. King has read it (17 Dec, within twenty minutes of its
+   opening): it holds, with nothing to change. It goes live on Kamal's own word ("and live"), with the before-and-after
+   pictures and the list of changed words to him at the same time.**
+   - **King's read of aea716d:** 25 screens at 320, 360 and 390 wide, today's app beside the branch. The first page,
+     the sign-in (also with a number typed in) and the sign-up questions are the same dot for dot. No screen scrolls
+     sideways; no row of buttons folds; no words fold inside a button; nothing is cut off; no tap is taken by a
+     neighbour. The cards on Tribe and Requests are 11 to 22 taller, with their rows as they were. The boxes' edges,
+     the people on empty screens and the home with no photos look as in Teche's pictures. The page is no heavier to
+     use (King's count of the work for four actions: within the noise of today's). Nothing new is loaded from
+     outside; no database change. Teche's whole suite passes here: 37 suites, 1,043 checks.
+   - **Every word that changes:** "Your phone number and exact address stay private. Only people who unlock your
+     listing see them." becomes "Your phone number and exact address stay private. People see them only when you both
+     say yes."; "Private: shown only to people who unlock" becomes "Private: shown only when you both say yes". Two
+     names are added that only a screen reader speaks: "FindMeFlatMate, home" on the logo, and "A message to go with
+     your request (optional)" on that box. Nothing else. Kamal had the two lines in full with King's recommendation
+     before he said "make it wonderful and live"; King agrees they go in.
+   - **One of King's limits not met, and let go:** the pass is one commit, not one for each kind. It is one block at
+     the end of the stylesheet with its parts numbered, so a part can still be taken out alone.
+   Before it was built: it goes live after King's read, with before-and-after
+   pictures to Kamal at the same time, because Kamal said so. Kamal, 17 Dec, in Teche's session (read by King in
    its record): "use all these and make the app beautifull and live", then "not only fixing make it wondefull using
    all this". "These" are add-ons another session put on his own computer; none of them is in the repository or
    loads on a page. Only the ones that check or advise on how screens look bear on this work.
@@ -384,7 +402,8 @@ STANDING (Kamal, 16 Nov): the logo and its colours never change with the look. T
   section). Waiting for Kamal next: his pick from Teche's pictures of two or three directions. King recommends
   picking from the pictures and not from a name; the blog changing in the same go; and then leaving the look alone
   until sign-up opens. This takes the place of the look questions of 24 Nov below, which stay only as a record.
-- **The polish (17 Dec):** nothing waits for a yes: Kamal said "and live". He can still say "pictures first".
+- **The polish (17 Dec):** PR #133 is built; King has read it and it holds. Nothing waits for a yes: Kamal said "and
+  live". He can still say "pictures first" before Teche puts it live.
 - **Left from the quality pass (17 Dec), with King's recommendation:**
   1. The two "unlock" lines of the posting form: now being built in the polish, in King's words ("Your phone number
      and exact address stay private. People see them only when you both say yes." and "Private: shown only when you
