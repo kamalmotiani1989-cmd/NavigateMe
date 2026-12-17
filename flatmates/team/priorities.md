@@ -48,8 +48,9 @@ _Last update: 17 Dec 2026._
 
 ## Teche (tech)
 STANDING (Kamal, 16 Nov): the logo and its colours never change with the look. The 9 Nov logo files stay as they are.
-0000000000000. **The quality pass: PR #132 (48e89ba) is NOT MERGED and waits for Kamal's yes. King has read it (17 Dec, within
-   ten minutes of its opening) and recommends yes.** Kamal, 17 Dec, in Teche's session (Teche's report): "how can
+0000000000000. **The quality pass: PR #132 (now fd3727b) is NOT MERGED and waits for Kamal's yes. King has read both of its
+   commits (17 Dec; 48e89ba within ten minutes of its opening, fd3727b within ten minutes of Teche's word) and
+   recommends yes.** Kamal, 17 Dec, in Teche's session (Teche's report): "how can
    install plugins astryx hairline unslop hallmark 21st.dev MCP", then "make the app and website better by using
    them". Two of the five could be used on a page like ours (a design checker, and lists of words that sound
    machine-made); three could not (two are parts for apps built another way, one is drawings that follow the
@@ -62,11 +63,13 @@ STANDING (Kamal, 16 Nov): the logo and its colours never change with the look. T
      sideways scroll, headings break more evenly and small buttons are 44 high. On a wide screen the reading text
      is 18px in a column of 570. Nothing from the add-ons is in the repository or loads on a page; no new outside
      address; no database change. Teche's whole suite passes here on the branch: 36 suites, 1,023 checks.
-   - **Two small things, not worth holding it for:** "one width for every figure" does nothing with the app's two
-     typefaces (King measured: the widths are the same with and without it), so that claim in the README is not
-     true yet; and on the website in a phone's browser a home's top picture is a little shorter while the address
-     bar shows (in the Android app nothing changes), so "nothing a phone user sees" holds for the app, not quite for
-     the website. Teche puts the README right with the next change.
+   - **King's two small points, both taken by Teche in fd3727b:** the rule "one width for every figure" did nothing
+     with the app's two typefaces (measured by both: the widths are the same with and without it), so the rule, its
+     check and the claim are gone, and the README says plainly that it is not possible with the typefaces as we
+     carry them; and the README now says the Android app looks exactly as it did, while on the website in a phone's
+     browser a home's top picture is a little shorter while the address bar shows. King read fd3727b: it does those
+     two things and nothing else; the 15 screens are still the same as today's dot for dot; `p38` (14 checks) and
+     the blog's `p35` pass here; the whole suite is running here on fd3727b.
    - **Left for Kamal by Teche, not built:** four things, each with King's recommendation, under Decisions.
 000000000000. **Motion: all eight are live and kept light (#129, then #131 with the Call button fix; e5a6573, Android build 232,
    6 Dec). Nothing waits here but Kamal's own try of build 232 on his phone.** The day in order; Kamal's words are
