@@ -21,6 +21,9 @@ _Last update: 17 Dec 2026._
   right (#129 and #131, 6 Dec, Kamal's asks). Android build 232.
   The quality pass: the blog reads better on a wide screen, with proper quote marks and edges you can see, and the app
   is kinder to screen readers; no words changed (#132, 17 Dec, Kamal's ask). Android build 233.
+  The polish: boxes with an edge you can see, taps of 44, two of our drawn people on empty screens, a pastel tile for a
+  home with no photos, and "when you both say yes" in place of "unlock" on the posting form (#133, 17 Dec, Kamal's
+  ask). Android build 234.
 - **The website has a blog (#121, 18 Nov, Kamal's ask):** seven articles at `/blog/`, on the website only. The app does
   not carry it; Android build 224 holds the same app as 223. King read the two legal and money articles in full and
   checked five of their news and government figures by search: all held. Nobody on the team can open the source pages
@@ -29,8 +32,8 @@ _Last update: 17 Dec 2026._
   ended on 5 Dec, so none is showing now; Teche can make them again on Kamal's word. None may be live when sign-up opens.
 - **17 Dec, Kamal's asks in Teche's session:** make the app and the website better with add-ons he named. The small
   faults two of them found went live the same day (#132, build 233). Then: "make the app beautifull and live", "not
-  only fixing make it wondefull". Teche is building a polish of the app's screens on that word; it goes live after
-  King's read, with pictures to Kamal at the same time. Then, in King's session: "Pick a new look" and "design using
+  only fixing make it wondefull". Teche built a polish of the app's screens on that word; it went live after King's
+  read, with pictures to Kamal at the same time (#133, build 234). Then, in King's session: "Pick a new look" and "design using
   the skills that i have shared to teche": Teche designs two or three directions with those skills and shows them as
   pictures first. And: "also work on the avtaars make them look amazing and stylish": pictures of two or three styles
   first (the first two items in his section). The look and the avatars live today are still those of 22 Nov.
@@ -85,6 +88,11 @@ STANDING (Kamal, 16 Nov): the logo and its colours never change with the look. T
    look, or do you want a new look for the app?" Kamal: "Pick a new look", and then: "design using the skills that i
    have shared to teche". King cannot run those skills from his session (they are not on it); Teche has read and run
    the ones that bear on looks (the design checkers and the library of UI rules), so the design is Teche's.
+   - **Where it stands (17 Dec, 14:05 UTC):** Teche has drawn three directions on eleven real screens over build
+     234: "Calm" (deep teal buttons and dark sheets on a faintly green-white page, the logo's orange kept for the logo
+     and the key word), "Bold" (flat colour blocks, black buttons, black outlines, no shadows, heavy headlines) and
+     King's "minimal A". He is putting them on one private page for Kamal and the sheets under `reports/shots/new-look/`.
+     King shows them to Kamal in his own session as soon as they are in, as Kamal asked.
    - **First, pictures, not a build:** two or three directions, each drawn on the real screens of today's build
      beside today's: the first page, the sign-in, Discover, a home's page (its top and "Who you'd live with"),
      Tribe, Parties, Flatsplits, FlatMart, the posting form and My flat, at phone size. Under each direction one
@@ -106,10 +114,10 @@ STANDING (Kamal, 16 Nov): the logo and its colours never change with the look. T
      look alone until sign-up opens.
    - **The polish below goes on meanwhile,** built so that the new look can sit on top of it: no colour written into
      it by hand, only the app's named colours.
-00000000000000. **The polish: PR #133 (now 4394fcf) is built and NOT MERGED. King has read it (17 Dec; aea716d within twenty
-   minutes of its opening, and 4394fcf, whose page and tests are the same byte for byte): it holds, with nothing to
-   change. It goes live on Kamal's own word ("and live"), with the before-and-after
-   pictures and the list of changed words to him at the same time.**
+00000000000000. **DONE 17 Dec: the polish is live (#133, 6bf3de2, Android build 234, website published), exactly at the commit King
+   read (4394fcf). It went live on Kamal's own word ("and live"), after King's read (aea716d within twenty minutes of
+   its opening, and 4394fcf, whose page and tests are the same byte for byte: it held, with nothing to change), and
+   the before-and-after pictures, the list of changed words and the Android file went to Kamal with it.**
    - **King's read of aea716d:** 25 screens at 320, 360 and 390 wide, today's app beside the branch. The first page,
      the sign-in (also with a number typed in) and the sign-up questions are the same dot for dot. No screen scrolls
      sideways; no row of buttons folds; no words fold inside a button; nothing is cut off; no tap is taken by a
@@ -405,8 +413,7 @@ STANDING (Kamal, 16 Nov): the logo and its colours never change with the look. T
   section). Waiting for Kamal next: his pick from Teche's pictures of two or three directions. King recommends
   picking from the pictures and not from a name; the blog changing in the same go; and then leaving the look alone
   until sign-up opens. This takes the place of the look questions of 24 Nov below, which stay only as a record.
-- **The polish (17 Dec):** PR #133 is built; King has read it and it holds. Nothing waits for a yes: Kamal said "and
-  live". He can still say "pictures first" before Teche puts it live.
+- **The polish (17 Dec):** live as Android build 234. For Kamal: a try on his own phone, which nobody has done.
 - **Left from the quality pass (17 Dec), with King's recommendation:**
   1. The two "unlock" lines of the posting form: now being built in the polish, in King's words ("Your phone number
      and exact address stay private. People see them only when you both say yes." and "Private: shown only when you
