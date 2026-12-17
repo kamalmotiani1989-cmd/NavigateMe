@@ -289,7 +289,7 @@ const oldLeft = old => { const out = [];
   ok(aud.mine === 'rgb(255, 241, 236) rgb(36, 39, 44)', 'what you wrote in the help chat is the same pale pink bubble with dark words as in a real chat: ' + aud.mine);
   ok(aud.label === '28px -28px', 'a section label that runs to a second line starts it under its words: ' + aud.label);
   await go(p, 'saved');
-  const empty = await p.evaluate(() => (e => e && getComputedStyle(e).fontSize)(document.querySelector('#view-saved .empty h3')));
+  const empty = await p.evaluate(() => (e => e && getComputedStyle(e).fontSize)(document.querySelector('#view-saved .empty h2.eh, #view-saved .empty h3')));
   ok(empty === '21px', 'the title of an empty screen is on the type scale (it took the browser\'s 18.72px): ' + empty);
   await go(p, 'market');
   const sell = await p.evaluate(() => (e => e && getComputedStyle(e).backgroundColor + ' ' + getComputedStyle(e).color)(document.querySelector('.mk-hero .btn:not(.btn-ghost)')));

@@ -3133,6 +3133,10 @@ input:focus, select:focus, textarea:focus{box-shadow:inset 0 0 0 2px var(--orang
 .empty-art span svg{display:block; width:100%; height:100%}
 .empty-art b{position:relative; z-index:1; display:grid; place-items:center; width:52px; height:52px; margin:0 -9px; border-radius:50%;
   background:var(--surface); color:var(--orange-text); box-shadow:0 0 0 1.5px var(--line), 0 8px 18px rgba(36,39,44,.12)}
+.empty h2.eh{font-family:var(--body); font-weight:700 !important; font-size:var(--fs-l); line-height:1.25; letter-spacing:-.02em !important; font-synthesis:weight style small-caps;
+  color:var(--text); margin:0 0 6px}
+h2.count{font-family:var(--body); font-weight:700 !important; letter-spacing:.08em !important; font-synthesis:weight style small-caps; line-height:inherit; text-wrap:wrap}
+
 .nophoto{gap:10px; color:var(--text)}
 .nophoto[data-tint="0"]{background:linear-gradient(160deg, var(--p-blue-a), var(--p-blue-b))}
 .nophoto[data-tint="1"]{background:linear-gradient(160deg, var(--p-mint-a), var(--p-mint-b))}
@@ -3704,7 +3708,7 @@ input:focus, select:focus, textarea:focus{box-shadow:inset 0 0 0 2px var(--orang
         </div>
         <div class="area-chips" id="mkCats" role="group" aria-label="Categories"></div>
       </div>
-      <p class="count" id="mkCount"></p>
+      <h2 class="count" id="mkCount" hidden></h2>
       <div class="cards mk-grid" id="mkCards"></div>
     </div>
     <div id="mkWanted" hidden></div>
@@ -8624,7 +8628,7 @@ async function renderSaved(){
   $("savedCards").innerHTML = tools + (compareOn && all.length >= 2 ? compareHtml(all.slice(0, 5))
     : (theirs.length ? h(`Shortlisted by ${esc(names || "your tribe")}`) + theirs.map(cardHtml).join("") : "")
     + (mine.length ? (theirs.length ? h("Saved by you") : "") + mine.map(cardHtml).join("") : ""))
-    + (mine.length || theirs.length ? "" : `<div class="empty" style="grid-column:1 / -1">${emptyArt("heart", 1)}<h3>No saved homes yet</h3><p>Tap ♥ on any flat to keep it here.${
+    + (mine.length || theirs.length ? "" : `<div class="empty" style="grid-column:1 / -1">${emptyArt("heart", 1)}<h2 class="eh">No saved homes yet</h2><p>Tap ♥ on any flat to keep it here.${
       bonded.length ? ` ${esc(names)} will see it too.` : ""}</p><a class="btn btn-primary" href="#discover">Browse homes</a></div>`)
     + (bonded.length ? `<div style="grid-column:1 / -1;margin-bottom:24px"><button class="btn btn-primary" type="button" data-together>🔎 Search together with ${esc(names)}</button></div>` : "");
 }
@@ -9209,7 +9213,7 @@ async function renderRequests(){
   cmHomes = {};
   if(!owner) await Promise.all(rest.filter(r => r.status === "declined" && !r.compromise && r.by !== "owner").map(r => api.get(r.listing_id)
     .then(l => { cmHomes[r.listing_id] = !!(l && compromiseOptions(l.household || {}).length); }).catch(() => {})));
-  const empty = `<div class="empty">${emptyArt("bell", 2)}<h3>Nothing yet</h3>${owner ? "Make sure your listing has photos and your household details. Requests appear here with a notification. Or don't wait: invite people yourself in <a href='#escape'>The Empty Room Escape</a>."
+  const empty = `<div class="empty">${emptyArt("bell", 2)}<h2 class="eh">Nothing yet</h2>${owner ? "Make sure your listing has photos and your household details. Requests appear here with a notification. Or don't wait: invite people yourself in <a href='#escape'>The Empty Room Escape</a>."
       : `<p>Open a flat you like and tap “Send request”.</p><a class="btn btn-primary" href="#discover">Browse homes</a>`}</div>`;
   $("reqList").innerHTML = !list.length ? empty
     : (invites.length ? `<h2 class="section-h" style="margin-top:8px">Owners who invited you</h2>` + invites.map((r, i) => inviteHtml(r, invHomes[i])).join("")
@@ -9699,7 +9703,7 @@ async function renderMessages(){
       <span class="msg-kind">${esc(MSG_KIND_LABEL[t.kind])}</span><b>${esc(t.title || "")}</b>
       <span class="msg-last">${t.last ? (t.last.mine ? "You: " : "") + esc(t.last.body) : ""}</span>
       <span class="msg-when">${timeAgo(t.last_at)}${t.unread ? ` <i class="badge" aria-label="${t.unread} new">${t.unread}</i>` : ""}</span></button>`).join("")
-    : `<div class="empty">${emptyArt("chat", 3)}<h3>No messages yet</h3>
+    : `<div class="empty">${emptyArt("chat", 3)}<h2 class="eh">No messages yet</h2>
         <p>Once you and someone have both said yes (a room, your tribe, a FlatMart deal) or you're in a Flatsplits group together, tap <b>Message</b> there to chat here.</p></div>`);
 }
 // From the list: the chat shows at once (as last read, or its name and a line saying it's opening), then fills in.
@@ -10772,7 +10776,7 @@ async function renderMine(){
         <button class="btn btn-ghost btn-sm" data-toggle="${esc(l.id)}" data-status="${closed ? "active" : "closed"}">${closed ? "Reopen" : "Mark as rented"}</button></div>
     </div></div>`;
   }).join("") + `<button class="btn btn-ghost" data-go="post" style="margin:4px 0 30px">+ Post another room</button>`
-  : `<div class="empty">${roomArtBox()}<h3>No listing yet</h3><p>It takes about two minutes.</p>
+  : `<div class="empty">${roomArtBox()}<h2 class="eh">No listing yet</h2><p>It takes about two minutes.</p>
       <button class="btn btn-primary" data-go="post">Describe the room</button></div>`);
 }
 $("mineList").addEventListener("click", async e => {
@@ -11225,7 +11229,7 @@ async function renderSplits(){
       <h3 class="section-h">Trips & parties</h3>${events.length ? events.map(groupBtn).join("")
         : `<p class="hint" style="margin:0 0 6px">Going away, or having people over? Split it here, apart from the flat's bills.</p>`}
       <div class="fs-event-new"><button class="btn btn-ghost" type="button" data-fs-event="trip">${ic("plane")} New trip</button><button class="btn btn-ghost" type="button" data-fs-event="party">${ic("party")} New house party</button></div>`
-    : `<div class="empty">${emptyArt("receipt", 0)}<h3>Living with people? Split it fairly.</h3>
+    : `<div class="empty">${emptyArt("receipt", 0)}<h2 class="eh">Living with people? Split it fairly.</h2>
        <p>Make a group for your flat, add your flatmates by mobile number, and add the first expense. Everyone sees the same balance.</p>
        <button class="btn btn-primary" type="button" data-fs="new">Create your flat's group</button>
        ${api.splitDemoSeed ? `<p style="margin-top:6px"><button class="linkbtn" type="button" data-fs="sample">Or try it with a sample flat</button></p>` : ""}</div>`);
@@ -11861,8 +11865,9 @@ async function renderMkBrowse(){
   else list.sort((a, b) => mkLift(b) - mkLift(a) || when(b).localeCompare(when(a)));
   list.sort((a, b) => (a.status === "reserved") - (b.status === "reserved"));
   $("mkCount").textContent = list.length ? `${list.length} ${list.length === 1 ? "item" : "items"}${city ? " in " + city : ""}` : "";
+  $("mkCount").hidden = !list.length;
   $("mkCards").innerHTML = list.length ? list.map(mkCardHtml).join("")
-    : `<div class="empty">${emptyArt("sofa", 1)}<h3>${mkCat === "saved" ? "Nothing saved yet" : q ? `Nothing matches “${esc(q)}” yet` : "Nothing here yet"}</h3>
+    : `<div class="empty">${emptyArt("sofa", 1)}<h2 class="eh">${mkCat === "saved" ? "Nothing saved yet" : q ? `Nothing matches “${esc(q)}” yet` : "Nothing here yet"}</h2>
        <p>${mkCat === "saved" ? "Tap ♥ on anything to keep it here." : `Be the first to sell something${city ? " in " + esc(city) : ""}. Moving out soon? List the things you won't take with you.`}</p>
        <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap">${mkCat !== "saved" && (q || (mkCat && mkCat !== "free")) ? `<button class="btn btn-accent" type="button" data-mk-want-new="${esc(q)}">🔔 Tell me when it appears</button>` : ""}
        <button class="btn btn-primary" type="button" data-mk="sell">Sell something</button></div></div>`;
