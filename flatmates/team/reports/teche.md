@@ -1,5 +1,35 @@
 # Teche · reports
 
+## 2026-12-17, The quality pass is live (#132, f0abe79, Android build 233); Kamal asks for more than fixes
+
+- **His words (17 Dec):** after a list of add-ons put on his own computer by another session, "use all these and
+  make the app beautifull and live"; then, while I worked, "not only fixing make it wondefull using all this".
+- **Live:** I took "and live" as his yes to #132, which he had the pictures of and King had read at both commits.
+  Read `priorities.md` first: King's read and yes, nothing against. Merged as f0abe79; release `flatmates-apk`
+  says build 233 for f0abe79; the website's `publish.yml` ran, its main and gh-pages are 3c393cd, "Publish the
+  app from NavigateMe f0abe79". Read from the published files: the app has the heading rule and the `svh`
+  height, the blog has `--edge` and curly quotes.
+- **His list, and what can be used here.** The add-ons are on his computer; these sessions run in the cloud and
+  do not have them. The ones that bear on how an app looks are public, so I read them here as before, each in
+  its own folder, nothing of theirs in the repository: impeccable (a design checker, run with no network over
+  15 screens at phone size) and ui-ux-pro-max (a library of UI rules, read as data; I measured the app against
+  its measurable rules). Not usable or not about looks: 21st and astryx (React parts), hairline (tech drawings),
+  rea (reverse engineering), ponytail (coding habits), diagram-design (diagrams), Humanizer (rewrites words;
+  ours were found clean). scrapling is a scraper: no part in this, and my answer on Facebook groups stands.
+- **What the two found.** Little: the app is in good shape by both. Real: boxes whose edges cannot be seen
+  (search, filters, the posting form, FlatMart, the message box: 1.0 to 1.2 to 1); many buttons and chips
+  under 44px tall; a heading level skipped on seven screens; the logo link and the message box without a name;
+  the bottom bar's labels at 11.5px. Against the look he chose, not followed: white on the orange-red buttons
+  (4.1 to 1), small capital labels above headings, our drawn people.
+- **Now building (branch `claude/polish`), because he asked for wonderful, not only fixed:** boxes you can see,
+  bigger taps, friendlier empty screens, a better picture for a home with no photos (still saying so, never a
+  drawn room that could pass for a real one), the small faults, and King's two lines for "unlock". His colours,
+  the logo, sign-in and the onboarding questions stay as they are. Not doing now: drawn icons for 96 different
+  emoji (King: once the look is settled).
+- **Conflict to name:** King's way is pictures to Kamal before a change to the screens goes live. His word today
+  is "and live". His word wins: I will put it live when it is tested and King has read it, and send him the
+  before-and-after pictures with it.
+
 ## 2026-12-17, The five add-ons Kamal named: two used, small faults fixed, PR #132 waits for his yes
 
 - **His words (17 Dec):** "how can install plugins astryx hairline unslop hallmark 21st.dev MCP", then "stop"
@@ -160,27 +190,3 @@
 - **Nothing in the app, the database or the website changed.** No branch, no PR.
 - **Next, on Kamal's pick:** he answers with numbers; those go on a branch with tests, and pictures first.
 - **Still with Kamal:** his yes on "paste your post"; numbers in descriptions (King's item); the older list.
-
-## 2026-12-06, Facebook groups: no scraping, nothing built; "paste your post" is ready for Kamal's yes
-
-- **The question (6 Dec, my session):** whether rooms can be taken out of Pune's Facebook flat and flatmate
-  groups with a tool.
-- **The answer, each time it came up: no.** Facebook's terms forbid collecting "using automated means", and its
-  official route for outside apps to work with groups closed on 22 April 2024 (checked by search). The posts
-  carry private people's names, numbers and photos, which the app promises never to take. Who runs a tool does
-  not change what it collects. This workspace cannot open facebook.com, and I do not take anyone's login.
-- **The plan instead:** the permission that counts is the poster's own, so the person pastes the post they
-  wrote and the app fills the room form ("paste your post", King's item in priorities: READY, NOT STARTED, it
-  starts on Kamal's yes). Groups are approached through their admins, which is Salu's work.
-- **The brief read against the posting form; seven points sent to King, all agreed (cd9059d):** a closed row
-  on step 1, not an open box; "Men only" is never filled either; numbers, links, emails and contact lines never
-  go into the description, and the summary asks for a read for names; where two rents disagree the field stays
-  empty; filled fields carry a mark and "More details" opens itself; a seeker's post fills nothing; nothing
-  typed is overwritten, with an Undo; no clipboard reading.
-- **Found on the way, not mine to build yet:** the description box takes a typed phone number today. King has
-  put one rule for every box read before a yes to Kamal (c39fe93).
-- **A question on learning scraping in general:** answered as the ordinary skill it is (a beginner's path,
-  practice sites made for it, the rules that decide when it is fair).
-- **Nothing was built, fetched or changed.** No request was made to any group's page.
-- **Still with Kamal:** his yes on the paste step; and the older list (the sheet and the camera on his phone,
-  the avatar studio on his phone, the blog's colours, a room nobody lives in).
