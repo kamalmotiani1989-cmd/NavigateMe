@@ -3133,6 +3133,17 @@ input:focus, select:focus, textarea:focus{box-shadow:inset 0 0 0 2px var(--orang
 .empty-art span svg{display:block; width:100%; height:100%}
 .empty-art b{position:relative; z-index:1; display:grid; place-items:center; width:52px; height:52px; margin:0 -9px; border-radius:50%;
   background:var(--surface); color:var(--orange-text); box-shadow:0 0 0 1.5px var(--line), 0 8px 18px rgba(36,39,44,.12)}
+.nophoto{gap:10px; color:var(--text)}
+.nophoto[data-tint="0"]{background:linear-gradient(160deg, var(--p-blue-a), var(--p-blue-b))}
+.nophoto[data-tint="1"]{background:linear-gradient(160deg, var(--p-mint-a), var(--p-mint-b))}
+.nophoto[data-tint="2"]{background:linear-gradient(160deg, var(--p-apricot-a), var(--p-apricot-b))}
+.nophoto[data-tint="3"]{background:linear-gradient(160deg, var(--p-pink-a), var(--p-pink-b))}
+.nophoto[data-tint="4"]{background:linear-gradient(160deg, var(--p-yellow-a), var(--p-yellow-b))}
+.nophoto .np-ic{display:grid; place-items:center; width:60px; height:60px; border-radius:50%; background:var(--surface); box-shadow:0 6px 16px rgba(36,39,44,.10)}
+.nophoto .np-ic svg{width:30px; height:30px}
+.mini .nophoto .np-ic, .cmp .nophoto .np-ic{width:auto; height:auto; background:none; box-shadow:none}
+.mini .nophoto .np-ic svg, .cmp .nophoto .np-ic svg{width:22px; height:22px}
+@media (max-width:640px){ #dlgListing .hero-pic .nophoto .np-ic{background:rgba(255,255,255,.14); box-shadow:none} }
 /* ===== end of the visible pass ===== */
 </style>
 </head>
@@ -3952,7 +3963,7 @@ const CLOSE_SVG = svgIcon("M6 6l12 12M18 6L6 18", 18, 2.4);
 const LEFT_SVG = svgIcon("M19 12H5M11 6l-6 6 6 6", 18, 2.4);
 // Line icons that replace emoji in the app's own words (badges, notices, empty states), in the same style as the
 // navigation icons. Categories people pick (FlatMart, Flatsplits, party occasions) and share images keep their emoji.
-const ICON = { clock:"M12 7v5l3 2M21 12a9 9 0 11-18 0 9 9 0 0118 0z", search:"M21 21l-4.3-4.3M11 18a7 7 0 100-14 7 7 0 000 14z", bolt:"M13 2L4 14h7l-1 8 9-12h-7l1-8z", gift:"M3 8h18v4H3zM5 12v9h14v-9M12 8v13M12 8S10.5 3 8 3a2.5 2.5 0 000 5h4zM12 8s1.5-5 4-5a2.5 2.5 0 010 5h-4z", sofa:"M4 11V8a2 2 0 012-2h12a2 2 0 012 2v3M2 13a2 2 0 014 0v2h12v-2a2 2 0 014 0v5H2zM5 18v2M19 18v2", box:"M21 8l-9-5-9 5 9 5 9-5zM3 8v8l9 5 9-5V8M12 13v8", party:"M4 20l5-14 9 9-14 5zM14 4l1-2M18 8l2-1M15 9l4-4M10 3c1 1 1 2 0 3M21 14c-1-1-2-1-3 0", moon:"M21 13A9 9 0 1111 3a7 7 0 0010 10z", cook:"M4 3v7a2 2 0 002 2 2 2 0 002-2V3M6 12v9M18 21V3c-2 0-4 2-4 6v4h4", users:"M16 20v-1a4 4 0 00-4-4H6a4 4 0 00-4 4v1M9 11a4 4 0 100-8 4 4 0 000 8zM22 20v-1a4 4 0 00-3-3.9M16 3.1a4 4 0 010 7.8", pin:"M12 21s-7-6.5-7-12a7 7 0 0114 0c0 5.5-7 12-7 12zM12 11.5a2.5 2.5 0 100-5 2.5 2.5 0 000 5z", heart:"M20.8 4.6a5.5 5.5 0 00-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 00-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 000-7.8z", bell:"M6 8a6 6 0 0112 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.9 1.9 0 003.4 0", receipt:"M4 2v20l3-2 3 2 3-2 3 2 3-2 3 2V2l-3 2-3-2-3 2-3-2-3 2zM8 8h8M8 12h8M8 16h5", chat:"M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z", leaf:"M11 20A7 7 0 014 13c0-5 4-9 16-10-1 12-5 16-10 16zM4 21c3-5 6-8 10-10", radio:"M4 9h16v11H4zM8 9l9-5M7 14.5h4M14 13h3M14 16h3", plane:"M2 16l20-8-8 14-2-6-10 0zM12 16l10-8", home:"M3 11l9-8 9 8M5 9.5V21h14V9.5", up:"M7 10v11H3V10zM7 10l4-8a2.5 2.5 0 012.5 2.5V9h5.6a2 2 0 012 2.3l-1.4 8A2 2 0 0117.7 21H7", down:"M17 14V3h4v11zM17 14l-4 8a2.5 2.5 0 01-2.5-2.5V15H4.9a2 2 0 01-2-2.3l1.4-8A2 2 0 016.3 3H17",
+const ICON = { bed:"M3 19v-7a2 2 0 012-2h14a2 2 0 012 2v7M3 16h18M6 10V7a2 2 0 012-2h8a2 2 0 012 2v3M3 19v1M21 19v1", clock:"M12 7v5l3 2M21 12a9 9 0 11-18 0 9 9 0 0118 0z", search:"M21 21l-4.3-4.3M11 18a7 7 0 100-14 7 7 0 000 14z", bolt:"M13 2L4 14h7l-1 8 9-12h-7l1-8z", gift:"M3 8h18v4H3zM5 12v9h14v-9M12 8v13M12 8S10.5 3 8 3a2.5 2.5 0 000 5h4zM12 8s1.5-5 4-5a2.5 2.5 0 010 5h-4z", sofa:"M4 11V8a2 2 0 012-2h12a2 2 0 012 2v3M2 13a2 2 0 014 0v2h12v-2a2 2 0 014 0v5H2zM5 18v2M19 18v2", box:"M21 8l-9-5-9 5 9 5 9-5zM3 8v8l9 5 9-5V8M12 13v8", party:"M4 20l5-14 9 9-14 5zM14 4l1-2M18 8l2-1M15 9l4-4M10 3c1 1 1 2 0 3M21 14c-1-1-2-1-3 0", moon:"M21 13A9 9 0 1111 3a7 7 0 0010 10z", cook:"M4 3v7a2 2 0 002 2 2 2 0 002-2V3M6 12v9M18 21V3c-2 0-4 2-4 6v4h4", users:"M16 20v-1a4 4 0 00-4-4H6a4 4 0 00-4 4v1M9 11a4 4 0 100-8 4 4 0 000 8zM22 20v-1a4 4 0 00-3-3.9M16 3.1a4 4 0 010 7.8", pin:"M12 21s-7-6.5-7-12a7 7 0 0114 0c0 5.5-7 12-7 12zM12 11.5a2.5 2.5 0 100-5 2.5 2.5 0 000 5z", heart:"M20.8 4.6a5.5 5.5 0 00-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 00-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 000-7.8z", bell:"M6 8a6 6 0 0112 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.9 1.9 0 003.4 0", receipt:"M4 2v20l3-2 3 2 3-2 3 2 3-2 3 2V2l-3 2-3-2-3 2-3-2-3 2zM8 8h8M8 12h8M8 16h5", chat:"M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z", leaf:"M11 20A7 7 0 014 13c0-5 4-9 16-10-1 12-5 16-10 16zM4 21c3-5 6-8 10-10", radio:"M4 9h16v11H4zM8 9l9-5M7 14.5h4M14 13h3M14 16h3", plane:"M2 16l20-8-8 14-2-6-10 0zM12 16l10-8", home:"M3 11l9-8 9 8M5 9.5V21h14V9.5", up:"M7 10v11H3V10zM7 10l4-8a2.5 2.5 0 012.5 2.5V9h5.6a2 2 0 012 2.3l-1.4 8A2 2 0 0117.7 21H7", down:"M17 14V3h4v11zM17 14l-4 8a2.5 2.5 0 01-2.5-2.5V15H4.9a2 2 0 01-2-2.3l1.4-8A2 2 0 016.3 3H17",
   flag:"M4 22V4M4 4h13l-2 4 2 4H4", door:"M4 21h16M6 21V4a1 1 0 011-1h10a1 1 0 011 1v17M14 12h.01", phone:"M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3.1 19.5 19.5 0 01-6-6A19.8 19.8 0 012.1 4.2 2 2 0 014.1 2h3a2 2 0 012 1.7c.1.9.4 1.8.7 2.7a2 2 0 01-.5 2.1L8 9.8a16 16 0 006 6l1.3-1.3a2 2 0 012.1-.4c.9.3 1.8.6 2.7.7a2 2 0 011.7 2z" };
 const ic = (name, size = 16, w = 2) => svgIcon(ICON[name], size, w);
 /* ==================================================================== */
@@ -6759,7 +6770,11 @@ function toggleSaved(id){
 function picHtml(l){ const ph = photosOf(l); return ph.length ? `<img src="${esc(ph[0])}" alt="" loading="lazy">` : noPhoto(l); }
 // A real home without photos says so, instead of a drawn room that can pass for a real one. Sample homes keep their
 // drawn room (they carry a "Sample" label on the card and the home's page), so Discover doesn't look empty.
-const noPhoto = l => l && isSample(l) ? roomArt(l.id, l.kind) : `<div class="art nophoto" role="img" aria-label="No photos yet"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><span>No photos yet</span></div>`;
+// 17 Dec: the tile is one of the app's five pastels (the same home always gets the same one) and the camera gave way
+// to a line drawing of what is on offer: a bed for a room, a house for a whole flat, people for a flatmate wanted.
+const NP_ICON = { flat:"home", flatmate:"users" };
+const npTint = id => { let h = 0; for(const c of String(id == null ? "" : id)) h = (h * 31 + c.charCodeAt(0)) | 0; return Math.abs(h) % 5; };
+const noPhoto = l => l && isSample(l) ? roomArt(l.id, l.kind) : `<div class="art nophoto" data-tint="${npTint(l && l.id)}" role="img" aria-label="No photos yet"><i class="np-ic">${ic(NP_ICON[l && l.kind] || "bed", 30, 1.8)}</i><span>No photos yet</span></div>`;
 // Contacts a seeker can still use: total minus those held by requests waiting on an owner.
 const contactsLeft = () => Math.max(0, (state.credits || 0) - (state.pending || 0));
 // Passes bought from Plans: {room, tribe, escape} -> the date each runs until (from fm_me).
