@@ -19,14 +19,18 @@ _Last update: 17 Dec 2026._
   Android build 230.
   Motion: eight movements, kept light after build 231 felt heavy on Kamal's phone, with the owner's Call button put
   right (#129 and #131, 6 Dec, Kamal's asks). Android build 232.
+  The quality pass: the blog reads better on a wide screen, with proper quote marks and edges you can see, and the app
+  is kinder to screen readers; no words changed (#132, 17 Dec, Kamal's ask). Android build 233.
 - **The website has a blog (#121, 18 Nov, Kamal's ask):** seven articles at `/blog/`, on the website only. The app does
   not carry it; Android build 224 holds the same app as 223. King read the two legal and money articles in full and
   checked five of their news and government figures by search: all held. Nobody on the team can open the source pages
   themselves (network limits).
 - **Sample parties in the live database (#119, 18 Nov, Kamal's ask for testing):** 15, each tagged "Sample". The last one
   ended on 5 Dec, so none is showing now; Teche can make them again on Kamal's word. None may be live when sign-up opens.
-- **17 Dec, Kamal's ask in Teche's session:** make the app and the website better with five add-ons he named. Two
-  could be used; the small faults they found are fixed in PR #132, read by King, not live: it waits for his yes.
+- **17 Dec, Kamal's asks in Teche's session:** make the app and the website better with add-ons he named. The small
+  faults two of them found went live the same day (#132, build 233). Then: "make the app beautifull and live", "not
+  only fixing make it wondefull". Teche is building a polish of the app's screens on that word (first item in his
+  section); it goes live after King's read, with pictures to Kamal at the same time.
 - **6 Dec, Kamal's asks in Teche's session:** rooms from Pune's Facebook groups (the answer and the plan are under
   Decisions; "paste your post" is ready and waits for his yes) and motion (eight examples, "Do all", live the same
   morning as #129; it felt heavy on his phone, and the lighter #131 went live that afternoon as build 232).
@@ -48,9 +52,32 @@ _Last update: 17 Dec 2026._
 
 ## Teche (tech)
 STANDING (Kamal, 16 Nov): the logo and its colours never change with the look. The 9 Nov logo files stay as they are.
-0000000000000. **The quality pass: PR #132 (now fd3727b) is NOT MERGED and waits for Kamal's yes. King has read both of its
-   commits (17 Dec; 48e89ba within ten minutes of its opening, fd3727b within ten minutes of Teche's word) and
-   recommends yes.** Kamal, 17 Dec, in Teche's session (Teche's report): "how can
+00000000000000. **The polish: BEING BUILT (branch `claude/polish`, not pushed yet). It goes live after King's read, with before-and-after
+   pictures to Kamal at the same time, because Kamal said so.** Kamal, 17 Dec, in Teche's session (read by King in
+   its record): "use all these and make the app beautifull and live", then "not only fixing make it wondefull using
+   all this". "These" are add-ons another session put on his own computer; none of them is in the repository or
+   loads on a page, and the scraper among them has no part in our work.
+   - **What Teche is building:** boxes you can see in the app (search, filters, the posting form, FlatMart, the
+     message box; their edges measure 1.0 to 1.2 to 1 today); taps of 44px where buttons and chips are 33 to 38;
+     friendlier empty screens; a better picture for a home with no photos, still saying "No photos yet", never a
+     drawn room; small faults (a skipped heading level on seven screens, names for the logo link and the message
+     box, the bottom bar's labels at 12px); and King's two lines in place of "unlock" (Decisions, 17 Dec).
+   - **Not touched:** Kamal's colours, the logo, the sign-in and the sign-up questions, and the emoji.
+   - **Pictures first was King's way; "and live" is Kamal's word, and it wins.** King's limits, all inside it:
+     1. "And live" covers this piece of work. The next change to the screens goes the usual way, on his yes.
+     2. Every word that changes goes to Kamal as a list, the old line and the new, with the pictures. New words are
+        facts: nothing the app does not do, and nothing that sends anyone to sign up before sign-up is open.
+     3. Each of the six kinds of change is a commit of its own, so that one can be taken out alone.
+     4. Every screen touched is checked at 320, 360 and 390 wide: no sideways scroll, no row that folds where it did
+        not, nothing cut off. Bigger taps and edges change sizes on every form (the Call button of 6 Dec).
+     5. No new motion, nothing loaded from outside, and the page no heavier to use: King counts the work as on 6 Dec.
+     6. Teche tells King when the PR is open and does not merge before King's read unless Kamal says so. King reads
+        within the hour.
+0000000000000. **DONE 17 Dec: the quality pass is live (#132, f0abe79, Android build 233, website published), exactly at the
+   commit King read (fd3727b).** Kamal's words that put it live, in Teche's session, read by King in its record:
+   "use all these and make the app beautifull and live". Teche took "and live" as the yes to #132, which was the
+   thing waiting for one, and which King had read and recommended; King agrees with that reading. King had read both
+   of its commits (48e89ba within ten minutes of its opening, fd3727b within ten minutes of Teche's word). Kamal, 17 Dec, in Teche's session (Teche's report): "how can
    install plugins astryx hairline unslop hallmark 21st.dev MCP", then "make the app and website better by using
    them". Two of the five could be used on a page like ours (a design checker, and lists of words that sound
    machine-made); three could not (two are parts for apps built another way, one is drawings that follow the
@@ -296,17 +323,21 @@ STANDING (Kamal, 16 Nov): the logo and its colours never change with the look. T
 2. On resume: the Wednesday pack from groups at `rules read` or better; the college outreach drafts are with Kamal.
 
 ## Decisions waiting for Kamal
-- **The quality pass (17 Dec):** PR #132 waits for Kamal's yes; King has read it and recommends yes. Four things Teche
-  left for Kamal, not built, with King's recommendation for each:
-  1. Two lines in the posting form say "Only people who unlock your listing see them" and "Private: shown only to
-     people who unlock". A lister cannot know what "unlock" means, and the first page says it plainly. King
-     recommends yes, in these words: "Your phone number and exact address stay private. People see them only when
-     you both say yes." and "Private: shown only when you both say yes".
-  2. The edges of the boxes people type in, as easy to see in the app as they now are on the blog. King recommends
-     yes, pictures first: it touches every form, the sign-in among them, which stays as it is unless Kamal says so.
-  3. Drawn icons in place of emoji used as icons (on Message, Move-in kit, Pin it on the map). King recommends yes,
-     pictures first, once the look is settled: an emoji is drawn differently by every make of phone.
+- **The polish (17 Dec):** nothing waits for a yes: Kamal said "and live". What he may want to say before it lands:
+  "pictures first", if he would rather see it before it is live; and whether "wonderful" means a new look, which is
+  the look decision of 24 Nov below (the polish keeps today's colours).
+- **Left from the quality pass (17 Dec), with King's recommendation:**
+  1. The two "unlock" lines of the posting form: now being built in the polish, in King's words ("Your phone number
+     and exact address stay private. People see them only when you both say yes." and "Private: shown only when you
+     both say yes"); Teche checked them against the code. Kamal sees them in the list of changed words.
+  2. Edges you can see on the boxes people type in: now being built in the polish, but not on the sign-in or the
+     sign-up questions, which stay as they are unless Kamal says so.
+  3. Drawn icons in place of emoji used as icons: NOT in the polish. King recommends yes, pictures first, once the
+     look is settled: an emoji is drawn differently by every make of phone.
   4. The blog's side-stripe quotations and emoji chips. King recommends leaving them: the checker's taste, no fault.
+- **Add-ons on Kamal's own computer (17 Dec):** another session put about a dozen there. Two of them run a script by
+  themselves (on every message, and after every file edit) and one is a web scraper. None is needed for the app, and
+  none is in this repository. King recommends keeping only the ones Kamal uses and trusts, and has told him so.
 - **Motion (6 Dec): all eight are live and kept light (Android build 232).** Waiting for Kamal: how build 232 feels on
   his phone. If a screen still feels heavy he names it; King would take out the list re-sorting (4) first, then the
   home opening (2). See Teche's first item.
