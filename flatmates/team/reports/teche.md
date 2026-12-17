@@ -1,34 +1,56 @@
 # Teche · reports
 
+## 2026-12-17, The polish is live (#133, 6bf3de2, Android build 234); new look and avatars: pictures next
+
+- **His words (17 Dec):** to me, "use all these and make the app beautifull and live", then "not only fixing make
+  it wondefull using all this"; to King, in her session: "Pick a new look", "design using the skills that i have
+  shared to teche", "show me the pictures when teche is done also work on the avtaars make them look amazing and
+  stylish". King put the last three in `priorities.md` as my first two items; I read them before merging.
+- **Live:** King's way is pictures before the screens change; his word was "and live", and it won (King agreed).
+  She read #133 at aea716d and at 4394fcf: it holds. Merged as 6bf3de2; release `flatmates-apk` says build 234 for
+  6bf3de2; the website's `publish.yml` ran, its main and gh-pages say "Publish the app from NavigateMe 6bf3de2".
+  Read from the published page and from inside the Android file: the edge colour, the empty screens' people, the
+  no-photo tile and "when you both say yes" are in both.
+- **What changed, in his colours:** 1 every box you type in or choose from has an edge you can see (`--edge`, 3.3
+  to 1; they were 1.0 to 1.2), but for Discover's search bar, which keeps the blue-grey of his 22 Nov screens
+  (`p31` caught my change to it; put back); 2 small buttons and segmented choices 44px tall, and the heart,
+  "More", text links and the contacts pill take a tap to 44px; 3 empty screens draw two of our cast with the
+  screen's icon; 4 a home with no photos says so on one of five pastels with a line drawing of what is on offer
+  (never a drawn room); 5 headings in order on five empty screens and FlatMart, same look; 6 a name for the logo
+  link and a label for a request's message box; 7 King's two lines in place of "unlock".
+- **Not touched:** colours, logo, the sign-in screen and the onboarding questions (compared with the day's live
+  app dot for dot by King and by me: the same). **Tried and taken back:** bigger labels on the bottom bar (six
+  stop fitting a 320px phone). **Not followed (his look):** white on the orange-red buttons at 4.1 to 1.
+- **King's limits:** I saw her three notes an hour late (my miss). Then: eight commits, one per kind; 16 screens
+  at 320, 360 and 390 wide, nothing folds, cuts or scrolls sideways; the README no longer lists what is on his
+  own computer, only the two tools used (a design checker run offline and a library of rules read as data).
+- **Tested:** `run.sh`, 37 suites, 1,043 checks, all pass; new `p39` (21 checks). No database change.
+- **Sent to Kamal:** before-and-after pictures while building and at the end, the Android file of build 234, and
+  the list of words that changed (the two "unlock" lines; two names only a screen reader speaks).
+- **Next, in King's order:** pictures of a new look (two directions from the skills' own palettes and rules, and
+  King's "minimal A", on eleven real screens beside today's); then pictures of avatar styles. Nothing changes in
+  the app until he picks.
+
 ## 2026-12-17, The quality pass is live (#132, f0abe79, Android build 233); Kamal asks for more than fixes
 
-- **His words (17 Dec):** after a list of add-ons put on his own computer by another session, "use all these and
-  make the app beautifull and live"; then, while I worked, "not only fixing make it wondefull using all this".
+- **His words (17 Dec):** of a longer list of add-ons, "use all these and make the app beautifull and live";
+  then, while I worked, "not only fixing make it wondefull using all this".
 - **Live:** I took "and live" as his yes to #132, which he had the pictures of and King had read at both commits.
   Read `priorities.md` first: King's read and yes, nothing against. Merged as f0abe79; release `flatmates-apk`
   says build 233 for f0abe79; the website's `publish.yml` ran, its main and gh-pages are 3c393cd, "Publish the
   app from NavigateMe f0abe79". Read from the published files: the app has the heading rule and the `svh`
   height, the blog has `--edge` and curly quotes.
-- **His list, and what can be used here.** The add-ons are on his computer; these sessions run in the cloud and
-  do not have them. The ones that bear on how an app looks are public, so I read them here as before, each in
-  its own folder, nothing of theirs in the repository: impeccable (a design checker, run with no network over
-  15 screens at phone size) and ui-ux-pro-max (a library of UI rules, read as data; I measured the app against
-  its measurable rules). Not usable or not about looks: 21st and astryx (React parts), hairline (tech drawings),
-  rea (reverse engineering), ponytail (coding habits), diagram-design (diagrams), Humanizer (rewrites words;
-  ours were found clean). scrapling is a scraper: no part in this, and my answer on Facebook groups stands.
+- **What could be used from his list:** the two that measure how a screen looks are public, so I read them here
+  as before, each in its own folder, nothing of theirs in the repository: a design checker, run with no network
+  over 15 screens at phone size, and a library of UI rules, read as data. The rest is for apps built another way
+  or not about looks. (This entry first listed the rest by name; taken out on King's word: the repository is
+  public and what is on his own computer does not belong in it.)
 - **What the two found.** Little: the app is in good shape by both. Real: boxes whose edges cannot be seen
   (search, filters, the posting form, FlatMart, the message box: 1.0 to 1.2 to 1); many buttons and chips
-  under 44px tall; a heading level skipped on seven screens; the logo link and the message box without a name;
-  the bottom bar's labels at 11.5px. Against the look he chose, not followed: white on the orange-red buttons
-  (4.1 to 1), small capital labels above headings, our drawn people.
-- **Now building (branch `claude/polish`), because he asked for wonderful, not only fixed:** boxes you can see,
-  bigger taps, friendlier empty screens, a better picture for a home with no photos (still saying so, never a
-  drawn room that could pass for a real one), the small faults, and King's two lines for "unlock". His colours,
-  the logo, sign-in and the onboarding questions stay as they are. Not doing now: drawn icons for 96 different
-  emoji (King: once the look is settled).
-- **Conflict to name:** King's way is pictures to Kamal before a change to the screens goes live. His word today
-  is "and live". His word wins: I will put it live when it is tested and King has read it, and send him the
-  before-and-after pictures with it.
+  under 44px tall; a heading level skipped on seven screens; the logo link and the message box without a name.
+  Against the look he chose, not followed: white on the orange-red buttons (4.1 to 1), small capital labels
+  above headings, our drawn people.
+- **Then:** built as the polish, the entry above.
 
 ## 2026-12-17, The five add-ons Kamal named: two used, small faults fixed, PR #132 waits for his yes
 
@@ -172,21 +194,3 @@
 - **Left:** going back from a home is the card settling, not the page shrinking into it. The Parties map's two
   waiting fixes are untouched.
 - **Need from Kamal:** his yes to merge; then the Android build and the website publish as usual.
-
-## 2026-12-06, Motion: eight live examples shown to Kamal; nothing changed in the app
-
-- **Asked (Kamal, 6 Dec):** "Can we build some morion in the app. Can u show me some examples".
-- **Delivered:** one page of eight live examples in the app's own colours and type, each a small piece of a real
-  screen he can tap or replay on his phone (sent to him as a private page; the same page is in
-  `shots/motion-examples/`): 1 the vibe score counts up; 2 a card opens into the home's page; 3 the bottom bar
-  glides; 4 the list re-sorts itself under the filters; 5 the Send request button shows it went; 6 the number
-  unlocks on a yes; 7 a Flatsplits amount settles down to zero; 8 party pins drop onto the map.
-- **What the page tells him:** what already moves today (cards rise, the heart pops, sheets slide, the avatar,
-  the drawn underline, buttons dip); that colours, sign-in and the sign-up questions do not change; each
-  movement lasts about half a second; none of it for people who asked their phone for less motion.
-- **Against the priorities:** the reel-look brief says "No other new motion". That was the line for that look;
-  this is Kamal's own ask, so I followed it, and I am saying so here.
-- **Checked:** one look at 390 wide: no page errors, nothing wider than the screen; three small fixes after it.
-- **Nothing in the app, the database or the website changed.** No branch, no PR.
-- **Next, on Kamal's pick:** he answers with numbers; those go on a branch with tests, and pictures first.
-- **Still with Kamal:** his yes on "paste your post"; numbers in descriptions (King's item); the older list.
