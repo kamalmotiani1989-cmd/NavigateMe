@@ -3095,6 +3095,60 @@ m-num{display:inline-block; white-space:nowrap; text-decoration:inherit}
    "Your household" is now the second-level heading it should be (it follows the page's first), and keeps the look
    it had. */
 .panel h2.section-h{font-size:var(--fs-xs); margin-bottom:10px}
+/* ===== The visible pass, 17 Dec 2026 (Kamal: "use all these and make the app beautifull and live", "not only fixing
+   make it wondefull using all this"). What two design tools measured on fifteen screens at phone size, put right in
+   the look and the colours he chose on 22 Nov. Nothing here touches the sign-in screen or the onboarding questions:
+   their boxes keep the edge they had.
+   1 a box you type in or choose from has an edge you can see (3.3 to 1 on white; it was 1.2 to 1). Discover's search
+     bar is not one of them: its pale blue-grey and its slightly deeper edge are from the screens Kamal sent on 22 Nov;
+   2 small buttons and the segmented choices are 44px tall, and the smallest controls take a tap 44px across;
+   3 an empty screen shows two of our drawn people with the screen's icon between them;
+   4 a home with no photos says so on one of the app's own pastels, with a drawing of what is on offer;
+   5 a heading that moved up a level keeps the look it had.
+   Left as it was: the bottom bar's labels at 11.5px. At 12 or 12.5px a lister's six labels no longer fit the
+   smallest phones ("My fl...", "Mark..." at 320 wide), so the size they were given stays.              ===== */
+:root{
+  --edge:#878D96;   /* the edge of a box you type in or choose from: 3.3 to 1 on white, 3 to 1 on the pale grey */
+}
+input[type=text]:not(:where(#view-welcome, #view-onboard) *), input[type=tel]:not(:where(#view-welcome, #view-onboard) *),
+input[type=number]:not(:where(#view-welcome, #view-onboard) *), input[type=date]:not(:where(#view-welcome, #view-onboard) *),
+input[type=time]:not(:where(#view-welcome, #view-onboard) *), input[type=datetime-local]:not(:where(#view-welcome, #view-onboard) *),
+input[type=search]:not(:where(#view-welcome, #view-onboard) *), select:not(:where(#view-welcome, #view-onboard) *),
+textarea:not(:where(#view-welcome, #view-onboard) *){box-shadow:inset 0 0 0 1.5px var(--edge)}
+input:focus, select:focus, textarea:focus{box-shadow:inset 0 0 0 2px var(--orange), 0 0 0 4px rgba(194,65,12,.14)}
+.p-where .ps-box{box-shadow:inset 0 0 0 1.5px var(--edge)}
+.d-row #fSort{box-shadow:inset 0 0 0 1.5px var(--line)}   /* the sort choice sits in a row of buttons and keeps their edge */
+.p-where .ps-box:focus-within{box-shadow:0 0 0 2px var(--orange)}
+
+.btn-sm:not(:where(#view-welcome, #view-onboard) *), .seg button:not(:where(#view-welcome, #view-onboard) *), .ds-look button{min-height:44px}
+.pk-more, .gift-pill, .linkbtn:not(:where(#view-welcome, #view-onboard) *){position:relative}
+.heart::after{content:""; position:absolute; inset:-4px; border-radius:50%}
+.mini .heart::after, .cmp .heart::after{inset:-7px}
+.pk-more::after{content:""; position:absolute; inset:-12px -8px}
+.linkbtn:not(:where(#view-welcome, #view-onboard) *)::after, .gift-pill::after{content:""; position:absolute; inset:-5px 0}
+.exp-row .exp-on, .exp-row .exp-use{min-height:44px}
+
+.empty-art{display:flex; align-items:center; justify-content:center; margin:0 auto 16px}
+.empty-art span{display:block; width:64px; height:64px; border-radius:50%; overflow:hidden; box-shadow:0 0 0 4px var(--surface), 0 8px 18px rgba(36,39,44,.12)}
+.empty-art span svg{display:block; width:100%; height:100%}
+.empty-art b{position:relative; z-index:1; display:grid; place-items:center; width:52px; height:52px; margin:0 -9px; border-radius:50%;
+  background:var(--surface); color:var(--orange-text); box-shadow:0 0 0 1.5px var(--line), 0 8px 18px rgba(36,39,44,.12)}
+.empty h2.eh{font-family:var(--body); font-weight:700 !important; font-size:var(--fs-l); line-height:1.25; letter-spacing:-.02em !important; font-synthesis:weight style small-caps;
+  color:var(--text); margin:0 0 6px}
+h2.count{font-family:var(--body); font-weight:700 !important; letter-spacing:.08em !important; font-synthesis:weight style small-caps; line-height:inherit; text-wrap:wrap}
+
+.nophoto{gap:10px; color:var(--text)}
+.nophoto[data-tint="0"]{background:linear-gradient(160deg, var(--p-blue-a), var(--p-blue-b))}
+.nophoto[data-tint="1"]{background:linear-gradient(160deg, var(--p-mint-a), var(--p-mint-b))}
+.nophoto[data-tint="2"]{background:linear-gradient(160deg, var(--p-apricot-a), var(--p-apricot-b))}
+.nophoto[data-tint="3"]{background:linear-gradient(160deg, var(--p-pink-a), var(--p-pink-b))}
+.nophoto[data-tint="4"]{background:linear-gradient(160deg, var(--p-yellow-a), var(--p-yellow-b))}
+.nophoto .np-ic{display:grid; place-items:center; width:60px; height:60px; border-radius:50%; background:var(--surface); box-shadow:0 6px 16px rgba(36,39,44,.10)}
+.nophoto .np-ic svg{width:30px; height:30px}
+.mini .nophoto .np-ic, .cmp .nophoto .np-ic{width:auto; height:auto; background:none; box-shadow:none}
+.mini .nophoto .np-ic svg, .cmp .nophoto .np-ic svg{width:22px; height:22px}
+@media (max-width:640px){ #dlgListing .hero-pic .nophoto .np-ic{background:rgba(255,255,255,.14); box-shadow:none} }
+/* ===== end of the visible pass ===== */
 </style>
 </head>
 <body>
@@ -3220,22 +3274,22 @@ m-num{display:inline-block; white-space:nowrap; text-decoration:inherit}
      Ads link here: ?host=<city>&area=<area> (plus utm_* tags), or #host/<city>/<area> from inside the app. -->
 <section id="view-sale" hidden>
   <div class="w-band sale-band"><div class="wrap w-top">
-    <a class="logo" href="./"><i><img src="icons/icon-192.png" alt="" width="40" height="40"></i><span class="wordmark"><img class="wmk" src="icons/wordmark-app.svg" alt="findmeflatmate" width="140" height="15"></span></a></div>
+    <a class="logo" aria-label="FindMeFlatMate, home" href="./"><i><img src="icons/icon-192.png" alt="" width="40" height="40"></i><span class="wordmark"><img class="wmk" src="icons/wordmark-app.svg" alt="findmeflatmate" width="140" height="15"></span></a></div>
     <div class="wrap sale-hero" id="saleHero"></div></div>
   <div class="wrap"><div class="cards mk-grid" id="saleCards"></div><div class="sale-foot" id="saleFoot"></div></div>
 </section>
 <section id="view-party" hidden>
-  <div class="wrap pt-top"><a class="logo" href="./"><i><img src="icons/icon-192.png" alt="" width="40" height="40"></i><span class="wordmark"><img class="wmk" src="icons/wordmark-app.svg" alt="findmeflatmate" width="140" height="15"></span></a></div>
+  <div class="wrap pt-top"><a class="logo" aria-label="FindMeFlatMate, home" href="./"><i><img src="icons/icon-192.png" alt="" width="40" height="40"></i><span class="wordmark"><img class="wmk" src="icons/wordmark-app.svg" alt="findmeflatmate" width="140" height="15"></span></a></div>
   <div class="pt-wrap" id="ptBody"></div>
 </section>
 <section id="view-split" hidden>
-  <div class="wrap pt-top"><a class="logo" href="./"><i><img src="icons/icon-192.png" alt="" width="40" height="40"></i><span class="wordmark"><img class="wmk" src="icons/wordmark-app.svg" alt="findmeflatmate" width="140" height="15"></span></a></div>
+  <div class="wrap pt-top"><a class="logo" aria-label="FindMeFlatMate, home" href="./"><i><img src="icons/icon-192.png" alt="" width="40" height="40"></i><span class="wordmark"><img class="wmk" src="icons/wordmark-app.svg" alt="findmeflatmate" width="140" height="15"></span></a></div>
   <div class="pt-wrap" id="spBody"></div>
 </section>
 <section id="view-host" hidden>
   <div class="w-band">
     <div class="wrap w-top">
-      <a class="logo" href="./" data-host-home><i><img src="icons/icon-192.png" alt="" width="40" height="40"></i><span class="wordmark"><img class="wmk" src="icons/wordmark-app.svg" alt="findmeflatmate" width="140" height="15"></span></a>
+      <a class="logo" aria-label="FindMeFlatMate, home" href="./" data-host-home><i><img src="icons/icon-192.png" alt="" width="40" height="40"></i><span class="wordmark"><img class="wmk" src="icons/wordmark-app.svg" alt="findmeflatmate" width="140" height="15"></span></a>
       <nav class="w-nav" aria-label="Host page">
         <a class="w-link" href="./" data-host-home>Find a room</a>
         <button class="btn btn-sm w-get" type="button" data-host-cta>List my room</button>
@@ -3314,7 +3368,7 @@ m-num{display:inline-block; white-space:nowrap; text-decoration:inherit}
 <!-- ================================================================ app -->
 <header class="app-head" id="appHead" hidden>
   <div class="wrap bar">
-    <a class="logo" href="#"><i><img class="fm-mark" src="icons/logo-icon.svg" alt="" width="42" height="42"></i><span class="wordmark"><img class="wmk" src="icons/wordmark-app.svg" alt="findmeflatmate" width="140" height="15"></span></a>
+    <a class="logo" aria-label="FindMeFlatMate, home" href="#"><i><img class="fm-mark" src="icons/logo-icon.svg" alt="" width="42" height="42"></i><span class="wordmark"><img class="wmk" src="icons/wordmark-app.svg" alt="findmeflatmate" width="140" height="15"></span></a>
     <nav class="nav" id="nav"></nav>
     <div class="top-acts" id="topActs"></div>
     <button class="me" id="meBtn" aria-label="My account"></button>
@@ -3441,7 +3495,7 @@ m-num{display:inline-block; white-space:nowrap; text-decoration:inherit}
 
   <!-- owner: post -->
   <section id="view-post" hidden>
-    <div class="page-h home-band" data-band="butter"><h1 id="postH1">Describe your room</h1><p id="postIntro">Your phone number and exact address stay private. Only people who unlock your listing see them.</p></div>
+    <div class="page-h home-band" data-band="butter"><h1 id="postH1">Describe your room</h1><p id="postIntro">Your phone number and exact address stay private. People see them only when you both say yes.</p></div>
     <div class="panel">
       <div class="edit-bar" id="editBar" hidden><span>Editing <b id="editTitle"></b></span><button class="btn btn-ghost btn-sm" type="button" id="editCancel">Cancel</button></div>
       <form id="postForm" novalidate autocomplete="on">
@@ -3531,7 +3585,7 @@ m-num{display:inline-block; white-space:nowrap; text-decoration:inherit}
         </fieldset>
         <fieldset class="ps" data-step="3" hidden>
         <div class="private">
-          <h3>Private: shown only to people who unlock</h3>
+          <h3>Private: shown only when you both say yes</h3>
           <p class="hint" id="privKept" hidden style="margin:-4px 0 12px">Your name, number and address stay as posted. To change them, mark this listing as rented and post the room again. You can still move the map pin.</p>
           <div class="grid2">
             <div class="field"><label for="pName">Your name</label><input type="text" id="pName" required autocomplete="name"></div>
@@ -3654,7 +3708,7 @@ m-num{display:inline-block; white-space:nowrap; text-decoration:inherit}
         </div>
         <div class="area-chips" id="mkCats" role="group" aria-label="Categories"></div>
       </div>
-      <p class="count" id="mkCount"></p>
+      <h2 class="count" id="mkCount" hidden></h2>
       <div class="cards mk-grid" id="mkCards"></div>
     </div>
     <div id="mkWanted" hidden></div>
@@ -3913,7 +3967,7 @@ const CLOSE_SVG = svgIcon("M6 6l12 12M18 6L6 18", 18, 2.4);
 const LEFT_SVG = svgIcon("M19 12H5M11 6l-6 6 6 6", 18, 2.4);
 // Line icons that replace emoji in the app's own words (badges, notices, empty states), in the same style as the
 // navigation icons. Categories people pick (FlatMart, Flatsplits, party occasions) and share images keep their emoji.
-const ICON = { clock:"M12 7v5l3 2M21 12a9 9 0 11-18 0 9 9 0 0118 0z", search:"M21 21l-4.3-4.3M11 18a7 7 0 100-14 7 7 0 000 14z", bolt:"M13 2L4 14h7l-1 8 9-12h-7l1-8z", gift:"M3 8h18v4H3zM5 12v9h14v-9M12 8v13M12 8S10.5 3 8 3a2.5 2.5 0 000 5h4zM12 8s1.5-5 4-5a2.5 2.5 0 010 5h-4z", sofa:"M4 11V8a2 2 0 012-2h12a2 2 0 012 2v3M2 13a2 2 0 014 0v2h12v-2a2 2 0 014 0v5H2zM5 18v2M19 18v2", box:"M21 8l-9-5-9 5 9 5 9-5zM3 8v8l9 5 9-5V8M12 13v8", party:"M4 20l5-14 9 9-14 5zM14 4l1-2M18 8l2-1M15 9l4-4M10 3c1 1 1 2 0 3M21 14c-1-1-2-1-3 0", moon:"M21 13A9 9 0 1111 3a7 7 0 0010 10z", cook:"M4 3v7a2 2 0 002 2 2 2 0 002-2V3M6 12v9M18 21V3c-2 0-4 2-4 6v4h4", users:"M16 20v-1a4 4 0 00-4-4H6a4 4 0 00-4 4v1M9 11a4 4 0 100-8 4 4 0 000 8zM22 20v-1a4 4 0 00-3-3.9M16 3.1a4 4 0 010 7.8", pin:"M12 21s-7-6.5-7-12a7 7 0 0114 0c0 5.5-7 12-7 12zM12 11.5a2.5 2.5 0 100-5 2.5 2.5 0 000 5z", heart:"M20.8 4.6a5.5 5.5 0 00-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 00-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 000-7.8z", bell:"M6 8a6 6 0 0112 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.9 1.9 0 003.4 0", receipt:"M4 2v20l3-2 3 2 3-2 3 2 3-2 3 2V2l-3 2-3-2-3 2-3-2-3 2zM8 8h8M8 12h8M8 16h5", chat:"M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z", leaf:"M11 20A7 7 0 014 13c0-5 4-9 16-10-1 12-5 16-10 16zM4 21c3-5 6-8 10-10", radio:"M4 9h16v11H4zM8 9l9-5M7 14.5h4M14 13h3M14 16h3", plane:"M2 16l20-8-8 14-2-6-10 0zM12 16l10-8", home:"M3 11l9-8 9 8M5 9.5V21h14V9.5", up:"M7 10v11H3V10zM7 10l4-8a2.5 2.5 0 012.5 2.5V9h5.6a2 2 0 012 2.3l-1.4 8A2 2 0 0117.7 21H7", down:"M17 14V3h4v11zM17 14l-4 8a2.5 2.5 0 01-2.5-2.5V15H4.9a2 2 0 01-2-2.3l1.4-8A2 2 0 016.3 3H17",
+const ICON = { bed:"M3 19v-7a2 2 0 012-2h14a2 2 0 012 2v7M3 16h18M6 10V7a2 2 0 012-2h8a2 2 0 012 2v3M3 19v1M21 19v1", clock:"M12 7v5l3 2M21 12a9 9 0 11-18 0 9 9 0 0118 0z", search:"M21 21l-4.3-4.3M11 18a7 7 0 100-14 7 7 0 000 14z", bolt:"M13 2L4 14h7l-1 8 9-12h-7l1-8z", gift:"M3 8h18v4H3zM5 12v9h14v-9M12 8v13M12 8S10.5 3 8 3a2.5 2.5 0 000 5h4zM12 8s1.5-5 4-5a2.5 2.5 0 010 5h-4z", sofa:"M4 11V8a2 2 0 012-2h12a2 2 0 012 2v3M2 13a2 2 0 014 0v2h12v-2a2 2 0 014 0v5H2zM5 18v2M19 18v2", box:"M21 8l-9-5-9 5 9 5 9-5zM3 8v8l9 5 9-5V8M12 13v8", party:"M4 20l5-14 9 9-14 5zM14 4l1-2M18 8l2-1M15 9l4-4M10 3c1 1 1 2 0 3M21 14c-1-1-2-1-3 0", moon:"M21 13A9 9 0 1111 3a7 7 0 0010 10z", cook:"M4 3v7a2 2 0 002 2 2 2 0 002-2V3M6 12v9M18 21V3c-2 0-4 2-4 6v4h4", users:"M16 20v-1a4 4 0 00-4-4H6a4 4 0 00-4 4v1M9 11a4 4 0 100-8 4 4 0 000 8zM22 20v-1a4 4 0 00-3-3.9M16 3.1a4 4 0 010 7.8", pin:"M12 21s-7-6.5-7-12a7 7 0 0114 0c0 5.5-7 12-7 12zM12 11.5a2.5 2.5 0 100-5 2.5 2.5 0 000 5z", heart:"M20.8 4.6a5.5 5.5 0 00-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 00-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 000-7.8z", bell:"M6 8a6 6 0 0112 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.9 1.9 0 003.4 0", receipt:"M4 2v20l3-2 3 2 3-2 3 2 3-2 3 2V2l-3 2-3-2-3 2-3-2-3 2zM8 8h8M8 12h8M8 16h5", chat:"M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z", leaf:"M11 20A7 7 0 014 13c0-5 4-9 16-10-1 12-5 16-10 16zM4 21c3-5 6-8 10-10", radio:"M4 9h16v11H4zM8 9l9-5M7 14.5h4M14 13h3M14 16h3", plane:"M2 16l20-8-8 14-2-6-10 0zM12 16l10-8", home:"M3 11l9-8 9 8M5 9.5V21h14V9.5", up:"M7 10v11H3V10zM7 10l4-8a2.5 2.5 0 012.5 2.5V9h5.6a2 2 0 012 2.3l-1.4 8A2 2 0 0117.7 21H7", down:"M17 14V3h4v11zM17 14l-4 8a2.5 2.5 0 01-2.5-2.5V15H4.9a2 2 0 01-2-2.3l1.4-8A2 2 0 016.3 3H17",
   flag:"M4 22V4M4 4h13l-2 4 2 4H4", door:"M4 21h16M6 21V4a1 1 0 011-1h10a1 1 0 011 1v17M14 12h.01", phone:"M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3.1 19.5 19.5 0 01-6-6A19.8 19.8 0 012.1 4.2 2 2 0 014.1 2h3a2 2 0 012 1.7c.1.9.4 1.8.7 2.7a2 2 0 01-.5 2.1L8 9.8a16 16 0 006 6l1.3-1.3a2 2 0 012.1-.4c.9.3 1.8.6 2.7.7a2 2 0 011.7 2z" };
 const ic = (name, size = 16, w = 2) => svgIcon(ICON[name], size, w);
 /* ==================================================================== */
@@ -6720,7 +6774,11 @@ function toggleSaved(id){
 function picHtml(l){ const ph = photosOf(l); return ph.length ? `<img src="${esc(ph[0])}" alt="" loading="lazy">` : noPhoto(l); }
 // A real home without photos says so, instead of a drawn room that can pass for a real one. Sample homes keep their
 // drawn room (they carry a "Sample" label on the card and the home's page), so Discover doesn't look empty.
-const noPhoto = l => l && isSample(l) ? roomArt(l.id, l.kind) : `<div class="art nophoto" role="img" aria-label="No photos yet"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><span>No photos yet</span></div>`;
+// 17 Dec: the tile is one of the app's five pastels (the same home always gets the same one) and the camera gave way
+// to a line drawing of what is on offer: a bed for a room, a house for a whole flat, people for a flatmate wanted.
+const NP_ICON = { flat:"home", flatmate:"users" };
+const npTint = id => { let h = 0; for(const c of String(id == null ? "" : id)) h = (h * 31 + c.charCodeAt(0)) | 0; return Math.abs(h) % 5; };
+const noPhoto = l => l && isSample(l) ? roomArt(l.id, l.kind) : `<div class="art nophoto" data-tint="${npTint(l && l.id)}" role="img" aria-label="No photos yet"><i class="np-ic">${ic(NP_ICON[l && l.kind] || "bed", 30, 1.8)}</i><span>No photos yet</span></div>`;
 // Contacts a seeker can still use: total minus those held by requests waiting on an owner.
 const contactsLeft = () => Math.max(0, (state.credits || 0) - (state.pending || 0));
 // Passes bought from Plans: {room, tribe, escape} -> the date each runs until (from fm_me).
@@ -8537,7 +8595,7 @@ function emptyHtml(rows, f){
   if(near){
     const wider = RADII.find(k => k > near.km);
     suggestions = [wider ? { near: Object.assign({}, near, { km: wider }) } : null, { near: null }].filter(Boolean);
-    return `<div class="empty"><div class="empty-ic" aria-hidden="true">${ic("pin", 30, 1.8)}</div><h3>No homes within ${near.km} km of ${esc(near.label)} yet</h3><p>New homes are added every day. Meanwhile:</p>
+    return `<div class="empty">${emptyArt("pin", 0)}<h3>No homes within ${near.km} km of ${esc(near.label)} yet</h3><p>New homes are added every day. Meanwhile:</p>
       <div class="suggest">${wider ? `<button class="btn btn-ghost btn-sm" type="button" data-suggest="0">Look within ${wider} km</button>` : ""}
         <button class="btn btn-ghost btn-sm" type="button" data-suggest="${wider ? 1 : 0}">Show all of ${esc(f.city || "India")}</button></div></div>`;
   }
@@ -8570,7 +8628,7 @@ async function renderSaved(){
   $("savedCards").innerHTML = tools + (compareOn && all.length >= 2 ? compareHtml(all.slice(0, 5))
     : (theirs.length ? h(`Shortlisted by ${esc(names || "your tribe")}`) + theirs.map(cardHtml).join("") : "")
     + (mine.length ? (theirs.length ? h("Saved by you") : "") + mine.map(cardHtml).join("") : ""))
-    + (mine.length || theirs.length ? "" : `<div class="empty" style="grid-column:1 / -1"><div class="empty-ic" aria-hidden="true">${ic("heart", 30, 1.8)}</div><h3>No saved homes yet</h3><p>Tap ♥ on any flat to keep it here.${
+    + (mine.length || theirs.length ? "" : `<div class="empty" style="grid-column:1 / -1">${emptyArt("heart", 1)}<h2 class="eh">No saved homes yet</h2><p>Tap ♥ on any flat to keep it here.${
       bonded.length ? ` ${esc(names)} will see it too.` : ""}</p><a class="btn btn-primary" href="#discover">Browse homes</a></div>`)
     + (bonded.length ? `<div style="grid-column:1 / -1;margin-bottom:24px"><button class="btn btn-primary" type="button" data-together>🔎 Search together with ${esc(names)}</button></div>` : "");
 }
@@ -8936,7 +8994,7 @@ async function openListing(id){
         <p>We'll send the owner your vibe profile. If they feel it too, they accept, and you both get each other's number and the address.</p>
         <div class="share"><span>${esc(state.user.name || "You")}</span>${state.user.occupation && state.user.occupation.type ? `<span>${esc(occLine(state.user.occupation))}</span>` : ""}
           <span>Your 12 living-style answers</span>${m ? `<span>${m.pct}% match</span>` : ""}</div>
-        <textarea id="reqMsg" maxlength="300" placeholder="Say hello (optional): when you'd like to move, anything they should know">${esc(note)}</textarea>
+        <textarea id="reqMsg" maxlength="300" aria-label="A message to go with your request (optional)" placeholder="Say hello (optional): when you'd like to move, anything they should know">${esc(note)}</textarea>
         <button class="btn btn-accent btn-block" style="margin-top:10px" data-action="request">${CHARGES_ON && !left && !roomPass() ? "Get a Room Pass to send this" : "Send request"}</button>
         ${roomPass() ? `<div class="promise-line"><b>🏠</b><span>Room Pass: unlimited requests till ${untilLabel(passUntil("room"))}. Accepted requests don't use contacts.</span></div>`
           : !CHARGES_ON || !state.giftSeen ? `<div class="promise-line"><b>✓</b><span>The owner sees your vibe profile and decides. Your number is only shared if they accept.</span></div>`
@@ -9155,7 +9213,7 @@ async function renderRequests(){
   cmHomes = {};
   if(!owner) await Promise.all(rest.filter(r => r.status === "declined" && !r.compromise && r.by !== "owner").map(r => api.get(r.listing_id)
     .then(l => { cmHomes[r.listing_id] = !!(l && compromiseOptions(l.household || {}).length); }).catch(() => {})));
-  const empty = `<div class="empty"><div class="empty-ic" aria-hidden="true">${ic("bell", 30, 1.8)}</div><h3>Nothing yet</h3>${owner ? "Make sure your listing has photos and your household details. Requests appear here with a notification. Or don't wait: invite people yourself in <a href='#escape'>The Empty Room Escape</a>."
+  const empty = `<div class="empty">${emptyArt("bell", 2)}<h2 class="eh">Nothing yet</h2>${owner ? "Make sure your listing has photos and your household details. Requests appear here with a notification. Or don't wait: invite people yourself in <a href='#escape'>The Empty Room Escape</a>."
       : `<p>Open a flat you like and tap “Send request”.</p><a class="btn btn-primary" href="#discover">Browse homes</a>`}</div>`;
   $("reqList").innerHTML = !list.length ? empty
     : (invites.length ? `<h2 class="section-h" style="margin-top:8px">Owners who invited you</h2>` + invites.map((r, i) => inviteHtml(r, invHomes[i])).join("")
@@ -9645,7 +9703,7 @@ async function renderMessages(){
       <span class="msg-kind">${esc(MSG_KIND_LABEL[t.kind])}</span><b>${esc(t.title || "")}</b>
       <span class="msg-last">${t.last ? (t.last.mine ? "You: " : "") + esc(t.last.body) : ""}</span>
       <span class="msg-when">${timeAgo(t.last_at)}${t.unread ? ` <i class="badge" aria-label="${t.unread} new">${t.unread}</i>` : ""}</span></button>`).join("")
-    : `<div class="empty"><div class="empty-ic" aria-hidden="true">${ic("chat", 30, 1.8)}</div><h3>No messages yet</h3>
+    : `<div class="empty">${emptyArt("chat", 3)}<h2 class="eh">No messages yet</h2>
         <p>Once you and someone have both said yes (a room, your tribe, a FlatMart deal) or you're in a Flatsplits group together, tap <b>Message</b> there to chat here.</p></div>`);
 }
 // From the list: the chat shows at once (as last read, or its name and a line saying it's opening), then fills in.
@@ -10323,6 +10381,9 @@ const avAskNow = () => state.user && !(state.avatar && state.avatar.s) && !state
 const AV_CAST = [{ s:"s4", f:"grin", h:"none", c:"hijab", cc:"#C3C9F6", t:"#C3E0D6", ty:"0-3" }, { s:"s5", f:"smile", h:"curly", hc:"#1C1917", b:"full", t:"#EBD981", ty:"1-1" },
   { s:"s2", f:"calm", h:"bob", hc:"#5B3A29", g:true, t:"#86A6E0", ty:"2-4" }, { s:"s3", f:"smile", h:"short", hc:"#3A2A20", t:"#E79078", ty:"0-11" }];
 const avCast = (i, live) => avSvg(Object.assign({ v:1 }, AV_CAST[i % AV_CAST.length]), { live, label: "" });
+// An empty screen's picture (17 Dec): two of our drawn people with the screen's own icon between them, where the icon
+// stood alone in a disc. They are the app's cast, the same four as on the Parties screen: nobody's likeness.
+const emptyArt = (icon, i = 0) => `<div class="empty-art" aria-hidden="true"><span>${avCast(i)}</span><b>${ic(icon, 26, 1.8)}</b><span>${avCast(i + 1)}</span></div>`;
 // The opening story (Kamal, 15 Nov): for a first visit to the welcome page, four short screens that tell the idea,
 // moving on by themselves (or with Next), Skip always there, then straight to sign-up. Shown once per phone.
 // (Automated browsers skip it unless the address has ?story, so the tests can still reach the sign-in card.)
@@ -10715,7 +10776,7 @@ async function renderMine(){
         <button class="btn btn-ghost btn-sm" data-toggle="${esc(l.id)}" data-status="${closed ? "active" : "closed"}">${closed ? "Reopen" : "Mark as rented"}</button></div>
     </div></div>`;
   }).join("") + `<button class="btn btn-ghost" data-go="post" style="margin:4px 0 30px">+ Post another room</button>`
-  : `<div class="empty">${roomArtBox()}<h3>No listing yet</h3><p>It takes about two minutes.</p>
+  : `<div class="empty">${roomArtBox()}<h2 class="eh">No listing yet</h2><p>It takes about two minutes.</p>
       <button class="btn btn-primary" data-go="post">Describe the room</button></div>`);
 }
 $("mineList").addEventListener("click", async e => {
@@ -11168,7 +11229,7 @@ async function renderSplits(){
       <h3 class="section-h">Trips & parties</h3>${events.length ? events.map(groupBtn).join("")
         : `<p class="hint" style="margin:0 0 6px">Going away, or having people over? Split it here, apart from the flat's bills.</p>`}
       <div class="fs-event-new"><button class="btn btn-ghost" type="button" data-fs-event="trip">${ic("plane")} New trip</button><button class="btn btn-ghost" type="button" data-fs-event="party">${ic("party")} New house party</button></div>`
-    : `<div class="empty"><div class="empty-ic" aria-hidden="true">${ic("receipt", 30, 1.8)}</div><h3>Living with people? Split it fairly.</h3>
+    : `<div class="empty">${emptyArt("receipt", 0)}<h2 class="eh">Living with people? Split it fairly.</h2>
        <p>Make a group for your flat, add your flatmates by mobile number, and add the first expense. Everyone sees the same balance.</p>
        <button class="btn btn-primary" type="button" data-fs="new">Create your flat's group</button>
        ${api.splitDemoSeed ? `<p style="margin-top:6px"><button class="linkbtn" type="button" data-fs="sample">Or try it with a sample flat</button></p>` : ""}</div>`);
@@ -11804,8 +11865,9 @@ async function renderMkBrowse(){
   else list.sort((a, b) => mkLift(b) - mkLift(a) || when(b).localeCompare(when(a)));
   list.sort((a, b) => (a.status === "reserved") - (b.status === "reserved"));
   $("mkCount").textContent = list.length ? `${list.length} ${list.length === 1 ? "item" : "items"}${city ? " in " + city : ""}` : "";
+  $("mkCount").hidden = !list.length;
   $("mkCards").innerHTML = list.length ? list.map(mkCardHtml).join("")
-    : `<div class="empty"><div class="empty-ic" aria-hidden="true">${ic("sofa", 30, 1.8)}</div><h3>${mkCat === "saved" ? "Nothing saved yet" : q ? `Nothing matches “${esc(q)}” yet` : "Nothing here yet"}</h3>
+    : `<div class="empty">${emptyArt("sofa", 1)}<h2 class="eh">${mkCat === "saved" ? "Nothing saved yet" : q ? `Nothing matches “${esc(q)}” yet` : "Nothing here yet"}</h2>
        <p>${mkCat === "saved" ? "Tap ♥ on anything to keep it here." : `Be the first to sell something${city ? " in " + esc(city) : ""}. Moving out soon? List the things you won't take with you.`}</p>
        <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap">${mkCat !== "saved" && (q || (mkCat && mkCat !== "free")) ? `<button class="btn btn-accent" type="button" data-mk-want-new="${esc(q)}">🔔 Tell me when it appears</button>` : ""}
        <button class="btn btn-primary" type="button" data-mk="sell">Sell something</button></div></div>`;
@@ -11835,7 +11897,7 @@ async function renderMkMine(){
           : `<button class="btn btn-ghost btn-sm" type="button" data-mk-status="${esc(i.id)}|sold">Mark as sold</button>`}
         <button class="btn btn-ghost btn-sm" type="button" data-mk-status="${esc(i.id)}|removed">Remove</button></div>${nudges[i.id] || ""}</div></div>`;
   }).join("") + `<button class="btn btn-ghost" type="button" data-mk="sell" style="margin:16px 0 30px">+ Sell something else</button>`
-  : `<div class="empty"><div class="empty-ic" aria-hidden="true">${ic("box", 30, 1.8)}</div><h3>Sell what you won't take with you</h3>
+  : `<div class="empty">${emptyArt("box", 2)}<h3>Sell what you won't take with you</h3>
       <p>A spare mattress, the fridge, a cycle you never ride. Someone a few streets away is looking for it.</p>
       <button class="btn btn-primary" type="button" data-mk="sell">Sell something</button></div>`);
 }
@@ -11926,7 +11988,7 @@ async function renderMkOffers(inbox){
   const inc = inbox.filter(r => r.direction === "incoming"), out = inbox.filter(r => r.direction === "outgoing");
   $("mkOffers").innerHTML = (inc.length ? `<h3 class="section-h">Offers on your items</h3>${inc.map(mkOfferHtml).join("")}` : "")
     + (out.length ? `<h3 class="section-h">Your offers</h3>${out.map(mkOfferHtml).join("")}` : "")
-    + (inbox.length ? `<div style="height:30px"></div>` : `<div class="empty"><div class="empty-ic" aria-hidden="true">${ic("chat", 30, 1.8)}</div><h3>No offers yet</h3><p>Offers you make, and offers on things you sell, show up here.
+    + (inbox.length ? `<div style="height:30px"></div>` : `<div class="empty">${emptyArt("chat", 3)}<h3>No offers yet</h3><p>Offers you make, and offers on things you sell, show up here.
       Numbers are shared only when the seller accepts.</p></div>`)
     + notifyCard("Turn on notifications so you hear the moment someone wants your stuff.");
   if(inbox.some(r => r.unseen)){ await api.marketSeen().catch(() => {}); marketUnseen = 0; renderNav(); }
@@ -13226,7 +13288,7 @@ function drawPnResults(){
   $("pnResults").innerHTML = shown.length
     ? `${rest.length > 1 ? `<p class="pn-sortline"><span>${shown.length === rest.length ? "" : `${shown.length} of ${rest.length}`}</span><label>Order <select id="pnSort" aria-label="Order of the parties">${PN_SORTS.map(([k, t]) => `<option value="${k}"${pnSort === k ? " selected" : ""}>${t}</option>`).join("")}</select></label></p>` : ""}
       <div class="pn-list">${shown.map(p => nearCardHtml(p)).join("")}</div>`
-    : `<div class="empty pn-empty"><div class="empty-ic" aria-hidden="true">${ic("party", 30, 1.8)}</div><h3>${rest.length ? "Nothing for that" : "No parties near you right now"}</h3>
+    : `<div class="empty pn-empty">${emptyArt("party", 0)}<h3>${rest.length ? "Nothing for that" : "No parties near you right now"}</h3>
         <p>${rest.length ? (q ? "Try another word, or see them all." : "Try another day, or see them all.") : "Hosts open them a few days ahead, so check back. Or start one."}</p>
         ${rest.length ? `<button class="btn btn-ghost" type="button" data-pn-filter="all">See all</button>` : `<button class="btn btn-primary" type="button" data-host-party>Host a party</button>`}</div>`;
 }
