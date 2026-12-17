@@ -61,7 +61,7 @@ STANDING (Kamal, 16 Nov): the logo and its colours never change with the look. T
      the search and the saved ticks do not depend on the marks. On a phone the blog keeps its text size and has no
      sideways scroll, headings break more evenly and small buttons are 44 high. On a wide screen the reading text
      is 18px in a column of 570. Nothing from the add-ons is in the repository or loads on a page; no new outside
-     address; no database change. Teche's whole suite is running here; the result goes on this line.
+     address; no database change. Teche's whole suite passes here on the branch: 36 suites, 1,023 checks.
    - **Two small things, not worth holding it for:** "one width for every figure" does nothing with the app's two
      typefaces (King measured: the widths are the same with and without it), so that claim in the README is not
      true yet; and on the website in a phone's browser a home's top picture is a little shorter while the address
