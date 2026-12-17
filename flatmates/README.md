@@ -1237,7 +1237,8 @@ as it stands today, with 17 Nov's cream where 16 Nov had a white page and peach 
   place WhatsApp green is used.
 - **Icons are thin line icons** in navigation, badges, notices and empty states. Emoji stay only where people pick
   them (FlatMart and Flatsplits categories, group emoji, party occasions), in onboarding answers, Vibe types and
-  share images. Homes without photos say "No photos yet"; sample homes keep their drawn room and a "Sample" label.
+  share images. Homes without photos say "No photos yet" (since 17 Dec on one of the app's five pastels, with a line
+  drawing of what is on offer; see "The visible pass"); sample homes keep their drawn room and a "Sample" label.
 - **The pages beside the app** wear the same look: the privacy policy (`privacy.html`) and Coming soon
   (`hold.html`).
 New screens use the tokens in `:root` rather than new colours. Every colour in the stylesheet is a token (`p8`
@@ -1347,15 +1348,67 @@ theirs is in the repository and nothing of theirs loads on any page.
   of 22 Nov), the small capital labels and the one key word in a headline, the stamp, our spacing. It also asks for
   more sections on the website's first page, which is short by Kamal's decision of 15 Nov, and it counts the
   frosted bottom bar against us, which Kamal liked as it is (15 Nov).
-- **Left for Kamal to decide** (each changes how something looks or reads): one set of drawn icons in place of the
-  emoji used as icons; the blog's quotations (a stripe down the side) and its emoji on the topic chips; the edges of
-  boxes in the app itself, which are as faint as the blog's were; and the word "unlock" in two lines of the posting
-  form.
+- **Left for Kamal on the morning of 17 Dec, and where each stands.** The edges of boxes in the app and the word
+  "unlock" in two lines of the posting form: both done the same day, in "The visible pass" below. One set of drawn
+  icons in place of emoji: not done; the app already keeps emoji to the places where people pick them (see "Look and
+  feel"), and that is 96 different ones. The blog's quotations (a stripe down the side) and the emoji on its topic
+  chips: left as they are.
 
 **What the writing lists found.** Nearly nothing: two hits in the blog's 10,494 words (one inside a source's web
 address, one "quietly"), one harmless phrase in the privacy policy, and "unlock" in the app. No words were changed.
 
 Checks: `p38`.
+
+## The visible pass (Kamal, 17 Dec 2026)
+
+Kamal, the same afternoon, of a longer list of add-ons: "use all these and make the app beautifull and live", then
+"not only fixing make it wondefull using all this".
+
+**What "all these" came to.** The two of them that measure how a screen looks are public, so they were read here,
+each in its own folder, with nothing of theirs put in the repository or on any page: **impeccable**, a design
+checker with 63 rules, run with no network over fifteen screens at phone size, and **ui-ux-pro-max**, a library of
+rules for screens, forms and touch, against whose measurable rules the app was measured. The morning's two (the
+checker and the word lists of the section above) stand as they were. The rest of his list is either for apps built
+another way or not about how an app looks, and was not used.
+
+**What the two found.** Little: by both, the app was in good shape. What was real is below. Not followed, because
+it is the look Kamal chose: white words on the orange-red buttons (4.1 to 1), the small capital labels above
+headings, our drawn people.
+
+**What changed, in his colours and his look.**
+1. **A box you type in or choose from has an edge you can see.** `--edge` (#878D96, a grey: 3.3 to 1 on white, 3 to
+   1 on the pale grey) round every text box, drop-down and message box, and the address search on the posting form.
+   They had been 1.0 to 1.2 to 1: a white box on a white card. Two things on Discover keep what they had: the search
+   bar, whose pale blue-grey and slightly deeper edge come from the screens Kamal sent on 22 Nov (`p31` holds them),
+   and the sort choice, which keeps the pale edge of the two buttons it sits between.
+2. **Easier to tap.** Small buttons, Discover's four choices and the other segmented choices are 44px tall (they
+   were 38). The heart on a card, "More", the text links and the free-contacts pill look as they did and take a tap
+   a few pixels outside themselves, to 44px. A row of the posting form's monthly costs is 44px tall.
+3. **An empty screen has people on it.** Requests, Saved, Messages, Flatsplits, FlatMart and Parties, when there is
+   nothing to show, draw two of the app's four cast members with the screen's icon between them (`emptyArt`), where
+   an icon stood alone in a disc. They are the cast of the Parties screen: nobody's likeness.
+4. **A home with no photos** still says "No photos yet", and never shows a drawn room (that could pass for the real
+   one). Its tile is now one of the app's five pastels, the same one every time for the same home (`npTint`), with
+   a line drawing of what is on offer: a bed for a room, a house for a whole flat, people for a flatmate wanted. On
+   a home's own page the dark header stays.
+5. **Headings in order.** Five empty screens and FlatMart went from the page's first heading straight to a third
+   level; those are second-level now and look exactly as they did (`h2.eh`, `h2.count`).
+6. **Names for a screen reader:** the logo link ("FindMeFlatMate, home") and the message box of a request.
+7. **Two lines of the posting form** no longer say "unlock", a word a lister has no way to understand: "Your phone
+   number and exact address stay private. People see them only when you both say yes." and "Private: shown only when
+   you both say yes". King's words, put to Kamal on 17 Dec; true of both ways a yes happens (a lister accepting a
+   request, a seeker accepting an invite).
+
+**Not touched: the sign-in screen and the onboarding questions.** Every rule in the pass that could reach a box, a
+small button or a text link leaves `#view-welcome` and `#view-onboard` out; both were compared with the day's live
+app dot for dot (six states, 390 and 320 wide) and are the same. Their boxes keep the pale edge. Giving them the
+clear one is Kamal's to say.
+
+**Tried and taken back: bigger labels on the bottom bar.** They are 11.5px, under what both tools call small. At 12
+or 12.5px a lister's six labels stop fitting a 320px phone ("My fl...", "Mark..."), so they stay as they were.
+
+Code: the block "The visible pass, 17 Dec 2026" at the end of the stylesheet; `emptyArt`, `noPhoto`, `npTint` and
+the `bed` icon in the script. Checks: `p39`.
 
 ## Files
 
