@@ -69,7 +69,7 @@ STANDING (Kamal, 16 Nov): the logo and its colours never change with the look. T
      carry them; and the README now says the Android app looks exactly as it did, while on the website in a phone's
      browser a home's top picture is a little shorter while the address bar shows. King read fd3727b: it does those
      two things and nothing else; the 15 screens are still the same as today's dot for dot; `p38` (14 checks) and
-     the blog's `p35` pass here; the whole suite is running here on fd3727b.
+     the blog's `p35` pass here, and so does the whole suite on fd3727b (36 suites, 1,022 checks).
    - **Left for Kamal by Teche, not built:** four things, each with King's recommendation, under Decisions.
 000000000000. **Motion: all eight are live and kept light (#129, then #131 with the Call button fix; e5a6573, Android build 232,
    6 Dec). Nothing waits here but Kamal's own try of build 232 on his phone.** The day in order; Kamal's words are
