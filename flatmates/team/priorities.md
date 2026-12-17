@@ -2,9 +2,9 @@
 
 _Updated by King after each weekly review and whenever Kamal changes direction. Employees read this at the start of
 every routine and task._
-_Last update: 6 Dec 2026._
+_Last update: 17 Dec 2026._
 
-## State of play (6 Dec)
+## State of play (17 Dec)
 - **Live now:** the colours of 22 Nov on every screen (#123: white page, a pastel band per screen, orange-red buttons,
   blue links, charcoal sheets; Android build 226), over the layout and type of the reel look (#117, 18 Nov: big serif
   headlines, one key word in each main headline, the dark sheet on a home's page); the Parties feed, a party's page, hosting on one sheet and the map
@@ -25,6 +25,8 @@ _Last update: 6 Dec 2026._
   themselves (network limits).
 - **Sample parties in the live database (#119, 18 Nov, Kamal's ask for testing):** 15, each tagged "Sample". The last one
   ended on 5 Dec, so none is showing now; Teche can make them again on Kamal's word. None may be live when sign-up opens.
+- **17 Dec, Kamal's ask in Teche's session:** make the app and the website better with five add-ons he named. Two
+  could be used; the small faults they found are fixed in PR #132, read by King, not live: it waits for his yes.
 - **6 Dec, Kamal's asks in Teche's session:** rooms from Pune's Facebook groups (the answer and the plan are under
   Decisions; "paste your post" is ready and waits for his yes) and motion (eight examples, "Do all", live the same
   morning as #129; it felt heavy on his phone, and the lighter #131 went live that afternoon as build 232).
@@ -46,6 +48,26 @@ _Last update: 6 Dec 2026._
 
 ## Teche (tech)
 STANDING (Kamal, 16 Nov): the logo and its colours never change with the look. The 9 Nov logo files stay as they are.
+0000000000000. **The quality pass: PR #132 (48e89ba) is NOT MERGED and waits for Kamal's yes. King has read it (17 Dec, within
+   ten minutes of its opening) and recommends yes.** Kamal, 17 Dec, in Teche's session (Teche's report): "how can
+   install plugins astryx hairline unslop hallmark 21st.dev MCP", then "make the app and website better by using
+   them". Two of the five could be used on a page like ours (a design checker, and lists of words that sound
+   machine-made); three could not (two are parts for apps built another way, one is drawings that follow the
+   pointer). The checker's objections to the look Kamal chose were not followed, and no words were changed.
+   - **What King checked:** the app's screens are the same as today's dot for dot (15 screens, a phone 390 wide);
+     "Your household" is now a second-level heading and looks exactly as it did; nine drawings are hidden from screen
+     readers. The blog's words are untouched: page by page only the quote marks and the stylesheet's stamp differ;
+     every curly mark faces the right way (51 pairs, 151 apostrophes); the published pages are what the build makes;
+     the search and the saved ticks do not depend on the marks. On a phone the blog keeps its text size and has no
+     sideways scroll, headings break more evenly and small buttons are 44 high. On a wide screen the reading text
+     is 18px in a column of 570. Nothing from the add-ons is in the repository or loads on a page; no new outside
+     address; no database change. Teche's whole suite is running here; the result goes on this line.
+   - **Two small things, not worth holding it for:** "one width for every figure" does nothing with the app's two
+     typefaces (King measured: the widths are the same with and without it), so that claim in the README is not
+     true yet; and on the website in a phone's browser a home's top picture is a little shorter while the address
+     bar shows (in the Android app nothing changes), so "nothing a phone user sees" holds for the app, not quite for
+     the website. Teche puts the README right with the next change.
+   - **Left for Kamal by Teche, not built:** four things, each with King's recommendation, under Decisions.
 000000000000. **Motion: all eight are live and kept light (#129, then #131 with the Call button fix; e5a6573, Android build 232,
    6 Dec). Nothing waits here but Kamal's own try of build 232 on his phone.** The day in order; Kamal's words are
    from the record of Teche's session, which King read, but for the one marked:
@@ -271,6 +293,17 @@ STANDING (Kamal, 16 Nov): the logo and its colours never change with the look. T
 2. On resume: the Wednesday pack from groups at `rules read` or better; the college outreach drafts are with Kamal.
 
 ## Decisions waiting for Kamal
+- **The quality pass (17 Dec):** PR #132 waits for Kamal's yes; King has read it and recommends yes. Four things Teche
+  left for Kamal, not built, with King's recommendation for each:
+  1. Two lines in the posting form say "Only people who unlock your listing see them" and "Private: shown only to
+     people who unlock". A lister cannot know what "unlock" means, and the first page says it plainly. King
+     recommends yes, in these words: "Your phone number and exact address stay private. People see them only when
+     you both say yes." and "Private: shown only when you both say yes".
+  2. The edges of the boxes people type in, as easy to see in the app as they now are on the blog. King recommends
+     yes, pictures first: it touches every form, the sign-in among them, which stays as it is unless Kamal says so.
+  3. Drawn icons in place of emoji used as icons (on Message, Move-in kit, Pin it on the map). King recommends yes,
+     pictures first, once the look is settled: an emoji is drawn differently by every make of phone.
+  4. The blog's side-stripe quotations and emoji chips. King recommends leaving them: the checker's taste, no fault.
 - **Motion (6 Dec): all eight are live and kept light (Android build 232).** Waiting for Kamal: how build 232 feels on
   his phone. If a screen still feels heavy he names it; King would take out the list re-sorting (4) first, then the
   home opening (2). See Teche's first item.
