@@ -32,7 +32,8 @@ _Last update: 17 Dec 2026._
   only fixing make it wondefull". Teche is building a polish of the app's screens on that word; it goes live after
   King's read, with pictures to Kamal at the same time. Then, in King's session: "Pick a new look" and "design using
   the skills that i have shared to teche": Teche designs two or three directions with those skills and shows them as
-  pictures first (first item in his section). The look live today is still the colours of 22 Nov.
+  pictures first. And: "also work on the avtaars make them look amazing and stylish": pictures of two or three styles
+  first (the first two items in his section). The look and the avatars live today are still those of 22 Nov.
 - **6 Dec, Kamal's asks in Teche's session:** rooms from Pune's Facebook groups (the answer and the plan are under
   Decisions; "paste your post" is ready and waits for his yes) and motion (eight examples, "Do all", live the same
   morning as #129; it felt heavy on his phone, and the lighter #131 went live that afternoon as build 232).
@@ -54,6 +55,31 @@ _Last update: 17 Dec 2026._
 
 ## Teche (tech)
 STANDING (Kamal, 16 Nov): the logo and its colours never change with the look. The 9 Nov logo files stay as they are.
+0000000000000000. **THE AVATARS, "amazing and stylish": STARTS with pictures, after the pictures of the new look (next item). Nothing
+   changes in the app until Kamal has picked.** Kamal, 17 Dec, in King's session: "show me the pictures when teche is
+   done also work on the avtaars make them look amazing and stylish". King looked at today's (the four of the cast,
+   the studio's first screen): friendly and clear, but plain: flat colour with no depth, everyone standing the same
+   stiff way with arms down, mostly a T-shirt, blue jeans and white shoes, and "Look 1, Look 2, Look 3".
+   - **First, pictures:** the same six people (a spread of skin tones, hair, headwear, beards, glasses and ages 20 to
+     35) drawn in today's style and in two or three new styles, each as the round face and as the whole person, at
+     three sizes (the studio, a card, a chat row), and the studio's first screen in each. One plain line under each
+     style saying what changed. Kamal picks; King shows him the pictures in his session too.
+   - **Where "stylish" can come from, for Teche to choose among:** a relaxed stance in place of the stiff one (weight
+     on one leg, a hand in a pocket or on the hip, a small tilt of the head); one soft shadow and one highlight on
+     skin, hair and clothes; faces with more life (eyes, brows, a few more mouths); hair with more shape; clothes
+     people of 20 to 35 in Pune wear (an oversized T-shirt and cargos, a kurta with jeans, a shirt worn open, a denim
+     jacket, a hoodie, a co-ord set; trainers with colour, sandals, kolhapuris) and small things (a watch, a tote
+     or a backpack, headphones, a cap, earrings); colours chosen as an outfit, not one pastel a piece.
+   - **What stays:** drawn by the app's own code, as today (no picture files, nothing loaded from outside, no
+     heavier to use); our own drawing, nothing taken from another app's artwork; no photos and no selfie scan
+     (Kamal, 15 Nov); "You choose everything; nothing is guessed"; every skin tone, headwear, beard and glasses
+     choice of today; an avatar somebody has already made still means what it meant; a face that reads at the size
+     of a chat row; "reduce motion". The blog draws the same people, so it follows.
+   - **The skills Kamal shared:** used here too, where they bear on drawings, as guidance, read as data.
+   - **After the pick:** a branch, tests, King's read, the real screens shown to Kamal, live on his yes. If new
+     choices have to be stored, that is a database change: on Kamal's word, database first.
+   - **Order of Teche's three, King's call unless Teche sees it differently:** the pictures of the new look first
+     (Kamal is waiting for them), then these pictures, and the polish wherever it does not wait on either.
 000000000000000. **A NEW LOOK, designed with the skills Kamal shared with Teche: STARTS NOW with pictures. Nothing changes in the app
    until Kamal has picked from them.** Kamal, 17 Dec, in King's session. King asked: "Should the polish keep today's
    look, or do you want a new look for the app?" Kamal: "Pick a new look", and then: "design using the skills that i
@@ -351,6 +377,9 @@ STANDING (Kamal, 16 Nov): the logo and its colours never change with the look. T
 2. On resume: the Wednesday pack from groups at `rules read` or better; the college outreach drafts are with Kamal.
 
 ## Decisions waiting for Kamal
+- **The avatars (17 Dec):** Kamal asked for them to look amazing and stylish (first item in Teche's section). Waiting
+  for Kamal next: his pick from Teche's pictures of two or three styles. King recommends picking the avatars' style
+  together with the new look, so the two sit well together.
 - **A new look (17 Dec):** Kamal asked for one, designed with the skills he shared with Teche (first item in Teche's
   section). Waiting for Kamal next: his pick from Teche's pictures of two or three directions. King recommends
   picking from the pictures and not from a name; the blog changing in the same go; and then leaving the look alone
