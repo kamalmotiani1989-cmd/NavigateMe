@@ -56,7 +56,7 @@ STANDING (Kamal, 16 Nov): the logo and its colours never change with the look. T
    pictures to Kamal at the same time, because Kamal said so.** Kamal, 17 Dec, in Teche's session (read by King in
    its record): "use all these and make the app beautifull and live", then "not only fixing make it wondefull using
    all this". "These" are add-ons another session put on his own computer; none of them is in the repository or
-   loads on a page, and the scraper among them has no part in our work.
+   loads on a page. Only the ones that check or advise on how screens look bear on this work.
    - **What Teche is building:** boxes you can see in the app (search, filters, the posting form, FlatMart, the
      message box; their edges measure 1.0 to 1.2 to 1 today); taps of 44px where buttons and chips are 33 to 38;
      friendlier empty screens; a better picture for a home with no photos, still saying "No photos yet", never a
@@ -335,9 +335,8 @@ STANDING (Kamal, 16 Nov): the logo and its colours never change with the look. T
   3. Drawn icons in place of emoji used as icons: NOT in the polish. King recommends yes, pictures first, once the
      look is settled: an emoji is drawn differently by every make of phone.
   4. The blog's side-stripe quotations and emoji chips. King recommends leaving them: the checker's taste, no fault.
-- **Add-ons on Kamal's own computer (17 Dec):** another session put about a dozen there. Two of them run a script by
-  themselves (on every message, and after every file edit) and one is a web scraper. None is needed for the app, and
-  none is in this repository. King recommends keeping only the ones Kamal uses and trusts, and has told him so.
+- **Add-ons on Kamal's own computer (17 Dec):** none is needed for the app and none is in this repository. King gave
+  Kamal a recommendation about them in his own session.
 - **Motion (6 Dec): all eight are live and kept light (Android build 232).** Waiting for Kamal: how build 232 feels on
   his phone. If a screen still feels heavy he names it; King would take out the list re-sorting (4) first, then the
   home opening (2). See Teche's first item.
