@@ -3274,22 +3274,22 @@ h2.count{font-family:var(--body); font-weight:700 !important; letter-spacing:.08
      Ads link here: ?host=<city>&area=<area> (plus utm_* tags), or #host/<city>/<area> from inside the app. -->
 <section id="view-sale" hidden>
   <div class="w-band sale-band"><div class="wrap w-top">
-    <a class="logo" href="./"><i><img src="icons/icon-192.png" alt="" width="40" height="40"></i><span class="wordmark"><img class="wmk" src="icons/wordmark-app.svg" alt="findmeflatmate" width="140" height="15"></span></a></div>
+    <a class="logo" aria-label="FindMeFlatMate, home" href="./"><i><img src="icons/icon-192.png" alt="" width="40" height="40"></i><span class="wordmark"><img class="wmk" src="icons/wordmark-app.svg" alt="findmeflatmate" width="140" height="15"></span></a></div>
     <div class="wrap sale-hero" id="saleHero"></div></div>
   <div class="wrap"><div class="cards mk-grid" id="saleCards"></div><div class="sale-foot" id="saleFoot"></div></div>
 </section>
 <section id="view-party" hidden>
-  <div class="wrap pt-top"><a class="logo" href="./"><i><img src="icons/icon-192.png" alt="" width="40" height="40"></i><span class="wordmark"><img class="wmk" src="icons/wordmark-app.svg" alt="findmeflatmate" width="140" height="15"></span></a></div>
+  <div class="wrap pt-top"><a class="logo" aria-label="FindMeFlatMate, home" href="./"><i><img src="icons/icon-192.png" alt="" width="40" height="40"></i><span class="wordmark"><img class="wmk" src="icons/wordmark-app.svg" alt="findmeflatmate" width="140" height="15"></span></a></div>
   <div class="pt-wrap" id="ptBody"></div>
 </section>
 <section id="view-split" hidden>
-  <div class="wrap pt-top"><a class="logo" href="./"><i><img src="icons/icon-192.png" alt="" width="40" height="40"></i><span class="wordmark"><img class="wmk" src="icons/wordmark-app.svg" alt="findmeflatmate" width="140" height="15"></span></a></div>
+  <div class="wrap pt-top"><a class="logo" aria-label="FindMeFlatMate, home" href="./"><i><img src="icons/icon-192.png" alt="" width="40" height="40"></i><span class="wordmark"><img class="wmk" src="icons/wordmark-app.svg" alt="findmeflatmate" width="140" height="15"></span></a></div>
   <div class="pt-wrap" id="spBody"></div>
 </section>
 <section id="view-host" hidden>
   <div class="w-band">
     <div class="wrap w-top">
-      <a class="logo" href="./" data-host-home><i><img src="icons/icon-192.png" alt="" width="40" height="40"></i><span class="wordmark"><img class="wmk" src="icons/wordmark-app.svg" alt="findmeflatmate" width="140" height="15"></span></a>
+      <a class="logo" aria-label="FindMeFlatMate, home" href="./" data-host-home><i><img src="icons/icon-192.png" alt="" width="40" height="40"></i><span class="wordmark"><img class="wmk" src="icons/wordmark-app.svg" alt="findmeflatmate" width="140" height="15"></span></a>
       <nav class="w-nav" aria-label="Host page">
         <a class="w-link" href="./" data-host-home>Find a room</a>
         <button class="btn btn-sm w-get" type="button" data-host-cta>List my room</button>
@@ -3368,7 +3368,7 @@ h2.count{font-family:var(--body); font-weight:700 !important; letter-spacing:.08
 <!-- ================================================================ app -->
 <header class="app-head" id="appHead" hidden>
   <div class="wrap bar">
-    <a class="logo" href="#"><i><img class="fm-mark" src="icons/logo-icon.svg" alt="" width="42" height="42"></i><span class="wordmark"><img class="wmk" src="icons/wordmark-app.svg" alt="findmeflatmate" width="140" height="15"></span></a>
+    <a class="logo" aria-label="FindMeFlatMate, home" href="#"><i><img class="fm-mark" src="icons/logo-icon.svg" alt="" width="42" height="42"></i><span class="wordmark"><img class="wmk" src="icons/wordmark-app.svg" alt="findmeflatmate" width="140" height="15"></span></a>
     <nav class="nav" id="nav"></nav>
     <div class="top-acts" id="topActs"></div>
     <button class="me" id="meBtn" aria-label="My account"></button>
@@ -8994,7 +8994,7 @@ async function openListing(id){
         <p>We'll send the owner your vibe profile. If they feel it too, they accept, and you both get each other's number and the address.</p>
         <div class="share"><span>${esc(state.user.name || "You")}</span>${state.user.occupation && state.user.occupation.type ? `<span>${esc(occLine(state.user.occupation))}</span>` : ""}
           <span>Your 12 living-style answers</span>${m ? `<span>${m.pct}% match</span>` : ""}</div>
-        <textarea id="reqMsg" maxlength="300" placeholder="Say hello (optional): when you'd like to move, anything they should know">${esc(note)}</textarea>
+        <textarea id="reqMsg" maxlength="300" aria-label="A message to go with your request (optional)" placeholder="Say hello (optional): when you'd like to move, anything they should know">${esc(note)}</textarea>
         <button class="btn btn-accent btn-block" style="margin-top:10px" data-action="request">${CHARGES_ON && !left && !roomPass() ? "Get a Room Pass to send this" : "Send request"}</button>
         ${roomPass() ? `<div class="promise-line"><b>🏠</b><span>Room Pass: unlimited requests till ${untilLabel(passUntil("room"))}. Accepted requests don't use contacts.</span></div>`
           : !CHARGES_ON || !state.giftSeen ? `<div class="promise-line"><b>✓</b><span>The owner sees your vibe profile and decides. Your number is only shared if they accept.</span></div>`
