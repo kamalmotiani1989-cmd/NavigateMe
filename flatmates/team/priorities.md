@@ -106,8 +106,9 @@ STANDING (Kamal, 16 Nov): the logo and its colours never change with the look. T
      look alone until sign-up opens.
    - **The polish below goes on meanwhile,** built so that the new look can sit on top of it: no colour written into
      it by hand, only the app's named colours.
-00000000000000. **The polish: PR #133 (aea716d) is built and NOT MERGED. King has read it (17 Dec, within twenty minutes of its
-   opening): it holds, with nothing to change. It goes live on Kamal's own word ("and live"), with the before-and-after
+00000000000000. **The polish: PR #133 (now 4394fcf) is built and NOT MERGED. King has read it (17 Dec; aea716d within twenty
+   minutes of its opening, and 4394fcf, whose page and tests are the same byte for byte): it holds, with nothing to
+   change. It goes live on Kamal's own word ("and live"), with the before-and-after
    pictures and the list of changed words to him at the same time.**
    - **King's read of aea716d:** 25 screens at 320, 360 and 390 wide, today's app beside the branch. The first page,
      the sign-in (also with a number typed in) and the sign-up questions are the same dot for dot. No screen scrolls
@@ -122,8 +123,9 @@ STANDING (Kamal, 16 Nov): the logo and its colours never change with the look. T
      names are added that only a screen reader speaks: "FindMeFlatMate, home" on the logo, and "A message to go with
      your request (optional)" on that box. Nothing else. Kamal had the two lines in full with King's recommendation
      before he said "make it wonderful and live"; King agrees they go in.
-   - **One of King's limits not met, and let go:** the pass is one commit, not one for each kind. It is one block at
-     the end of the stylesheet with its parts numbered, so a part can still be taken out alone.
+   - **King's limits, all met at 4394fcf:** Teche had not seen them when he first opened the PR, and then split the
+     pass into seven commits, one for each kind of change, with the page ending the same byte for byte; took what is
+     on Kamal's computer out of the README; and checked 16 screens at 320, 360 and 390 himself.
    Before it was built: it goes live after King's read, with before-and-after
    pictures to Kamal at the same time, because Kamal said so. Kamal, 17 Dec, in Teche's session (read by King in
    its record): "use all these and make the app beautifull and live", then "not only fixing make it wondefull using
@@ -132,8 +134,9 @@ STANDING (Kamal, 16 Nov): the logo and its colours never change with the look. T
    - **What Teche is building:** boxes you can see in the app (search, filters, the posting form, FlatMart, the
      message box; their edges measure 1.0 to 1.2 to 1 today); taps of 44px where buttons and chips are 33 to 38;
      friendlier empty screens; a better picture for a home with no photos, still saying "No photos yet", never a
-     drawn room; small faults (a skipped heading level on seven screens, names for the logo link and the message
-     box, the bottom bar's labels at 12px); and King's two lines in place of "unlock" (Decisions, 17 Dec).
+     drawn room; small faults (a skipped heading level, names for the logo link and the message box); and King's
+     two lines in place of "unlock" (Decisions, 17 Dec). Tried and taken back by Teche, rightly: the bottom bar's
+     labels at 12px, because six of them stop fitting a phone 320 wide; they stay as they were.
    - **Not touched:** Kamal's colours, the logo, the sign-in and the sign-up questions, and the emoji.
    - **Pictures first was King's way; "and live" is Kamal's word, and it wins.** King's limits, all inside it:
      1. "And live" covers this piece of work. The next change to the screens goes the usual way, on his yes.
