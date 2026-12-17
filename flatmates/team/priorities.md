@@ -88,11 +88,22 @@ STANDING (Kamal, 16 Nov): the logo and its colours never change with the look. T
    look, or do you want a new look for the app?" Kamal: "Pick a new look", and then: "design using the skills that i
    have shared to teche". King cannot run those skills from his session (they are not on it); Teche has read and run
    the ones that bear on looks (the design checkers and the library of UI rules), so the design is Teche's.
-   - **Where it stands (17 Dec, 14:05 UTC):** Teche has drawn three directions on eleven real screens over build
-     234: "Calm" (deep teal buttons and dark sheets on a faintly green-white page, the logo's orange kept for the logo
-     and the key word), "Bold" (flat colour blocks, black buttons, black outlines, no shadows, heavy headlines) and
-     King's "minimal A". He is putting them on one private page for Kamal and the sheets under `reports/shots/new-look/`.
-     King shows them to Kamal in his own session as soon as they are in, as Kamal asked.
+   - **Where it stands (17 Dec, 14:15 UTC): THE PICTURES ARE WITH KAMAL; waiting for his pick.** Teche drew three
+     directions on eleven real screens over build 234 (branch `claude/new-look-pictures`, 3420be4, under
+     `reports/shots/new-look/`; pictures and a note only, no PR), sent Kamal a private page to flip through, and King
+     showed him the same sheets in his own session, as he had asked. 1 "Calm teal": deep teal buttons and dark sheets
+     on a faintly green-white page, the logo's orange kept for the logo and the key word. 2 "Bold blocks": a flat
+     strong colour per screen, black buttons, black outlines, no shadows, heavy headlines. 3 "Clean white": King's
+     "minimal A", for comparison. Measured by Teche: white on a main button 5.5 (teal), 18 (black), 5.2 (the logo's
+     orange) against today's 4.1; box edges 3 to 1 or more. They are overlays, not a build: the blog, the Android
+     bars, the share pictures and the drawn rooms are not redrawn.
+   - **King's recommendation to Kamal:** 3, because the logo's own orange stays the one colour of the brand (it is
+     the one thing every look Kamal has chosen had in common), it is the smallest and safest to build, and it mends
+     the main button's contrast; if it looks too plain to him, "3 but warmer" (the grey bands in a soft warm tint).
+     If he wants the bigger change, 1 is the better of the two skill-led ones, with two things to settle in the
+     build: a teal app beside an orange logo, and the greens that mean "good" standing apart from the teal. Not 2:
+     the black outlines sit hard against our soft drawings, it drops the serif headlines, and it is the most to
+     build. Kamal's pick wins.
    - **First, pictures, not a build:** two or three directions, each drawn on the real screens of today's build
      beside today's: the first page, the sign-in, Discover, a home's page (its top and "Who you'd live with"),
      Tribe, Parties, Flatsplits, FlatMart, the posting form and My flat, at phone size. Under each direction one
@@ -409,8 +420,9 @@ STANDING (Kamal, 16 Nov): the logo and its colours never change with the look. T
 - **The avatars (17 Dec):** Kamal asked for them to look amazing and stylish (first item in Teche's section). Waiting
   for Kamal next: his pick from Teche's pictures of two or three styles. King recommends picking the avatars' style
   together with the new look, so the two sit well together.
-- **A new look (17 Dec):** Kamal asked for one, designed with the skills he shared with Teche (first item in Teche's
-  section). Waiting for Kamal next: his pick from Teche's pictures of two or three directions. King recommends
+- **A new look (17 Dec):** Kamal asked for one, designed with the skills he shared with Teche. THE PICTURES ARE WITH
+  HIM (three directions: 1 calm teal, 2 bold blocks, 3 clean white). Waiting for Kamal: his pick. King recommends 3,
+  or "3 but warmer"; 1 if he wants the bigger change; not 2 (reasons in Teche's section). King recommends
   picking from the pictures and not from a name; the blog changing in the same go; and then leaving the look alone
   until sign-up opens. This takes the place of the look questions of 24 Nov below, which stay only as a record.
 - **The polish (17 Dec):** live as Android build 234. For Kamal: a try on his own phone, which nobody has done.
