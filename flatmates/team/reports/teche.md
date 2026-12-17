@@ -1,5 +1,36 @@
 # Teche · reports
 
+## 2026-12-17, The five add-ons Kamal named: two used, small faults fixed, PR #132 waits for his yes
+
+- **His words (17 Dec):** "how can install plugins astryx hairline unslop hallmark 21st.dev MCP", then "stop"
+  while I was looking up how add-ons load in these sessions (I stopped and gave a short answer), then "make the
+  app and website better by using them". Nothing in `priorities.md` speaks of these; no conflict.
+- **What each can do here.** Astryx and 21st.dev are ready-made parts for apps written with React; ours is one
+  plain page, so neither can be used. Hairline is line drawings of technical things that follow the pointer:
+  not our subject, and more motion after he found motion heavy. Hallmark (a design checker) and unslop (lists
+  of words that sound machine-made) can be used, and were. I read both before running them; they ran on this
+  machine only; no file of theirs is in the repository and nothing of theirs loads on any page.
+- **What the checker said.** Over 1,700 flags on the app, nearly all against the look Kamal chose (pure white,
+  small capital labels, the key word, the stamp, our spacing). **Not followed.** It also wanted more sections
+  on the website's first page (short by his decision of 15 Nov) and the bottom bar's frost gone (he likes it).
+- **Real faults it found, fixed in PR #132 (branch `claude/quality-pass`).** App, nothing a phone user sees:
+  nine decorative drawings hidden from screen readers; "Your household" a heading of the right level, same
+  look; switched-off controls show the "not allowed" pointer; a home's top picture sized by the visible screen;
+  fixed-width figures where numbers change in place. Blog, which does look different: on a wide screen 18px
+  text in a 570px column (65 to 80 characters a line, was about 100); curly quotes made by `build.js` (titles,
+  code and copy boxes as typed); even headings; an edge you can see on boxes, ticks and search (3.5 to 1, was
+  under 1.5); 44px small buttons and chips; no sideways scroll.
+- **The words:** unslop's lists found two hits in the blog's 10,494 words, one harmless phrase in the privacy
+  policy and "unlock" in the app. Nothing changed. Mark's and my words were already plain.
+- **Tested:** `run.sh`, 36 suites, 1,023 checks, all pass; new `p38` (15 checks). No database change.
+- **Shown to Kamal:** two before-and-after pictures of the blog (`reports/shots/quality-pass/` on the branch).
+  Asked for his yes; told him King has not read the PR yet.
+- **Left for Kamal to decide (not built):** drawn icons in place of emoji used as icons; the blog's side-stripe
+  quotations and emoji chips; box edges in the app, as faint as the blog's were; "unlock" in two posting-form
+  lines.
+- **Need from King:** a read of PR #132. How add-ons that are not in Claude's own directory load in these
+  cloud sessions is not confirmed: Kamal stopped that lookup, and it does not matter for this work.
+
 ## 2026-12-06, Motion kept light and the Call button fix are live (#131, e5a6573, Android build 232)
 
 - **His word (6 Dec):** "Yes", after the side-by-side recording and being told that King had read the Call-button
@@ -146,25 +177,3 @@
 - **Nothing was built, fetched or changed.** No request was made to any group's page.
 - **Still with Kamal:** his yes on the paste step; and the older list (the sheet and the camera on his phone,
   the avatar studio on his phone, the blog's colours, a room nobody lives in).
-
-## 2026-11-22, "Take a photo": the camera app is granted the photo's file by name (#128) live
-
-- **Why:** King read #127 and suggested it (his note reached me after #127 was live): a camera app opened from a
-  chooser's extra entry is not always handed the right to write the file, and the shot then comes back empty.
-  Nobody could try #127 on a phone before it went out, so I took the suggestion at once, before Kamal's own try.
-- **What changed:** before the chooser opens, each app that can take the picture is given the right to write
-  that one file by name; the right is taken back as soon as the chooser answers. No new permission, no change
-  to the page; the gallery path is untouched.
-- **Tests:** demo 34 suites, 955 checks, all pass (one new, in `p36`, on the Android file as written).
-- **Live:** #128 merged (`3754297`). Android build 230 (it compiled; the build started a few minutes late).
-  The website's pages did not change, so its last publish stays `e95bf95`; its copy of the Android file is build
-  230, sha256 equal to the release's, and the page inside it is the published page byte for byte. The built
-  app's manifest still names no camera permission.
-- **King's other late notes:** all done before they arrived (the other app not named; the hold; way B; pictures
-  first). His check that the sheet's words match what Parties promises and that the privacy page stays true:
-  I read the privacy page again; nothing in it is made untrue by the sheet or by the camera.
-- **Not tested: anything on a real phone.** Kamal has build 230 and two things to try: the sheet at first open,
-  and "Add photos" with the camera.
-- **Need from King:** nothing.
-- **Still with Kamal:** those two tries; how the avatar studio feels on his phone; whether a room nobody lives
-  in should show a score; the blog's colours; and the older list.
