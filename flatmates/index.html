@@ -3095,6 +3095,32 @@ m-num{display:inline-block; white-space:nowrap; text-decoration:inherit}
    "Your household" is now the second-level heading it should be (it follows the page's first), and keeps the look
    it had. */
 .panel h2.section-h{font-size:var(--fs-xs); margin-bottom:10px}
+/* ===== The visible pass, 17 Dec 2026 (Kamal: "use all these and make the app beautifull and live", "not only fixing
+   make it wondefull using all this"). What two design tools measured on fifteen screens at phone size, put right in
+   the look and the colours he chose on 22 Nov. Nothing here touches the sign-in screen or the onboarding questions:
+   their boxes keep the edge they had.
+   1 a box you type in or choose from has an edge you can see (3.3 to 1 on white; it was 1.2 to 1). Discover's search
+     bar is not one of them: its pale blue-grey and its slightly deeper edge are from the screens Kamal sent on 22 Nov;
+   2 small buttons and the segmented choices are 44px tall, and the smallest controls take a tap 44px across;
+   3 an empty screen shows two of our drawn people with the screen's icon between them;
+   4 a home with no photos says so on one of the app's own pastels, with a drawing of what is on offer;
+   5 a heading that moved up a level keeps the look it had.
+   Left as it was: the bottom bar's labels at 11.5px. At 12 or 12.5px a lister's six labels no longer fit the
+   smallest phones ("My fl...", "Mark..." at 320 wide), so the size they were given stays.              ===== */
+:root{
+  --edge:#878D96;   /* the edge of a box you type in or choose from: 3.3 to 1 on white, 3 to 1 on the pale grey */
+}
+input[type=text]:not(:where(#view-welcome, #view-onboard) *), input[type=tel]:not(:where(#view-welcome, #view-onboard) *),
+input[type=number]:not(:where(#view-welcome, #view-onboard) *), input[type=date]:not(:where(#view-welcome, #view-onboard) *),
+input[type=time]:not(:where(#view-welcome, #view-onboard) *), input[type=datetime-local]:not(:where(#view-welcome, #view-onboard) *),
+input[type=search]:not(:where(#view-welcome, #view-onboard) *), select:not(:where(#view-welcome, #view-onboard) *),
+textarea:not(:where(#view-welcome, #view-onboard) *){box-shadow:inset 0 0 0 1.5px var(--edge)}
+input:focus, select:focus, textarea:focus{box-shadow:inset 0 0 0 2px var(--orange), 0 0 0 4px rgba(194,65,12,.14)}
+.p-where .ps-box{box-shadow:inset 0 0 0 1.5px var(--edge)}
+.d-row #fSort{box-shadow:inset 0 0 0 1.5px var(--line)}   /* the sort choice sits in a row of buttons and keeps their edge */
+.p-where .ps-box:focus-within{box-shadow:0 0 0 2px var(--orange)}
+
+/* ===== end of the visible pass ===== */
 </style>
 </head>
 <body>
