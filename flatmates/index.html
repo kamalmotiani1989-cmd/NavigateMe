@@ -3128,6 +3128,11 @@ input:focus, select:focus, textarea:focus{box-shadow:inset 0 0 0 2px var(--orang
 .linkbtn:not(:where(#view-welcome, #view-onboard) *)::after, .gift-pill::after{content:""; position:absolute; inset:-5px 0}
 .exp-row .exp-on, .exp-row .exp-use{min-height:44px}
 
+.empty-art{display:flex; align-items:center; justify-content:center; margin:0 auto 16px}
+.empty-art span{display:block; width:64px; height:64px; border-radius:50%; overflow:hidden; box-shadow:0 0 0 4px var(--surface), 0 8px 18px rgba(36,39,44,.12)}
+.empty-art span svg{display:block; width:100%; height:100%}
+.empty-art b{position:relative; z-index:1; display:grid; place-items:center; width:52px; height:52px; margin:0 -9px; border-radius:50%;
+  background:var(--surface); color:var(--orange-text); box-shadow:0 0 0 1.5px var(--line), 0 8px 18px rgba(36,39,44,.12)}
 /* ===== end of the visible pass ===== */
 </style>
 </head>
@@ -8571,7 +8576,7 @@ function emptyHtml(rows, f){
   if(near){
     const wider = RADII.find(k => k > near.km);
     suggestions = [wider ? { near: Object.assign({}, near, { km: wider }) } : null, { near: null }].filter(Boolean);
-    return `<div class="empty"><div class="empty-ic" aria-hidden="true">${ic("pin", 30, 1.8)}</div><h3>No homes within ${near.km} km of ${esc(near.label)} yet</h3><p>New homes are added every day. Meanwhile:</p>
+    return `<div class="empty">${emptyArt("pin", 0)}<h3>No homes within ${near.km} km of ${esc(near.label)} yet</h3><p>New homes are added every day. Meanwhile:</p>
       <div class="suggest">${wider ? `<button class="btn btn-ghost btn-sm" type="button" data-suggest="0">Look within ${wider} km</button>` : ""}
         <button class="btn btn-ghost btn-sm" type="button" data-suggest="${wider ? 1 : 0}">Show all of ${esc(f.city || "India")}</button></div></div>`;
   }
@@ -8604,7 +8609,7 @@ async function renderSaved(){
   $("savedCards").innerHTML = tools + (compareOn && all.length >= 2 ? compareHtml(all.slice(0, 5))
     : (theirs.length ? h(`Shortlisted by ${esc(names || "your tribe")}`) + theirs.map(cardHtml).join("") : "")
     + (mine.length ? (theirs.length ? h("Saved by you") : "") + mine.map(cardHtml).join("") : ""))
-    + (mine.length || theirs.length ? "" : `<div class="empty" style="grid-column:1 / -1"><div class="empty-ic" aria-hidden="true">${ic("heart", 30, 1.8)}</div><h3>No saved homes yet</h3><p>Tap ♥ on any flat to keep it here.${
+    + (mine.length || theirs.length ? "" : `<div class="empty" style="grid-column:1 / -1">${emptyArt("heart", 1)}<h3>No saved homes yet</h3><p>Tap ♥ on any flat to keep it here.${
       bonded.length ? ` ${esc(names)} will see it too.` : ""}</p><a class="btn btn-primary" href="#discover">Browse homes</a></div>`)
     + (bonded.length ? `<div style="grid-column:1 / -1;margin-bottom:24px"><button class="btn btn-primary" type="button" data-together>🔎 Search together with ${esc(names)}</button></div>` : "");
 }
@@ -9189,7 +9194,7 @@ async function renderRequests(){
   cmHomes = {};
   if(!owner) await Promise.all(rest.filter(r => r.status === "declined" && !r.compromise && r.by !== "owner").map(r => api.get(r.listing_id)
     .then(l => { cmHomes[r.listing_id] = !!(l && compromiseOptions(l.household || {}).length); }).catch(() => {})));
-  const empty = `<div class="empty"><div class="empty-ic" aria-hidden="true">${ic("bell", 30, 1.8)}</div><h3>Nothing yet</h3>${owner ? "Make sure your listing has photos and your household details. Requests appear here with a notification. Or don't wait: invite people yourself in <a href='#escape'>The Empty Room Escape</a>."
+  const empty = `<div class="empty">${emptyArt("bell", 2)}<h3>Nothing yet</h3>${owner ? "Make sure your listing has photos and your household details. Requests appear here with a notification. Or don't wait: invite people yourself in <a href='#escape'>The Empty Room Escape</a>."
       : `<p>Open a flat you like and tap “Send request”.</p><a class="btn btn-primary" href="#discover">Browse homes</a>`}</div>`;
   $("reqList").innerHTML = !list.length ? empty
     : (invites.length ? `<h2 class="section-h" style="margin-top:8px">Owners who invited you</h2>` + invites.map((r, i) => inviteHtml(r, invHomes[i])).join("")
@@ -9679,7 +9684,7 @@ async function renderMessages(){
       <span class="msg-kind">${esc(MSG_KIND_LABEL[t.kind])}</span><b>${esc(t.title || "")}</b>
       <span class="msg-last">${t.last ? (t.last.mine ? "You: " : "") + esc(t.last.body) : ""}</span>
       <span class="msg-when">${timeAgo(t.last_at)}${t.unread ? ` <i class="badge" aria-label="${t.unread} new">${t.unread}</i>` : ""}</span></button>`).join("")
-    : `<div class="empty"><div class="empty-ic" aria-hidden="true">${ic("chat", 30, 1.8)}</div><h3>No messages yet</h3>
+    : `<div class="empty">${emptyArt("chat", 3)}<h3>No messages yet</h3>
         <p>Once you and someone have both said yes (a room, your tribe, a FlatMart deal) or you're in a Flatsplits group together, tap <b>Message</b> there to chat here.</p></div>`);
 }
 // From the list: the chat shows at once (as last read, or its name and a line saying it's opening), then fills in.
@@ -10357,6 +10362,9 @@ const avAskNow = () => state.user && !(state.avatar && state.avatar.s) && !state
 const AV_CAST = [{ s:"s4", f:"grin", h:"none", c:"hijab", cc:"#C3C9F6", t:"#C3E0D6", ty:"0-3" }, { s:"s5", f:"smile", h:"curly", hc:"#1C1917", b:"full", t:"#EBD981", ty:"1-1" },
   { s:"s2", f:"calm", h:"bob", hc:"#5B3A29", g:true, t:"#86A6E0", ty:"2-4" }, { s:"s3", f:"smile", h:"short", hc:"#3A2A20", t:"#E79078", ty:"0-11" }];
 const avCast = (i, live) => avSvg(Object.assign({ v:1 }, AV_CAST[i % AV_CAST.length]), { live, label: "" });
+// An empty screen's picture (17 Dec): two of our drawn people with the screen's own icon between them, where the icon
+// stood alone in a disc. They are the app's cast, the same four as on the Parties screen: nobody's likeness.
+const emptyArt = (icon, i = 0) => `<div class="empty-art" aria-hidden="true"><span>${avCast(i)}</span><b>${ic(icon, 26, 1.8)}</b><span>${avCast(i + 1)}</span></div>`;
 // The opening story (Kamal, 15 Nov): for a first visit to the welcome page, four short screens that tell the idea,
 // moving on by themselves (or with Next), Skip always there, then straight to sign-up. Shown once per phone.
 // (Automated browsers skip it unless the address has ?story, so the tests can still reach the sign-in card.)
@@ -11202,7 +11210,7 @@ async function renderSplits(){
       <h3 class="section-h">Trips & parties</h3>${events.length ? events.map(groupBtn).join("")
         : `<p class="hint" style="margin:0 0 6px">Going away, or having people over? Split it here, apart from the flat's bills.</p>`}
       <div class="fs-event-new"><button class="btn btn-ghost" type="button" data-fs-event="trip">${ic("plane")} New trip</button><button class="btn btn-ghost" type="button" data-fs-event="party">${ic("party")} New house party</button></div>`
-    : `<div class="empty"><div class="empty-ic" aria-hidden="true">${ic("receipt", 30, 1.8)}</div><h3>Living with people? Split it fairly.</h3>
+    : `<div class="empty">${emptyArt("receipt", 0)}<h3>Living with people? Split it fairly.</h3>
        <p>Make a group for your flat, add your flatmates by mobile number, and add the first expense. Everyone sees the same balance.</p>
        <button class="btn btn-primary" type="button" data-fs="new">Create your flat's group</button>
        ${api.splitDemoSeed ? `<p style="margin-top:6px"><button class="linkbtn" type="button" data-fs="sample">Or try it with a sample flat</button></p>` : ""}</div>`);
@@ -11839,7 +11847,7 @@ async function renderMkBrowse(){
   list.sort((a, b) => (a.status === "reserved") - (b.status === "reserved"));
   $("mkCount").textContent = list.length ? `${list.length} ${list.length === 1 ? "item" : "items"}${city ? " in " + city : ""}` : "";
   $("mkCards").innerHTML = list.length ? list.map(mkCardHtml).join("")
-    : `<div class="empty"><div class="empty-ic" aria-hidden="true">${ic("sofa", 30, 1.8)}</div><h3>${mkCat === "saved" ? "Nothing saved yet" : q ? `Nothing matches “${esc(q)}” yet` : "Nothing here yet"}</h3>
+    : `<div class="empty">${emptyArt("sofa", 1)}<h3>${mkCat === "saved" ? "Nothing saved yet" : q ? `Nothing matches “${esc(q)}” yet` : "Nothing here yet"}</h3>
        <p>${mkCat === "saved" ? "Tap ♥ on anything to keep it here." : `Be the first to sell something${city ? " in " + esc(city) : ""}. Moving out soon? List the things you won't take with you.`}</p>
        <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap">${mkCat !== "saved" && (q || (mkCat && mkCat !== "free")) ? `<button class="btn btn-accent" type="button" data-mk-want-new="${esc(q)}">🔔 Tell me when it appears</button>` : ""}
        <button class="btn btn-primary" type="button" data-mk="sell">Sell something</button></div></div>`;
@@ -11869,7 +11877,7 @@ async function renderMkMine(){
           : `<button class="btn btn-ghost btn-sm" type="button" data-mk-status="${esc(i.id)}|sold">Mark as sold</button>`}
         <button class="btn btn-ghost btn-sm" type="button" data-mk-status="${esc(i.id)}|removed">Remove</button></div>${nudges[i.id] || ""}</div></div>`;
   }).join("") + `<button class="btn btn-ghost" type="button" data-mk="sell" style="margin:16px 0 30px">+ Sell something else</button>`
-  : `<div class="empty"><div class="empty-ic" aria-hidden="true">${ic("box", 30, 1.8)}</div><h3>Sell what you won't take with you</h3>
+  : `<div class="empty">${emptyArt("box", 2)}<h3>Sell what you won't take with you</h3>
       <p>A spare mattress, the fridge, a cycle you never ride. Someone a few streets away is looking for it.</p>
       <button class="btn btn-primary" type="button" data-mk="sell">Sell something</button></div>`);
 }
@@ -11960,7 +11968,7 @@ async function renderMkOffers(inbox){
   const inc = inbox.filter(r => r.direction === "incoming"), out = inbox.filter(r => r.direction === "outgoing");
   $("mkOffers").innerHTML = (inc.length ? `<h3 class="section-h">Offers on your items</h3>${inc.map(mkOfferHtml).join("")}` : "")
     + (out.length ? `<h3 class="section-h">Your offers</h3>${out.map(mkOfferHtml).join("")}` : "")
-    + (inbox.length ? `<div style="height:30px"></div>` : `<div class="empty"><div class="empty-ic" aria-hidden="true">${ic("chat", 30, 1.8)}</div><h3>No offers yet</h3><p>Offers you make, and offers on things you sell, show up here.
+    + (inbox.length ? `<div style="height:30px"></div>` : `<div class="empty">${emptyArt("chat", 3)}<h3>No offers yet</h3><p>Offers you make, and offers on things you sell, show up here.
       Numbers are shared only when the seller accepts.</p></div>`)
     + notifyCard("Turn on notifications so you hear the moment someone wants your stuff.");
   if(inbox.some(r => r.unseen)){ await api.marketSeen().catch(() => {}); marketUnseen = 0; renderNav(); }
@@ -13260,7 +13268,7 @@ function drawPnResults(){
   $("pnResults").innerHTML = shown.length
     ? `${rest.length > 1 ? `<p class="pn-sortline"><span>${shown.length === rest.length ? "" : `${shown.length} of ${rest.length}`}</span><label>Order <select id="pnSort" aria-label="Order of the parties">${PN_SORTS.map(([k, t]) => `<option value="${k}"${pnSort === k ? " selected" : ""}>${t}</option>`).join("")}</select></label></p>` : ""}
       <div class="pn-list">${shown.map(p => nearCardHtml(p)).join("")}</div>`
-    : `<div class="empty pn-empty"><div class="empty-ic" aria-hidden="true">${ic("party", 30, 1.8)}</div><h3>${rest.length ? "Nothing for that" : "No parties near you right now"}</h3>
+    : `<div class="empty pn-empty">${emptyArt("party", 0)}<h3>${rest.length ? "Nothing for that" : "No parties near you right now"}</h3>
         <p>${rest.length ? (q ? "Try another word, or see them all." : "Try another day, or see them all.") : "Hosts open them a few days ahead, so check back. Or start one."}</p>
         ${rest.length ? `<button class="btn btn-ghost" type="button" data-pn-filter="all">See all</button>` : `<button class="btn btn-primary" type="button" data-host-party>Host a party</button>`}</div>`;
 }
