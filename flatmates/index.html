@@ -501,7 +501,7 @@ dialog::backdrop{background:rgba(28,25,23,.45)}
 .exp-row .exp-use{font-weight:500; color:var(--text-2); font-size:var(--fs-s); white-space:nowrap}
 .exp-row input[type=number]{padding:9px 12px}
 .exp-row input[type=checkbox]{width:18px; height:18px; accent-color:var(--mark)}
-.exp-row input:disabled{opacity:.45}
+.exp-row input:disabled{opacity:.45; cursor:not-allowed}
 @media (max-width:420px){ .exp-row{grid-template-columns:1fr 1fr} .exp-row .exp-use{grid-column:2} }
 
 /* ---------- discover controls */
@@ -2023,7 +2023,7 @@ input:focus,select:focus,textarea:focus{box-shadow:0 0 0 2px var(--ink)}
   #dlgListing .mh-acts{position:absolute; top:calc(14px + env(safe-area-inset-top,0px)); left:16px; right:16px; display:flex; justify-content:space-between; flex-direction:row-reverse}
   #dlgListing .mh-acts .x{width:46px; height:46px; background:rgba(255,255,255,.88); backdrop-filter:blur(8px); box-shadow:0 6px 18px rgba(0,0,0,.12)}
   #dlgListing .mbody{padding-top:0}
-  #dlgListing .hero-pic{height:min(62vh, 520px); margin:0 -20px 0; border-radius:0; box-shadow:none}
+  #dlgListing .hero-pic{height:min(62vh, 520px); height:min(62svh, 520px); margin:0 -20px 0; border-radius:0; box-shadow:none}
   #dlgListing .gallery img{width:100%; min-width:0}   /* a tall photo mustn't grow wider than the screen (it broke the swipe loop) */
   #dlgListing .hero-pic::after{content:""; position:absolute; left:0; right:0; bottom:-1px; height:30px; border-radius:30px 30px 0 0; background:var(--surface); z-index:3}
   #dlgListing .hero-pic::before{content:""; position:absolute; inset:auto 0 0 0; height:45%; background:linear-gradient(transparent, rgba(0,0,0,.55)); z-index:1; pointer-events:none}
@@ -2552,12 +2552,12 @@ a.near-card{text-decoration:none}
 .av-stage.blank .face{opacity:0}
 .av-hist{position:absolute; left:12px; bottom:28px; display:flex; gap:6px}
 .av-hist button, .av-dice{border:0; background:var(--surface); color:var(--ink); box-shadow:var(--card-shadow); cursor:pointer; font:inherit}
-.av-hist button{width:40px; height:40px; border-radius:50%; display:grid; place-items:center} .av-hist button:disabled{opacity:.45; cursor:default}
+.av-hist button{width:40px; height:40px; border-radius:50%; display:grid; place-items:center} .av-hist button:disabled{opacity:.45; cursor:not-allowed}
 .av-dice{position:absolute; right:12px; bottom:28px; height:40px; padding:0 14px; border-radius:999px; font-weight:700; font-size:var(--fs-s)}
 .av-sheet{flex:1; min-height:0; display:flex; flex-direction:column; position:relative; margin-top:-18px; background:var(--surface); border-radius:22px 22px 0 0}
 .av-tabs{flex:none; display:flex; gap:6px; overflow-x:auto; padding:12px 14px 10px; scrollbar-width:none} .av-tabs::-webkit-scrollbar{display:none}
 .av-tabs button{flex:none; border:0; background:var(--surface-2); color:var(--text); font:inherit; font-size:var(--fs-s); font-weight:600; padding:8px 14px; border-radius:999px; cursor:pointer}
-.av-tabs button[aria-selected="true"]{background:var(--ink); color:var(--surface)} .av-tabs button:disabled{opacity:.45; cursor:default}
+.av-tabs button[aria-selected="true"]{background:var(--ink); color:var(--surface)} .av-tabs button:disabled{opacity:.45; cursor:not-allowed}
 .av-body{flex:1; min-height:0; overflow-y:auto; overscroll-behavior:contain; padding:4px 14px 8px}
 .av-row{margin:0 0 14px} .av-row h3{font-size:var(--fs-s); font-weight:700; margin:0 0 8px}
 .av-hint{margin:0 0 10px}
@@ -3091,6 +3091,11 @@ m-num{display:inline-block; white-space:nowrap; text-decoration:inherit}
 @keyframes mPin{from{translate:0 -180px; opacity:0} 60%{opacity:1}}
 @keyframes mPulse{from{opacity:.8; transform:scale(1)} to{opacity:0; transform:scale(1.9)}}
 @keyframes mCard{from{opacity:0; transform:translateY(-14px)}}
+/* Small faults found by a design checker (Hallmark's, run over the app on 17 Dec at Kamal's ask to use it). Figures
+   that sit in a row keep one width each, so a price or a count does not shift as it changes. "Your household" is
+   now the second-level heading it should be (it follows the page's first), and keeps the look it had. */
+.fs-sum-stats .stat b, .giftbox .num, .plan-price > b, .stats.six .stat b{font-variant-numeric:tabular-nums}
+.panel h2.section-h{font-size:var(--fs-xs); margin-bottom:10px}
 </style>
 </head>
 <body>
@@ -3133,13 +3138,13 @@ m-num{display:inline-block; white-space:nowrap; text-decoration:inherit}
             <p class="sub">Pick one. You can switch any time from your account.</p>
           <div class="roles">
             <label class="role"><input type="radio" name="role" value="seeker" required>
-              <span class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/><path d="M8.5 12.5V10l2.5-2 2.5 2v2.5"/></svg></span>
+              <span class="ic"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/><path d="M8.5 12.5V10l2.5-2 2.5 2v2.5"/></svg></span>
               <span><b>I need a room</b><span>A private or shared room with people who live like you, or friends to take a flat together</span></span></label>
             <label class="role"><input type="radio" name="role" value="owner" required>
-              <span class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><circle cx="15" cy="15" r="1.2" fill="currentColor"/><path d="M9 20v-6h6"/></svg></span>
+              <span class="ic"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><circle cx="15" cy="15" r="1.2" fill="currentColor"/><path d="M9 20v-6h6"/></svg></span>
               <span><b>Posting a flat or a room</b><span>A spare room, a bed or a whole flat. See who'd fit in, then you choose</span></span></label>
             <label class="role"><input type="radio" name="role" value="splits" required>
-              <span class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 2v20l3-2 3 2 3-2 3 2 3-2 3 2V2l-3 2-3-2-3 2-3-2-3 2zM8 8h8M8 12h8M8 16h5"/></svg></span>
+              <span class="ic"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 2v20l3-2 3 2 3-2 3 2 3-2 3 2V2l-3 2-3-2-3 2-3-2-3 2zM8 8h8M8 12h8M8 16h5"/></svg></span>
               <span><b>Just Flatsplits &amp; FlatMart</b><span>Split bills with flatmates, buy and sell with people nearby</span></span></label>
           </div>
             <p class="role-hint" id="roleHint" aria-hidden="true"></p>
@@ -3333,7 +3338,7 @@ m-num{display:inline-block; white-space:nowrap; text-decoration:inherit}
       <div class="ds-radius area-chips" id="dsRadius" role="group" aria-label="How far from the place" hidden></div>
       <div class="d-row">
         <button class="btn btn-ghost btn-sm" type="button" id="filtersBtn">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M7 12h10M10 18h4"/></svg>
+          <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M7 12h10M10 18h4"/></svg>
           <span>Filters</span> <i class="badge" id="fCount" hidden></i></button>
         <select id="fSort" aria-label="Sort"><option value="match">Best match</option><option value="near">Nearest</option><option value="new">Newest</option><option value="cost">Lowest rent</option></select>
         <div class="ds-view" id="dView" role="group" aria-label="Show as"><button type="button" data-dview="list" aria-pressed="true">List</button><button type="button" data-dview="map" aria-pressed="false">Map</button></div>
@@ -3478,7 +3483,7 @@ m-num{display:inline-block; white-space:nowrap; text-decoration:inherit}
         </div>
         <div class="field"><label>Photos (up to 6)</label>
           <label class="drop" id="pDrop"><input type="file" id="pPhotos" accept="image/*" multiple>
-            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M21 17l-5-5-8 7"/></svg>
+            <svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M21 17l-5-5-8 7"/></svg>
             <b>Add photos of the room, kitchen and building</b><span class="hint" style="margin:0">Listings with photos get far more interest. The first photo is the cover.</span></label>
           <div class="previews" id="pPreviews"></div></div>
         <!-- Everything below is optional, so it waits behind one row; the row says what is assumed until opened. -->
@@ -3505,7 +3510,7 @@ m-num{display:inline-block; white-space:nowrap; text-decoration:inherit}
         </fieldset>
         <fieldset class="ps" data-step="2" hidden>
         <div class="household" style="margin-bottom:14px">
-          <h3 class="section-h" style="margin-top:0">Your household</h3>
+          <h2 class="section-h" style="margin-top:0">Your household</h2>
           <p class="hint" id="hLead" style="margin:0 0 10px">From your answers earlier. Seekers see who they'd live with and how well they'd fit.</p>
           <!-- Kamal, 16 Nov: asked of everyone who posts a room, a bed or a flatmate listing; a whole flat isn't asked. -->
           <div class="field" id="hLivesF"><label>Do you live in this flat?</label><div class="chips">
@@ -3593,9 +3598,9 @@ m-num{display:inline-block; white-space:nowrap; text-decoration:inherit}
     <div class="acc-list">
       <button class="acc-row" id="accSwitch" type="button"><i class="acc-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h13l-4-4M20 16H7l4 4"/></svg></i>
         <span><b id="accSwitchT"></b><small id="accSwitchS"></small></span><svg class="acc-chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
-      <button class="acc-row" id="accPlans" type="button"><i class="acc-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8a2 2 0 0 0 2-2h14a2 2 0 0 0 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 0-2 2H5a2 2 0 0 0-2-2v-2a2 2 0 0 0 0-4z"/><path d="M14 6v12" stroke-dasharray="2 2.5"/></svg></i>
+      <button class="acc-row" id="accPlans" type="button"><i class="acc-ic"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8a2 2 0 0 0 2-2h14a2 2 0 0 0 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 0-2 2H5a2 2 0 0 0-2-2v-2a2 2 0 0 0 0-4z"/><path d="M14 6v12" stroke-dasharray="2 2.5"/></svg></i>
         <span><b>Passes</b><small id="accPlansSub"></small></span><svg class="acc-chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
-      <button class="acc-row" type="button" data-quiz><i class="acc-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 16l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7z"/></svg></i>
+      <button class="acc-row" type="button" data-quiz><i class="acc-ic"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 16l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7z"/></svg></i>
         <span><b>My Vibe Card</b><small id="accVibeSub">Your flatmate type, to share with friends</small></span><svg class="acc-chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
       <button class="acc-row" id="accGender" type="button"><i class="acc-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.2-4 4.2-6 8-6s6.8 2 8 6"/></svg></i>
         <span><b>Gender</b><small id="accGenderSub"></small></span><svg class="acc-chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
@@ -3605,7 +3610,7 @@ m-num{display:inline-block; white-space:nowrap; text-decoration:inherit}
         <span><b>Get the Android app</b><small>Know the moment an owner says yes</small></span><svg class="acc-chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
       <button class="acc-row" id="accBlocked" type="button"><i class="acc-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></svg></i>
         <span><b>Blocked people</b><small>See and unblock them</small></span><svg class="acc-chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
-      <a class="acc-row" href="privacy.html"><i class="acc-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></i>
+      <a class="acc-row" href="privacy.html"><i class="acc-ic"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></i>
         <span><b>Privacy policy</b><small>What we keep, who sees it, and how to delete it</small></span><svg class="acc-chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
     </div>
     <div class="acc-list">
@@ -3893,7 +3898,7 @@ m-num{display:inline-block; white-space:nowrap; text-decoration:inherit}
   <div class="hb-scroll" id="hbScroll"><div class="hb-log" id="hbLog" aria-live="polite"></div>
   <div class="hb-chips" id="hbChips"></div></div>
   <form class="hb-form" id="hbForm" autocomplete="off"><input type="text" id="hbIn" maxlength="600" aria-label="Your message" placeholder="Type your question…">
-    <button class="btn btn-primary" type="submit" aria-label="Send"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4z"/></svg></button></form></dialog>
+    <button class="btn btn-primary" type="submit" aria-label="Send"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4z"/></svg></button></form></dialog>
 <button class="help-fab" id="helpFab" type="button" aria-label="Help and support" hidden><svg class="hf" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path class="hf-bubble" d="M12 2.5c-5.4 0-9.5 3.6-9.5 8.1 0 2.3 1.1 4.4 3 5.8L4.6 21.5l5-2.3c.8.2 1.6.3 2.4.3 5.4 0 9.5-3.6 9.5-8.1S17.4 2.5 12 2.5z"/><circle class="hf-eye" cx="9.2" cy="10.2" r="1.25"/><circle class="hf-eye" cx="14.8" cy="10.2" r="1.25"/><path class="hf-mouth" d="M8.9 13.3c.8 1.1 1.9 1.7 3.1 1.7s2.3-.6 3.1-1.7"/></svg><span>Help</span><i class="badge" id="helpBadge" hidden></i></button>
 
 <dialog id="dlgMk" aria-labelledby="mkdTitle"><div class="mhead"><div><h2 id="mkdTitle"></h2><div class="loc" id="mkdSub"></div></div><div class="mh-acts">

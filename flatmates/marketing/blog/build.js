@@ -135,6 +135,28 @@ function readPost(file){
   return p;
 }
 
+// Typographic quotes and apostrophes in everything a reader sees on a page: it's becomes it’s, "fair" becomes “fair”.
+// (Found by a design checker, Hallmark's, run over the blog on 17 Dec at Kamal's ask to use it: the articles were set
+// with typewriter quotes.) Only the words between tags are touched: never an address, an attribute, a script, a
+// style, the page's <title>, or anything inside <code>, <pre> or <textarea>. The articles' own files stay as typed.
+function typoHtml(html){
+  let off = 0, prev = " ";
+  return html.split(/(<[^>]+>)/).map(part => {
+    if(part.startsWith("<")){
+      const m = /^<\s*(\/?)\s*(script|style|code|pre|textarea|title)\b/i.exec(part); if(m) off += m[1] ? -1 : 1;
+      if(/^<\s*\/?\s*(p|li|h[1-6]|div|td|th|section|article|ul|ol|blockquote|figcaption|br)\b/i.test(part)) prev = " ";
+      return part; }
+    if(off > 0 || !part) return part;
+    const opens = c => /[\s(\[{\u2014\u2013\/\u201C\u2018]/.test(c);
+    const out = part.replace(/&quot;|"|&apos;|&#39;|'/g, (q, at) => {
+      const before = at ? part[at - 1] : prev, after = part[at + q.length] || " ";
+      if(q === "&quot;" || q === '"') return opens(before) ? "\u201C" : "\u201D";
+      if(opens(before) && /[A-Za-z]/.test(after)) return "\u2018";     // an opening single quote
+      return "\u2019"; });                                               // an apostrophe, or a closing single quote
+    if(/\S/.test(part)) prev = part[part.length - 1];
+    return out; }).join("");
+}
+
 // the words inside a line: **bold**, *soft*, [words](address), [^2] (source number 2)
 function inline(s, p){
   let out = esc(s);
@@ -442,8 +464,8 @@ function build(){
   const js = fs.readFileSync(path.join(HERE, "src", "blog.js"), "utf8");
   const assets = { css: hash(css), js: hash(js) }, out = {};
   out["blog/blog.css"] = css; out["blog/blog.js"] = js;
-  avN = 0; out["blog/index.html"] = indexPage(posts, assets);
-  posts.forEach(p => { avN = 0; out[`blog/${p.slug}/index.html`] = postPage(p, posts, assets); });
+  avN = 0; out["blog/index.html"] = typoHtml(indexPage(posts, assets));
+  posts.forEach(p => { avN = 0; out[`blog/${p.slug}/index.html`] = typoHtml(postPage(p, posts, assets)); });
   out["blog/feed.xml"] = feed(posts);
   out["sitemap.xml"] = sitemap(posts);
   return { posts, out };

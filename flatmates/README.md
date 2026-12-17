@@ -1316,6 +1316,43 @@ thumb.
 Code: the `Motion` object in `index.html` (hooks in `renderNav`, `renderDiscover`, `openListing`, `sendRequest`,
 `drawSplitGroup` and `drawPnMap`) and the last block of the stylesheet. Checks: `p37`.
 
+## Design checker and writing lists (Kamal, 17 Dec 2026)
+
+Kamal named five add-ons and asked: "make the app and website better by using them". What each can do here:
+
+| Add-on | What it is | Here |
+|---|---|---|
+| Astryx | a kit of ready-made parts for apps written with React | not usable: our app is one plain page, no React |
+| 21st.dev | ready-made React parts, fetched on request | not usable, for the same reason |
+| Hairline | line drawings of technical things that follow the pointer | not used: not our subject, more motion |
+| Hallmark | a checker for the marks of machine-made design | used: its checker read the app and the blog |
+| unslop | lists of words and habits that make writing sound machine-made | used: its lists read all our words |
+
+Both tools were read before they were run, were run on this machine only, and add nothing to the app: no file of
+theirs is in the repository and nothing of theirs loads on any page.
+
+**What the checker found and what was done.** It reads the page as written and, for the website, as drawn.
+- **Fixed in the app** (nothing changes for someone looking at a phone): nine drawings that are only decoration are
+  now hidden from screen readers; "Your household" on the posting form is a heading of the right level and looks as
+  it did; a switched-off box or button shows the "not allowed" pointer on a computer as well as going faint; the
+  picture at the top of a home is sized by the part of the screen you can see in a phone's browser, not counting
+  what the address bar covers; and the figures that change in place (the Flatsplits totals, the gift box's number,
+  plan prices, the six counts on an owner's own listing) keep every digit the same width, so they don't shift.
+- **Fixed in the blog:** see "Blog", "Made easier to read".
+- **Not followed, on purpose.** Most of what it flags is the look Kamal chose, not a fault: pure white (the look
+  of 22 Nov), the small capital labels and the one key word in a headline, the stamp, our spacing. It also asks for
+  more sections on the website's first page, which is short by Kamal's decision of 15 Nov, and it counts the
+  frosted bottom bar against us, which Kamal liked as it is (15 Nov).
+- **Left for Kamal to decide** (each changes how something looks or reads): one set of drawn icons in place of the
+  emoji used as icons; the blog's quotations (a stripe down the side) and its emoji on the topic chips; the edges of
+  boxes in the app itself, which are as faint as the blog's were; and the word "unlock" in two lines of the posting
+  form.
+
+**What the writing lists found.** Nearly nothing: two hits in the blog's 10,494 words (one inside a source's web
+address, one "quietly"), one harmless phrase in the privacy policy, and "unlock" in the app. No words were changed.
+
+Checks: `p38`.
+
 ## Files
 
 - `index.html`: the whole app (onboarding, browse, requests, approvals, post, pay, visits). No build step.
@@ -1485,6 +1522,19 @@ of `index.html`, so the blog cannot show a different drawing from the app. Movem
 word, cards coming up as they come into view, the cartoon people moving when you point at their card, the cover
 travelling from the list to the article in browsers that can) and is absent for anyone who asked for less.
 
+**Made easier to read (17 Dec, from the design checker's read; see "Design checker and writing lists").**
+- **Quotes are curly.** `build.js` turns the straight quotes and apostrophes an article is typed with into curly
+  ones as it writes the page, in the words a reader sees only: never in a page's title or description, in code, or
+  in the boxes whose words are copied or sent on WhatsApp, which stay exactly as typed.
+- **A line is short enough to read on a wide screen:** from 1041px up an article's text is 18px in a column of 570px
+  at most, about 65 to 80 characters a line (it had been about 100). Urbanist is a narrow face, so the limit is set
+  in pixels and `p38` counts the letters. Phones are as they were.
+- **Headings break evenly** (`text-wrap:balance`) and paragraphs avoid a last line of one word (`text-wrap:pretty`).
+- **Anything you type in or tick has an edge you can see:** `--edge` (`#8F8780`, 3.5 to 1 on white, 3.3 to 1 on the
+  cream page) round the calculator's boxes and choices, the tick boxes and the search box. The faint line stays
+  where it only decorates.
+- **Small buttons and the topic chips are 44px tall,** and the page cannot scroll sideways (`overflow-x:clip`).
+
 **What it may say.**
 - "Launching soon", never "download now", until Kamal says sign-up is open.
 - **Not how the app works.** Kamal, 15 Nov: that is shown after sign-in. The blog says FindMeFlatMate is for finding
@@ -1523,8 +1573,9 @@ website's publish job does the rest; there is no Android build to wait for.
 
 Checks: `p35` (the files and that they are website only; the way in; the first page on a phone, a small phone and
 a computer; topics and search; every article's head data, links, sizes and contrast; the reading bar and "In this
-article"; the calculator's sums; ticks that stay; copying and WhatsApp; print; movement and less of it), and `p25`
-for the first page's small print and the sitemap.
+article"; the calculator's sums; ticks that stay; copying and WhatsApp; print; movement and less of it), `p38`
+(the line length, the quotes, the edges and the sizes above) and `p25` for the first page's small print and the
+sitemap.
 
 ## Ads and tracking
 

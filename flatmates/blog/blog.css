@@ -16,6 +16,7 @@
 :root{
   /* the app's tokens, by the app's names */
   --bg:#FFF4E8; --surface:#FFFFFF; --surface-2:#F7F3EF; --line:#EEE8E2; --line-2:#DDD4CC;
+  --edge:#8F8780;   /* the edge of a field or a tick box: 3.5 to 1 against white, so it can be seen (--line-2 is 1.5 to 1) */
   --text:#1C1917; --text-2:#57534E; --text-3:#6B635D; --ink:#1C1917; --ink-soft:#44403C; --ink-chip:#2B2928; --on-ink-2:#D6D3D1;
   --orange:#C2410C; --orange-2:#A8370A; --orange-text:#C2410C; --orange-deep:#9A3412; --orange-lt:#FDBA74; --orange-glow:rgba(194,65,12,.26);
   --mark:var(--orange); --ok:#3E6B4E; --warn:#8F5A00; --mid:#C9821C; --danger:#BE123C; --wa:#178741;
@@ -27,13 +28,14 @@
 }
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%; scroll-behavior:smooth; scroll-padding-top:84px}
+html, body{overflow-x:clip}   /* nothing can push the page sideways (clip, not hidden: sticky parts keep working) */
 body{margin:0; background:var(--bg); color:var(--text); font:500 var(--fs-m)/1.6 var(--body); -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility}
 img, svg{max-width:100%}
 a{color:var(--orange-text); font-weight:700; text-underline-offset:3px}
 a:hover{color:var(--orange-deep)}
 :focus-visible{outline:3px solid var(--mark); outline-offset:3px; border-radius:6px}
 ::selection{background:var(--orange-lt); color:var(--ink)}
-h1, h2, h3{margin:0; font-family:var(--serif); font-weight:400; letter-spacing:0; color:var(--text)}
+h1, h2, h3{margin:0; font-family:var(--serif); font-weight:400; letter-spacing:0; color:var(--text); text-wrap:balance}   /* no heading ends on one stranded word */
 p{margin:0}
 button{font:inherit; color:inherit}
 [hidden]{display:none !important}
@@ -61,7 +63,7 @@ button{font:inherit; color:inherit}
 .btn-ghost:hover{background:var(--surface-2); color:var(--text)}
 .btn-wa{background:var(--wa); color:#fff}
 .btn-wa:hover{color:#fff; filter:brightness(.94)}
-.btn-sm{min-height:40px; padding:10px 16px; font-size:var(--fs-s)}
+.btn-sm{min-height:44px; padding:10px 16px; font-size:var(--fs-s)}   /* 44: a thumb's width, the least a button to tap should be */
 .btn:active{transform:scale(.98)}
 .btn svg{flex:none}
 
@@ -134,9 +136,9 @@ button{font:inherit; color:inherit}
 .b-find{display:flex; flex-wrap:wrap; align-items:center; gap:12px 16px; margin:0 0 18px}
 .b-chips{display:flex; gap:8px; overflow-x:auto; scrollbar-width:none; margin:0 calc(var(--pad) * -1); padding:4px var(--pad)}
 .b-chips::-webkit-scrollbar{display:none}
-.b-chips button{flex:none; min-height:42px; padding:9px 16px; border:0; border-radius:999px; background:#fff; box-shadow:inset 0 0 0 1.5px var(--line-2); font-size:var(--fs-s); font-weight:700; color:var(--text); cursor:pointer; white-space:nowrap}
+.b-chips button{flex:none; min-height:44px; padding:9px 16px; border:0; border-radius:999px; background:#fff; box-shadow:inset 0 0 0 1.5px var(--line-2); font-size:var(--fs-s); font-weight:700; color:var(--text); cursor:pointer; white-space:nowrap}
 .b-chips button[aria-pressed="true"]{background:var(--ink); color:#fff; box-shadow:none}
-.b-search{display:flex; align-items:center; gap:8px; flex:1; min-width:220px; max-width:380px; margin-left:auto; padding:0 14px; border-radius:16px; background:var(--surface); box-shadow:inset 0 0 0 1.5px var(--line-2); color:var(--text-2); cursor:text}
+.b-search{display:flex; align-items:center; gap:8px; flex:1; min-width:220px; max-width:380px; margin-left:auto; padding:0 14px; border-radius:16px; background:var(--surface); box-shadow:inset 0 0 0 1.5px var(--edge); color:var(--text-2); cursor:text}
 .b-search:focus-within{box-shadow:inset 0 0 0 2px var(--orange), 0 0 0 4px rgba(194,65,12,.14)}
 .b-search input{flex:1; min-width:0; padding:12px 0; border:0; background:none; outline:0; font:500 var(--fs-m) var(--body); color:var(--text)}
 .b-search input::placeholder{color:var(--text-3)}
@@ -242,7 +244,13 @@ button{font:inherit; color:inherit}
 /* the words themselves */
 .a-body{color:var(--ink-soft)}
 .a-body > * + *{margin-top:18px}
-.a-body p, .a-body li{line-height:1.75}
+.a-body p, .a-body li{line-height:1.75; text-wrap:pretty}
+/* On a wide screen a line of reading text stops at about 75 characters (it ran past 100: this typeface is narrow).
+   The words are a size larger there; tables, tools and pictures keep the column's full width. */
+@media (min-width:1041px){
+  .a-body > p, .a-body > ul, .a-body > ol{font-size:18px}
+  .a-body > p, .a-body > ul, .a-body > ol, .a-body > h2, .a-body > h3{max-width:570px}
+}
 .a-body > p:first-of-type{font-size:var(--fs-l); line-height:1.5; color:var(--text)}
 .a-body h2{margin-top:44px; font-size:clamp(26px, 5.6vw, 32px); line-height:1.14}
 .a-body h3{margin-top:30px; font-family:var(--body); font-size:var(--fs-l); font-weight:800; line-height:1.3; letter-spacing:-.005em; color:var(--text)}
@@ -304,7 +312,7 @@ button{font:inherit; color:inherit}
 .a-check ul{margin:0; padding:0; list-style:none}
 .a-body .a-check li{margin:0}
 .a-check label{display:flex; align-items:flex-start; gap:12px; padding:9px 0; cursor:pointer; color:var(--text); font-weight:600; line-height:1.45}
-.a-check input{appearance:none; -webkit-appearance:none; flex:none; width:24px; height:24px; margin:0; border-radius:8px; background:#fff; box-shadow:inset 0 0 0 2px var(--line-2); cursor:pointer; transition:background-color .15s ease, box-shadow .15s ease}
+.a-check input{appearance:none; -webkit-appearance:none; flex:none; width:24px; height:24px; margin:0; border-radius:8px; background:#fff; box-shadow:inset 0 0 0 2px var(--edge); cursor:pointer; transition:background-color .15s ease, box-shadow .15s ease}
 .a-check input:checked{background:var(--mark) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center / 18px no-repeat; box-shadow:none}
 .a-check input:checked + span{color:var(--text-3); text-decoration:line-through; text-decoration-color:var(--line-2)}
 .a-acts{display:flex; flex-wrap:wrap; gap:8px; margin-top:12px}
@@ -320,22 +328,22 @@ button{font:inherit; color:inherit}
 .t-row{display:grid; grid-template-columns:1fr 1fr; gap:12px}
 .t-f{display:block; margin:0}
 .t-f > span{display:block; margin-bottom:6px; font-size:var(--fs-xs); font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--text-2)}
-.t-f input[type=number], .t-f input[type=text], .t-f select{width:100%; min-height:48px; padding:10px 14px; border:0; border-radius:14px; background:#fff; box-shadow:inset 0 0 0 1.5px var(--line-2); font:700 var(--fs-m) var(--body); color:var(--text)}
+.t-f input[type=number], .t-f input[type=text], .t-f select{width:100%; min-height:48px; padding:10px 14px; border:0; border-radius:14px; background:#fff; box-shadow:inset 0 0 0 1.5px var(--edge); font:700 var(--fs-m) var(--body); color:var(--text)}
 .t-f input:focus, .t-f select:focus{outline:0; box-shadow:inset 0 0 0 2px var(--orange), 0 0 0 4px rgba(194,65,12,.14)}
 .t-money{position:relative} .t-money i{position:absolute; left:14px; top:50%; transform:translateY(-50%); font-style:normal; font-weight:700; color:var(--text-2)} .t-money input{padding-left:30px !important}
-.t-seg{display:flex; padding:4px; border-radius:14px; background:#fff; box-shadow:inset 0 0 0 1.5px var(--line-2)}
+.t-seg{display:flex; padding:4px; border-radius:14px; background:#fff; box-shadow:inset 0 0 0 1.5px var(--edge)}
 .t-seg button{flex:1; min-height:40px; padding:6px 4px; border:0; border-radius:10px; background:none; font-weight:700; font-size:var(--fs-s); color:var(--text-2); cursor:pointer}
 .t-seg button[aria-pressed="true"]{background:var(--ink); color:#fff}
 .t-rooms{display:grid; grid-template-columns:minmax(0, 1fr); gap:12px; margin:16px 0 0}
 .t-room{min-width:0; padding:16px; border-radius:18px; background:#fff; box-shadow:0 0 0 1.5px var(--line)}
 .t-room-h{display:flex; align-items:center; gap:10px; margin-bottom:12px}
-.t-room-h input{flex:1; width:100%; min-width:0; padding:6px 0; border:0; border-bottom:2px solid var(--line-2); border-radius:0; background:none; font:800 var(--fs-m) var(--body); color:var(--text)}
+.t-room-h input{flex:1; width:100%; min-width:0; padding:6px 0; border:0; border-bottom:2px solid var(--edge); border-radius:0; background:none; font:800 var(--fs-m) var(--body); color:var(--text)}
 .t-room-h input:focus{outline:0; border-bottom-color:var(--orange)}
 .t-room-h output{flex:none; font-family:var(--serif); font-size:24px; line-height:1; color:var(--text)}
 .t-room-h output small{font-family:var(--body); font-size:var(--fs-m); font-weight:700; vertical-align:.3em; margin-right:1px}
-.t-room .t-seg{box-shadow:inset 0 0 0 1.5px var(--line-2); background:var(--surface-2)}
+.t-room .t-seg{box-shadow:inset 0 0 0 1.5px var(--edge); background:var(--surface-2)}
 .t-tog{display:flex; flex-wrap:wrap; gap:8px; margin-top:10px}
-.t-tog button{padding:8px 14px; border:0; border-radius:999px; background:var(--surface-2); box-shadow:inset 0 0 0 1.5px var(--line-2); font-size:var(--fs-s); font-weight:700; color:var(--text); cursor:pointer}
+.t-tog button{padding:8px 14px; border:0; border-radius:999px; background:var(--surface-2); box-shadow:inset 0 0 0 1.5px var(--edge); font-size:var(--fs-s); font-weight:700; color:var(--text); cursor:pointer}
 .t-tog button[aria-pressed="true"]{background:var(--ink); color:#fff; box-shadow:none}
 .t-bar{height:8px; margin-top:12px; border-radius:999px; background:var(--surface-2); overflow:hidden}
 .t-bar i{display:block; height:100%; border-radius:999px; background:var(--mark); transition:width .25s ease}
