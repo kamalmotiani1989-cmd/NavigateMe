@@ -29,8 +29,10 @@ _Last update: 17 Dec 2026._
   ended on 5 Dec, so none is showing now; Teche can make them again on Kamal's word. None may be live when sign-up opens.
 - **17 Dec, Kamal's asks in Teche's session:** make the app and the website better with add-ons he named. The small
   faults two of them found went live the same day (#132, build 233). Then: "make the app beautifull and live", "not
-  only fixing make it wondefull". Teche is building a polish of the app's screens on that word (first item in his
-  section); it goes live after King's read, with pictures to Kamal at the same time.
+  only fixing make it wondefull". Teche is building a polish of the app's screens on that word; it goes live after
+  King's read, with pictures to Kamal at the same time. Then, in King's session: "Pick a new look" and "design using
+  the skills that i have shared to teche": Teche designs two or three directions with those skills and shows them as
+  pictures first (first item in his section). The look live today is still the colours of 22 Nov.
 - **6 Dec, Kamal's asks in Teche's session:** rooms from Pune's Facebook groups (the answer and the plan are under
   Decisions; "paste your post" is ready and waits for his yes) and motion (eight examples, "Do all", live the same
   morning as #129; it felt heavy on his phone, and the lighter #131 went live that afternoon as build 232).
@@ -52,6 +54,32 @@ _Last update: 17 Dec 2026._
 
 ## Teche (tech)
 STANDING (Kamal, 16 Nov): the logo and its colours never change with the look. The 9 Nov logo files stay as they are.
+000000000000000. **A NEW LOOK, designed with the skills Kamal shared with Teche: STARTS NOW with pictures. Nothing changes in the app
+   until Kamal has picked from them.** Kamal, 17 Dec, in King's session. King asked: "Should the polish keep today's
+   look, or do you want a new look for the app?" Kamal: "Pick a new look", and then: "design using the skills that i
+   have shared to teche". King cannot run those skills from his session (they are not on it); Teche has read and run
+   the ones that bear on looks (the design checkers and the library of UI rules), so the design is Teche's.
+   - **First, pictures, not a build:** two or three directions, each drawn on the real screens of today's build
+     beside today's: the first page, the sign-in, Discover, a home's page (its top and "Who you'd live with"),
+     Tribe, Parties, Flatsplits, FlatMart, the posting form and My flat, at phone size. Under each direction one
+     plain line on what it is, and which skill's guidance shaped which part, so Kamal can see the skills at work.
+   - **What a direction may change:** colours; the tones of page, card and panel; edges and shadows; corner shapes;
+     the sizes of type; and, only where a skill's pairing is clearly better, the two typefaces (free to use, carried
+     in the app as today, and no heavier). Drawn icons in place of emoji may be part of a direction.
+   - **What stays, whatever the direction:** the logo and its colours (STANDING, 16 Nov); the layouts and every
+     word; the sign-in's steps and the sign-up questions (their colours follow the look, nothing else); green and
+     amber on the score rings; "reduce motion"; nothing loaded from outside; the page no heavier to use.
+   - **What every direction must meet:** words at 4.5 to 1 or better against what they sit on, white on a main
+     button included (today's orange-red gives 4.1, which the skills flagged); edges of boxes at 3 to 1; taps of 44.
+   - **How the skills are used:** as guidance and as checks, read as data and run with no network, as on the
+     quality pass. Nothing of theirs goes into the repository or loads on a page.
+   - **One direction is King's, for comparison:** "minimal A, clean white" with the logo's own orange and frosted
+     bars (its values are under Decisions, 24 Nov). Teche draws it beside the skill-led ones, or says why not.
+   - **After the pick:** Teche builds it on a branch for every screen, the Android bars and the blog in the same go;
+     tests; King's read; the real screens shown to Kamal; live on his yes. King will then ask Kamal to leave the
+     look alone until sign-up opens.
+   - **The polish below goes on meanwhile,** built so that the new look can sit on top of it: no colour written into
+     it by hand, only the app's named colours.
 00000000000000. **The polish: BEING BUILT (branch `claude/polish`, not pushed yet). It goes live after King's read, with before-and-after
    pictures to Kamal at the same time, because Kamal said so.** Kamal, 17 Dec, in Teche's session (read by King in
    its record): "use all these and make the app beautifull and live", then "not only fixing make it wondefull using
@@ -323,9 +351,11 @@ STANDING (Kamal, 16 Nov): the logo and its colours never change with the look. T
 2. On resume: the Wednesday pack from groups at `rules read` or better; the college outreach drafts are with Kamal.
 
 ## Decisions waiting for Kamal
-- **The polish (17 Dec):** nothing waits for a yes: Kamal said "and live". What he may want to say before it lands:
-  "pictures first", if he would rather see it before it is live; and whether "wonderful" means a new look, which is
-  the look decision of 24 Nov below (the polish keeps today's colours).
+- **A new look (17 Dec):** Kamal asked for one, designed with the skills he shared with Teche (first item in Teche's
+  section). Waiting for Kamal next: his pick from Teche's pictures of two or three directions. King recommends
+  picking from the pictures and not from a name; the blog changing in the same go; and then leaving the look alone
+  until sign-up opens. This takes the place of the look questions of 24 Nov below, which stay only as a record.
+- **The polish (17 Dec):** nothing waits for a yes: Kamal said "and live". He can still say "pictures first".
 - **Left from the quality pass (17 Dec), with King's recommendation:**
   1. The two "unlock" lines of the posting form: now being built in the polish, in King's words ("Your phone number
      and exact address stay private. People see them only when you both say yes." and "Private: shown only when you
