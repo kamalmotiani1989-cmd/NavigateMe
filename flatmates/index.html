@@ -3091,10 +3091,9 @@ m-num{display:inline-block; white-space:nowrap; text-decoration:inherit}
 @keyframes mPin{from{translate:0 -180px; opacity:0} 60%{opacity:1}}
 @keyframes mPulse{from{opacity:.8; transform:scale(1)} to{opacity:0; transform:scale(1.9)}}
 @keyframes mCard{from{opacity:0; transform:translateY(-14px)}}
-/* Small faults found by a design checker (Hallmark's, run over the app on 17 Dec at Kamal's ask to use it). Figures
-   that sit in a row keep one width each, so a price or a count does not shift as it changes. "Your household" is
-   now the second-level heading it should be (it follows the page's first), and keeps the look it had. */
-.fs-sum-stats .stat b, .giftbox .num, .plan-price > b, .stats.six .stat b{font-variant-numeric:tabular-nums}
+/* A small fault found by a design checker (Hallmark's, run over the app on 17 Dec at Kamal's ask to use it):
+   "Your household" is now the second-level heading it should be (it follows the page's first), and keeps the look
+   it had. */
 .panel h2.section-h{font-size:var(--fs-xs); margin-bottom:10px}
 </style>
 </head>

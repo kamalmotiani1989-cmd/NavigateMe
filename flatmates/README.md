@@ -1332,12 +1332,16 @@ Both tools were read before they were run, were run on this machine only, and ad
 theirs is in the repository and nothing of theirs loads on any page.
 
 **What the checker found and what was done.** It reads the page as written and, for the website, as drawn.
-- **Fixed in the app** (nothing changes for someone looking at a phone): nine drawings that are only decoration are
-  now hidden from screen readers; "Your household" on the posting form is a heading of the right level and looks as
-  it did; a switched-off box or button shows the "not allowed" pointer on a computer as well as going faint; the
-  picture at the top of a home is sized by the part of the screen you can see in a phone's browser, not counting
-  what the address bar covers; and the figures that change in place (the Flatsplits totals, the gift box's number,
-  plan prices, the six counts on an owner's own listing) keep every digit the same width, so they don't shift.
+- **Fixed in the app** (the Android app looks exactly as it did): nine drawings that are only decoration are now
+  hidden from screen readers; "Your household" on the posting form is a heading of the right level and looks as it
+  did; a switched-off box or button shows the "not allowed" pointer on a computer as well as going faint; and on
+  the website in a phone's browser the picture at the top of a home is sized by the part of the screen you can
+  see, so it is a little shorter while the address bar shows.
+- **Asked for, and not possible today: figures of one width.** The checker wants numbers that change in place to
+  keep every digit the same width. Neither of our two typefaces, as we carry them, has such digits: measured in the
+  app at 26px, Urbanist's "1111" is 34px wide and its "0000" 61px, the serif's 36px and 52px, with or without
+  `font-variant-numeric:tabular-nums` (King's measurement, then mine). The rule is already written in sixteen
+  places and changes nothing in any of them; none was added.
 - **Fixed in the blog:** see "Blog", "Made easier to read".
 - **Not followed, on purpose.** Most of what it flags is the look Kamal chose, not a fault: pure white (the look
   of 22 Nov), the small capital labels and the one key word in a headline, the stamp, our spacing. It also asks for

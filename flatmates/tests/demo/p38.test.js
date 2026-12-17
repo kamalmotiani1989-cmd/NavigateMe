@@ -46,10 +46,6 @@ const ratioJs = `(a, c) => { const lum = s => { const v = (s.match(/[\\d.]+/g) |
       document.body.appendChild(host); const cs = getComputedStyle(e), o = { cursor: cs.cursor, opacity: cs.opacity }; host.remove(); return o; };
     return { cost: probe({ host: 'exp-row' }, 'input', { type: 'number' }), undo: probe({ host: 'av-hist' }, 'button', {}), tab: probe({ host: 'av-tabs' }, 'button', {}) }; });
   ok(['cost', 'undo', 'tab'].every(k => off[k].cursor === 'not-allowed' && +off[k].opacity < 1), 'a control that is switched off says so in more than its fade (a monthly cost, Undo in the avatar studio, a studio tab): ' + JSON.stringify(off));
-  const nums = await p.evaluate(() => ['.fs-sum-stats .stat b', '.giftbox .num', '.plan-price > b', '.stats.six .stat b'].map(sel => { const parts = sel.split(/\s*>\s*|\s+/), root = document.createElement('div'); let at = root;
-      parts.forEach((part, i) => { const m = /^([a-z]+)?((?:\.[\w-]+)*)$/.exec(part), e = document.createElement(m[1] || 'div'); e.className = m[2].split('.').filter(Boolean).join(' '); at.appendChild(e); at = e; });
-      document.body.appendChild(root); const v = getComputedStyle(at).fontVariantNumeric; root.remove(); return v; }));
-  ok(nums.every(v => /tabular-nums/.test(v)), 'figures that sit in a row (a pass\'s price, the gift\'s count, the counts on My flat and in a group) keep one width each, so they do not shift as they change: ' + nums.join(' | '));
   await ctx.close();
 
   // ------------------------------------------------------------ 3. the blog: an article on a computer and on a phone
