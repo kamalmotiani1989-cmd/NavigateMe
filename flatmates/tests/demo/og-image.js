@@ -3,8 +3,9 @@
 //   cd flatmates && python3 -m http.server 8765 &      (any copy of the page will do)
 //   node tests/demo/og-image.js [http://localhost:8765/]
 // It is drawn from the page's own parts (logo, colours, font, cartoon people, match ring), so it follows the look.
-// The look of 22 Nov 2026: charcoal inside a thin frame of the orange-red, white serif words, the key word in light
-// orange with the hand-drawn line under it (the deep warm brown and the logo's orange until then).
+// The look of 19 Dec 2026: near-black with soft grey glows inside a thin frame of the logo's orange, white serif
+// words, the key word in light orange with the hand-drawn line under it (charcoal inside a frame of the orange-red
+// from 22 Nov; a deep warm brown before that).
 // Everything that matters sits in the middle 630 px, because some apps crop the picture to a square.
 // WhatsApp shows a link's picture reliably only when the file is small (p25 holds it under 300 KB). The soft glows
 // make a large file, so the picture is reduced to 256 colours at the end (python3 with Pillow; the logo's orange
@@ -47,7 +48,7 @@ const url = process.argv[2] || 'http://localhost:8765/', out = path.join(__dirna
   await p.screenshot({ path: out, clip:{ x:0, y:0, width:1200, height:630 } });
   await b.close();
   try{ execFileSync('python3', ['-c', 'import sys\nfrom PIL import Image\nim = Image.open(sys.argv[1]).convert("RGB")\nq = im.quantize(colors=256, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE)\n'
-    // the logo keeps its own orange, which is no longer the frame's: the palette entry its tile fell into is set back to it
+    // the logo keeps its own orange exactly, whatever the frame's is: the palette entry its tile fell into is set back to it
     + 'i = q.getpixel((447, 97)); pal = q.getpalette(); pal[i * 3:i * 3 + 3] = list(im.getpixel((447, 97))); q.putpalette(pal)\nq.save(sys.argv[1], optimize=True)', out]); }
   catch(e){ console.log('not reduced to 256 colours (python3 with Pillow is needed for that):', String(e.message).split('\n')[0]); }
   const kb = Math.round(fs.statSync(out).size / 1024); console.log('wrote', out, kb + ' KB' + (kb >= 300 ? ' (too big: p25 wants it under 300 KB)' : ''));

@@ -1,6 +1,7 @@
-/* FindMeFlatMate · the blog (website only). The look is the app's (README, "Look and feel", 17 Nov 2026): a cream page,
-   white cards, the logo's orange for the main buttons, the small labels and one key word in a headline, near-black
-   text, one dark sheet with light-orange accents, big serif headings. Sizes are the app's four (12.5, 14, 16, 21) and
+/* FindMeFlatMate · the blog (website only). The look is the app's (README, "Look and feel", 19 Dec 2026): a white page,
+   white cards told from it by a hairline and a light shadow, one soft grey for the quiet panels, the logo's orange
+   for the main buttons, the small labels and one key word in a headline, near-black text, one dark sheet with
+   light-orange accents, big serif headings. Sizes are the app's four (12.5, 14, 16, 21) and
    the serif for anything bigger. No colour here that the app doesn't have. The typefaces travel with the site
    (vendor/fonts), so nothing waits on another site. This file is copied to flatmates/blog/ by build.js: edit it
    here, not there. */
@@ -15,12 +16,13 @@
 
 :root{
   /* the app's tokens, by the app's names */
-  --bg:#FFF4E8; --surface:#FFFFFF; --surface-2:#F7F3EF; --line:#EEE8E2; --line-2:#DDD4CC;
-  --edge:#8F8780;   /* the edge of a field or a tick box: 3.5 to 1 against white, so it can be seen (--line-2 is 1.5 to 1) */
-  --text:#1C1917; --text-2:#57534E; --text-3:#6B635D; --ink:#1C1917; --ink-soft:#44403C; --ink-chip:#2B2928; --on-ink-2:#D6D3D1;
-  --orange:#C2410C; --orange-2:#A8370A; --orange-text:#C2410C; --orange-deep:#9A3412; --orange-lt:#FDBA74; --orange-glow:rgba(194,65,12,.26);
+  --bg:#FFFFFF; --surface:#FFFFFF; --surface-2:#F5F5F4; --line:#E7E5E4; --line-2:#DEDCD9;
+  --edge:#8A8581;   /* the edge of a field or a tick box: 3.6 to 1 against white, 3.3 on the soft grey, so it can be seen (--line-2 is 1.4 to 1) */
+  --text:#1C1917; --text-2:#57534E; --text-3:#57534E; --ink:#1C1917; --ink-soft:#44403C; --ink-chip:#292524; --on-ink-2:#D6D3D1;
+  --orange:#C2410C; --orange-2:#A6370A; --orange-text:#B23B0B; --orange-deep:#8F2F08; --orange-lt:#FDBA74; --orange-glow:rgba(194,65,12,.18);
   --mark:var(--orange); --ok:#3E6B4E; --warn:#8F5A00; --mid:#C9821C; --danger:#BE123C; --wa:#178741;
-  --card-shadow:0 10px 28px rgba(60,30,10,.12); --card-shadow-hi:0 2px 4px rgba(60,30,10,.06), 0 18px 38px rgba(60,30,10,.18);
+  /* a card on the white page: a hairline and a light shadow */
+  --card-shadow:0 0 0 1px var(--line), 0 3px 12px rgba(28,25,23,.05); --card-shadow-hi:0 0 0 1px var(--line), 0 1px 3px rgba(28,25,23,.04), 0 10px 24px rgba(28,25,23,.08);
   --r-card:28px; --fs-xs:12.5px; --fs-s:14px; --fs-m:16px; --fs-l:21px;
   --serif:"DM Serif Display", Georgia, "Times New Roman", serif;
   --body:"Urbanist", system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -68,9 +70,9 @@ button{font:inherit; color:inherit}
 .btn svg{flex:none}
 
 /* ------------------------------------------------------------------ the top bar */
-.b-top{position:sticky; top:0; z-index:40; background:rgba(255,244,232,.96); transition:box-shadow .2s ease}
-@supports (backdrop-filter:blur(8px)){ .b-top{background:rgba(255,244,232,.86); backdrop-filter:saturate(1.2) blur(12px)} }
-.b-top.scrolled{box-shadow:0 1px 0 var(--line), 0 8px 22px rgba(60,30,10,.06)}
+.b-top{position:sticky; top:0; z-index:40; background:rgba(255,255,255,.96); transition:box-shadow .2s ease}
+@supports (backdrop-filter:blur(8px)){ .b-top{background:rgba(255,255,255,.86); backdrop-filter:saturate(1.2) blur(12px)} }
+.b-top.scrolled{box-shadow:0 1px 0 var(--line), 0 8px 22px rgba(28,25,23,.04)}
 .b-top .wrap{display:flex; align-items:center; justify-content:space-between; gap:12px; min-height:68px}
 .logo{display:inline-flex; align-items:center; gap:10px; text-decoration:none; color:var(--ink)}
 .logo .fm-mark{display:block; width:42px; height:42px}
@@ -165,14 +167,14 @@ button{font:inherit; color:inherit}
 .cv{position:relative; display:flex; align-items:center; justify-content:center; overflow:hidden; background:var(--surface-2); isolation:isolate}
 .cv::before{content:""; position:absolute; inset:0; z-index:-1; background:radial-gradient(60% 70% at 50% 108%, var(--bg) 0, transparent 70%)}
 .cv-row{display:flex; align-items:center; justify-content:center}
-.cv-av{display:block; flex:none; width:var(--av, 84px); height:var(--av, 84px); border-radius:50%; overflow:hidden; background:var(--surface); box-shadow:0 0 0 5px var(--surface), 0 12px 26px rgba(60,40,30,.16)}
+.cv-av{display:block; flex:none; width:var(--av, 84px); height:var(--av, 84px); border-radius:50%; overflow:hidden; background:var(--surface); box-shadow:0 0 0 5px var(--surface), 0 12px 26px rgba(28,25,23,.12)}
 .cv-av svg{display:block; width:100%; height:100%}
 .cv-av + .cv-av{margin-left:calc(var(--av, 84px) * -.15)}
 .cv-disc{position:relative; z-index:1; flex:none; display:grid; place-items:center; width:calc(var(--av, 84px) * .92); height:calc(var(--av, 84px) * .92); margin:0 calc(var(--av, 84px) * -.15); border-radius:50%; background:var(--ink); color:#fff;
-  box-shadow:0 0 0 5px var(--surface), 0 12px 26px rgba(60,40,30,.2)}
+  box-shadow:0 0 0 5px var(--surface), 0 12px 26px rgba(28,25,23,.14)}
 .cv-disc svg{width:54%; height:54%}
 .cv-disc .a{stroke:var(--orange-lt)} .cv-disc .af{fill:var(--orange-lt)}
-.cv-chip{position:absolute; z-index:2; padding:6px 12px; border-radius:999px; background:var(--surface); box-shadow:0 6px 16px rgba(60,40,30,.12); font-style:normal; font-size:var(--fs-xs); font-weight:700; color:var(--text); white-space:nowrap}
+.cv-chip{position:absolute; z-index:2; padding:6px 12px; border-radius:999px; background:var(--surface); box-shadow:0 6px 16px rgba(28,25,23,.09); font-style:normal; font-size:var(--fs-xs); font-weight:700; color:var(--text); white-space:nowrap}
 .cv-chip.c1{left:6%; top:9%; transform:rotate(-4deg)} .cv-chip.c2{right:6%; top:12%; transform:rotate(3deg)} .cv-chip.c3{left:50%; bottom:8%; transform:translateX(-50%) rotate(-1.5deg)}
 .cv-chip.dk{background:var(--ink); color:#fff} .cv-chip.dk b{color:var(--orange-lt)}
 .b-card .cv{--av:76px} .b-feat .cv{--av:104px} .a-cover{--av:108px}
@@ -224,7 +226,7 @@ button{font:inherit; color:inherit}
 .a-toc a:hover{color:var(--text)}
 .a-toc a.on{border-left-color:var(--mark); color:var(--text); font-weight:800}
 .a-toc .a-share{margin-top:18px}
-.a-tocm{display:none; margin:0 0 22px; border-radius:18px; background:var(--bg)}
+.a-tocm{display:none; margin:0 0 22px; border-radius:18px; background:var(--surface-2)}
 .a-tocm summary{display:flex; align-items:center; justify-content:space-between; gap:10px; padding:14px 16px; font-weight:800; cursor:pointer; list-style:none}
 .a-tocm summary::-webkit-details-marker{display:none}
 .a-tocm summary::after{content:""; width:9px; height:9px; margin-right:4px; border-right:2.5px solid var(--text); border-bottom:2.5px solid var(--text); transform:rotate(45deg); transition:transform .2s ease}
@@ -235,7 +237,7 @@ button{font:inherit; color:inherit}
 @media (max-width:1040px){ .a-toc{display:none} .a-tocm{display:block} }
 
 /* the short version: what to take away, for anyone in a hurry */
-.a-short{margin:0 0 26px; padding:20px 22px; border-radius:20px; background:var(--bg)}
+.a-short{margin:0 0 26px; padding:20px 22px; border-radius:20px; background:var(--surface-2)}
 .a-short h2{margin:0 0 10px; font-family:var(--body); font-size:var(--fs-xs); font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--orange-text)}
 .a-short ul{margin:0; padding:0; list-style:none}
 .a-short li{position:relative; margin:0; padding:5px 0 5px 30px; font-weight:600; color:var(--text)}
@@ -265,7 +267,7 @@ button{font:inherit; color:inherit}
 /* a line worth remembering */
 .a-quote{margin:34px 0; padding:4px 0 4px 22px; border-left:4px solid var(--orange); font-family:var(--serif); font-size:clamp(24px, 5.4vw, 30px); line-height:1.22; color:var(--text)}
 /* good to know, and watch out */
-.a-note{display:grid; grid-template-columns:auto 1fr; gap:4px 14px; padding:18px 20px; border-radius:20px; background:var(--bg); color:var(--ink-soft)}
+.a-note{display:grid; grid-template-columns:auto 1fr; gap:4px 14px; padding:18px 20px; border-radius:20px; background:var(--surface-2); color:var(--ink-soft)}
 .a-note .ic{grid-row:span 2; display:grid; place-items:center; width:36px; height:36px; border-radius:50%; background:var(--ink); color:#fff}
 .a-note b.t{align-self:center; font-weight:800; color:var(--text)}
 .a-note > div{grid-column:2} .a-note > div > * + *{margin-top:10px}
@@ -282,13 +284,13 @@ button{font:inherit; color:inherit}
 .a-table table{width:100%; border-collapse:collapse; font-size:var(--fs-s); line-height:1.5}
 .a-table th, .a-table td{padding:12px 14px; text-align:left; vertical-align:top; border-bottom:1.5px solid var(--line)}
 .a-table tr:last-child td{border-bottom:0}
-.a-table thead th{background:var(--bg); font-size:var(--fs-xs); font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--text-2)}
+.a-table thead th{background:var(--surface-2); font-size:var(--fs-xs); font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--text-2)}
 .a-table td:first-child{font-weight:800; color:var(--text)}
 @media (max-width:640px){
   .a-table{box-shadow:none; border-radius:0; overflow:visible}
   .a-table thead{display:none}
   .a-table table, .a-table tbody, .a-table tr, .a-table td{display:block; width:100%}
-  .a-table tr{margin:0 0 12px; padding:6px 16px 10px; border-radius:18px; background:var(--bg)}
+  .a-table tr{margin:0 0 12px; padding:6px 16px 10px; border-radius:18px; background:var(--surface-2)}
   .a-table td{padding:8px 0; border-bottom:1.5px solid var(--line-2)}
   .a-table tr td:last-child{border-bottom:0}
   .a-table td:first-child{font-size:var(--fs-m)}
@@ -296,13 +298,13 @@ button{font:inherit; color:inherit}
 }
 /* say this, not that */
 .a-say{display:grid; grid-template-columns:1fr 1fr; gap:12px}
-.a-say > div{padding:16px 18px; border-radius:18px; background:var(--bg)}
+.a-say > div{padding:16px 18px; border-radius:18px; background:var(--surface-2)}
 .a-say .lab{margin-bottom:6px; color:var(--text-3)} .a-say .yes .lab{color:var(--ok)}
 .a-say .yes{box-shadow:inset 0 0 0 2px var(--ok)}
 .a-say p{font-weight:600; color:var(--text)}
 @media (max-width:640px){ .a-say{grid-template-columns:1fr} }
 /* a list you tick off: kept on this phone */
-.a-check{padding:20px 22px 18px; border-radius:20px; background:var(--bg)}
+.a-check{padding:20px 22px 18px; border-radius:20px; background:var(--surface-2)}
 .a-check-h{display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px 14px; margin-bottom:6px}
 .a-check-h b{font-size:var(--fs-l); font-weight:800; line-height:1.25; color:var(--text)}
 .a-check-n{font-size:var(--fs-s); font-weight:700; color:var(--text-2)}
@@ -317,12 +319,12 @@ button{font:inherit; color:inherit}
 .a-check input:checked + span{color:var(--text-3); text-decoration:line-through; text-decoration-color:var(--line-2)}
 .a-acts{display:flex; flex-wrap:wrap; gap:8px; margin-top:12px}
 /* words to copy: a message, a set of house rules */
-.a-copy{padding:18px 20px; border-radius:20px; background:var(--bg)}
+.a-copy{padding:18px 20px; border-radius:20px; background:var(--surface-2)}
 .a-copy-h{display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px 14px; margin-bottom:10px}
 .a-copy-h b{font-weight:800; color:var(--text)}
 .a-copy pre{margin:0; padding:16px 18px; border-radius:14px; background:#fff; box-shadow:inset 0 0 0 1.5px var(--line); font:500 var(--fs-s)/1.65 var(--body); color:var(--text); white-space:pre-wrap; overflow-wrap:anywhere}
 /* the rent split calculator */
-.a-tool{padding:22px; border-radius:22px; background:var(--bg); color:var(--text)}
+.a-tool{padding:22px; border-radius:22px; background:var(--surface-2); color:var(--text)}
 .a-tool h3{margin:0 0 4px; font-family:var(--serif); font-weight:400; font-size:24px; line-height:1.15; letter-spacing:0}
 .a-tool > p.h{margin:0 0 16px; font-size:var(--fs-s); color:var(--text-2)}
 .t-row{display:grid; grid-template-columns:1fr 1fr; gap:12px}

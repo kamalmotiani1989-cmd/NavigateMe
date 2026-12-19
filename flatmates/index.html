@@ -3149,6 +3149,60 @@ h2.count{font-family:var(--body); font-weight:700 !important; letter-spacing:.08
 .mini .nophoto .np-ic svg, .cmp .nophoto .np-ic svg{width:22px; height:22px}
 @media (max-width:640px){ #dlgListing .hero-pic .nophoto .np-ic{background:rgba(255,255,255,.14); box-shadow:none} }
 /* ===== end of the visible pass ===== */
+/* =====================================================================================================
+   The look of 19 Dec 2026: clean white. Kamal, of three directions drawn over the real screens: "Portrait and
+   look 3". A fourth layer at the end of the stylesheet, colour only: the layouts, the words, both fonts, the type
+   sizes, the steps of the login, the questions and the logo are as they were.
+   - white (--bg) is the page and the cards; a hairline (--hair) and a light shadow tell a card from the page;
+   - one soft grey (--surface-2, --cream) is the band at the top of each screen and every quiet panel, a shade
+     deeper at a band's foot. Every pastel of 22 Nov is that grey now (the --p-... tokens keep their names);
+   - near-black (--ink, the wordmark's own) is for words, what is picked and the dark sheets;
+   - the logo's own orange (--orange) is on the main buttons, badges, what is on and the key word of a headline:
+     one orange on the screen again, and white words on a button read at 5.2 to 1 (4.1 on the orange-red);
+   - words you tap that are not buttons are dark, not blue;
+   - a box you type in has an edge at 3 to 1 or better (--edge); Discover's search bar is white with that edge.
+   Green, amber and crimson keep their meanings; the score rings, the charts and the drawn people and rooms keep
+   their colours.
+   ===================================================================================================== */
+:root{
+  --bg:#FFFFFF; --app-bg:var(--bg); --wash:#FFFFFF; --surface:#FFFFFF; --card:var(--surface);
+  --surface-2:#F5F5F4; --line:#E7E5E4; --line-2:#DEDCD9; --hair:#E7E5E4; --cream:#F5F5F4;
+  --text:#1C1917; --ink:#1C1917; --ink-2:#0C0A09; --ink-soft:#44403C; --text-2:#57534E; --text-3:#57534E;
+  --brand:#1C1917; --brand-2:#0C0A09; --accent:#1C1917; --on-ink-2:#D6D3D1; --ink-chip:#292524;
+  --orange:#C2410C; --orange-2:#A6370A; --orange-text:#B23B0B; --orange-deep:#8F2F08; --orange-40:var(--orange-text);
+  --orange-soft:#EEEDEB; --accent-soft:#EEEDEB; --brand-soft:#EEEDEB; --orange-tint:#EEEDEB; --hi:#EEEDEB;
+  --orange-line:#DEDCD9; --orange-pale:#F2935C; --orange-glow:rgba(194,65,12,.18); --orange-lt:#FDBA74;
+  --mark:var(--orange); --dot:#C2410C; --coral:#C2410C; --olive:#C2410C; --red-51:#C2410C; --teal:var(--orange-text);
+  /* the band and the tiles that were pastels: one soft grey, from its top (-a) to its foot (-b) */
+  --p-blue-a:#F5F5F4; --p-blue-b:#EFEEEC; --p-mint-a:#F5F5F4; --p-mint-b:#EFEEEC; --p-apricot-a:#F5F5F4; --p-apricot-b:#EFEEEC;
+  --p-pink-a:#F5F5F4; --p-pink-b:#EFEEEC; --p-yellow-a:#F5F5F4; --p-yellow-b:#EFEEEC;
+  --on-band:#1C1917; --on-band-2:#57534E; --unlit:#F5F5F4;
+  --search:#FFFFFF; --search-line:#8A8581; --link:#1C1917;
+  --edge:#8A8581;   /* the edge of a box you type in or choose from: 3.6 to 1 on white, 3.3 to 1 on the soft grey */
+  --teal-97:#F5F5F4; --teal-96:#F5F5F4; --teal-94:#F5F5F4; --teal-95:#EEEDEB; --teal-91:#EEEDEB; --teal-89:#EEEDEB; --teal-83:#DEDCD9;
+  --teal-69:#F2935C; --teal-84:#F2935C; --blue-98:#F5F5F4; --blue-93:#E7E5E4;
+  --grey-96:#F5F5F4; --grey-97:#F5F5F4; --grey-63:#8A8581; --purple-97:#EEEDEB; --purple-89:#DEDCD9; --pink-35:#8F2F08;
+  --orange-94:#EEEDEB; --orange-95b:#EEEDEB; --orange-95c:#EEEDEB; --orange-95d:#EEEDEB;
+  /* a card on the white page: a hairline, then a light shadow (the shadow alone is too faint to hold a white card on white) */
+  --shadow:0 10px 28px rgba(28,25,23,.07); --card-shadow:0 0 0 1px var(--hair), 0 3px 12px rgba(28,25,23,.05); --card-shadow-hi:0 0 0 1px var(--hair), 0 1px 3px rgba(28,25,23,.04), 0 10px 24px rgba(28,25,23,.08);
+  --dark-card:linear-gradient(#1C1917, #1C1917); --brown:#1C1917;
+  --dark-hero:radial-gradient(62% 56% at 14% 18%, #44403C 0, transparent 72%), radial-gradient(58% 60% at 92% 30%, #292524 0, transparent 72%), radial-gradient(80% 62% at 55% 108%, #57534E 0, transparent 70%);
+}
+/* the boxes of the sign-in card and of the questions take the look's edge like every other box (colour only: their
+   sizes, places and words are as they were). Written so that it weighs what the rule it replaces weighed: the ring
+   round the box you are typing in, restated after it, still wins, and so does every rule for one particular box. */
+:where(#view-welcome, #view-onboard) :is(input[type=text], input[type=tel], input[type=number], select, textarea){box-shadow:inset 0 0 0 1.5px var(--edge)}
+input:focus, select:focus, textarea:focus{box-shadow:inset 0 0 0 2px var(--orange), 0 0 0 4px rgba(194,65,12,.14)}
+.ph-in{box-shadow:inset 0 0 0 1.5px var(--edge)}
+/* words you tap that are not buttons were blue; near-black, they are underlined, so they still look like something
+   to tap (History, Export, Members, Report or block, Not now). The sign-in screen and the questions keep theirs as
+   they were. */
+.linkbtn:not(:where(#view-welcome, #view-onboard) *), a:not([class]):not(:where(#view-welcome, #view-onboard, .extras) *){text-decoration:underline; text-underline-offset:3px}   /* My flat's two tiles are not words in a line */
+/* the top bar once you have scrolled: the white page with a hairline under it. No blur: counted on Discover, a
+   frosted top bar cost about a sixth more work to scroll than a plain one, and build 231 felt heavy on a phone. The
+   bottom bar keeps the frost it has had since 15 Nov. */
+.app-head.scrolled{background:rgba(255,255,255,.96); box-shadow:0 1px 0 var(--hair)}
+/* ===== end of the look of 19 Dec 2026 ===== */
 </style>
 </head>
 <body>
@@ -5690,7 +5744,7 @@ function makeLiveApi(sb){
           key: order.key_id, order_id: order.order_id, amount: order.amount, currency: "INR",
           name: "FindMeFlatMate", description: order.plan + " (incl. 18% GST)",
           prefill: { contact: "+91" + (state.user?.phone || ""), name: state.user?.name || "" },
-          theme: { color: "#E2461B" },
+          theme: { color: "#C2410C" },
           handler: resolve,
           modal: { ondismiss: () => reject(new Error("cancelled")) }
         });
@@ -6774,8 +6828,9 @@ function toggleSaved(id){
 function picHtml(l){ const ph = photosOf(l); return ph.length ? `<img src="${esc(ph[0])}" alt="" loading="lazy">` : noPhoto(l); }
 // A real home without photos says so, instead of a drawn room that can pass for a real one. Sample homes keep their
 // drawn room (they carry a "Sample" label on the card and the home's page), so Discover doesn't look empty.
-// 17 Dec: the tile is one of the app's five pastels (the same home always gets the same one) and the camera gave way
+// 17 Dec: the tile was one of the app's five pastels (the same home always got the same one) and the camera gave way
 // to a line drawing of what is on offer: a bed for a room, a house for a whole flat, people for a flatmate wanted.
+// 19 Dec: the five are one soft grey in the clean-white look; a tile still carries its number (data-tint).
 const NP_ICON = { flat:"home", flatmate:"users" };
 const npTint = id => { let h = 0; for(const c of String(id == null ? "" : id)) h = (h * 31 + c.charCodeAt(0)) | 0; return Math.abs(h) % 5; };
 const noPhoto = l => l && isSample(l) ? roomArt(l.id, l.kind) : `<div class="art nophoto" data-tint="${npTint(l && l.id)}" role="img" aria-label="No photos yet"><i class="np-ic">${ic(NP_ICON[l && l.kind] || "bed", 30, 1.8)}</i><span>No photos yet</span></div>`;
@@ -9734,6 +9789,18 @@ setInterval(() => { if(!state.user || document.hidden || $("dlgMsg").open) retur
   const lum = hex => [1, 3, 5].reduce((t, i, n) => t + parseInt(hex.slice(i, i + 2), 16) * [.299, .587, .114][n], 0);
   // a line drawn on a colour: darker on a light colour, lighter on a dark one
   const line = hex => lum(hex) < 40 ? "#4A4744" : lum(hex) < 70 ? shade(hex, 1.9) : shade(hex, .8);
+  // ---- the portrait manner (Kamal, 19 Dec 2026, with a picture of polished head-and-shoulders portraits: "use these
+  // type of avtaars"). Every shape is still ours and still drawn here: a face with a jaw, lit from the upper left;
+  // eyes with whites, an iris and an upper lid; a nose and lips; hair and cloth that catch the light; shoulders wide
+  // enough to carry the head. Light is a handful of gradients a person (no masks, no filters): cheap to draw.
+  const mix = (a, b, t) => "#" + [1, 3, 5].map(i => Math.round(parseInt(a.slice(i, i + 2), 16) * (1 - t) + parseInt(b.slice(i, i + 2), 16) * t).toString(16).padStart(2, "0")).join("");
+  const FACE = "M82 106 C82 80 99 68 120 68 C141 68 158 80 158 106 C158 128 147 149 129 155 Q120 158 111 155 C93 149 82 128 82 106 Z";
+  const IRIS = "#4A2F1E";   // one dark brown for everyone: eye colour is not a choice, and nothing is guessed
+  const ramp = (id, hex, a, b) => `<linearGradient id="${id}" x1="0" y1="0" x2=".3" y2="1"><stop offset="0" stop-color="${shade(hex, a)}"/><stop offset=".5" stop-color="${hex}"/><stop offset="1" stop-color="${shade(hex, b)}"/></linearGradient>`;
+  const fall = (id, hex, a, b) => `<linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${shade(hex, a)}"/><stop offset="1" stop-color="${shade(hex, b)}"/></linearGradient>`;
+  let seq = 0;   // a person drawn without a key of their own still gets gradients of their own
+  // every fill of one flat colour in a piece of drawing becomes that colour's gradient
+  const lit = (str, hex, id) => hex && str ? str.split(`fill="${hex}"`).join(`fill="url(#${id})"`) : str || "";
 
   // ---- the rhythm: the background scene ----
   const SCENES = {
@@ -9769,12 +9836,14 @@ setInterval(() => { if(!state.user || document.hidden || $("dlgMsg").open) retur
              front: c => `<path d="M82 100 C82 74 100 62 120 62 C140 62 158 74 158 100 C150 86 136 80 120 80 C104 80 90 86 82 100 Z" fill="${c}"/>` },
     pixie: { back: c => "", front: c => `<path d="M78 108 C74 66 104 50 126 52 C152 54 168 76 162 110 C158 98 154 90 150 86 C132 92 108 96 90 84 C84 92 82 100 78 108 Z" fill="${c}"/>
               <path d="M90 84 C100 70 122 62 144 66" stroke="${line(c)}" stroke-width="2.5" fill="none" stroke-linecap="round" opacity=".45"/>` },
-    bob:   { back: c => `<path d="M76 104 C70 58 112 46 130 50 C164 56 172 92 164 140 L150 142 L150 96 L90 96 L90 142 L76 140 Z" fill="${c}"/>`,
+    bob:   { back: c => `<path d="M76 104 C70 58 112 46 130 50 C164 56 172 92 166 132 C165 141 157 147 150 142 L150 96 L90 96 L90 142 C83 147 75 141 74 132 Z" fill="${c}"/>`,
              front: c => `<path d="M82 100 C80 64 108 54 126 56 C152 58 162 78 158 100 C140 92 132 76 126 72 C114 86 98 92 82 100 Z" fill="${c}"/>` },
     wavy:  { back: c => `<path d="M74 104 C66 56 110 44 128 48 C166 52 176 90 168 120 C176 134 164 146 172 160 C176 172 166 180 158 178 L84 178 C74 180 64 172 68 160 C76 146 64 134 72 120 Z" fill="${c}"/>`,
              front: c => `<path d="M82 102 C78 66 104 54 120 56 C114 72 100 88 82 102 Z M158 102 C162 66 136 54 120 56 C126 72 140 88 158 102 Z" fill="${c}"/>` },
-    long:  { back: c => `<path d="M74 104 C68 56 112 44 130 48 C168 54 174 96 170 190 L70 190 Z" fill="${c}"/>`,
-             front: c => `<path d="M82 100 C80 64 108 54 126 56 C152 58 162 78 158 100 C146 86 120 78 82 100 Z" fill="${c}"/>` },
+    long:  { back: c => `<path d="M74 104 C68 56 112 44 130 48 C168 54 176 100 172 166 C171 180 164 189 155 190 L85 190 C76 189 69 180 68 166 Z" fill="${c}"/>`,
+             front: c => `<path d="M82 100 C80 64 108 54 126 56 C152 58 162 78 158 100 C146 86 120 78 82 100 Z" fill="${c}"/>`,
+             // two locks fall in front of the shoulders and end in a point, where the hair used to stop in a straight line
+             over: c => `<path d="M79 112 C71 142 70 178 80 208 C88 198 93 176 91 148 C90 134 87 122 82 112 Z M161 112 C169 142 170 178 160 208 C152 198 147 176 149 148 C150 134 153 122 158 112 Z" fill="${c}"/>` },
     pony:  { back: c => `<path d="M150 70 C182 66 190 104 182 138 C178 158 168 172 160 176 C168 150 164 118 150 96 Z" fill="${c}"/>`,
              front: c => `<path d="${FRINGE}" fill="${c}"/><rect x="150" y="70" width="12" height="9" rx="4" fill="${line(c)}" transform="rotate(30 156 74)"/>` },
     bun:   { back: c => `<circle cx="120" cy="48" r="16" fill="${c}"/>`,
@@ -9784,6 +9853,14 @@ setInterval(() => { if(!state.user || document.hidden || $("dlgMsg").open) retur
              over: c => `<g fill="${c}">${[[84,150],[82,166],[85,182],[83,198],[86,214]].map(([x, y], i) => `<ellipse cx="${x}" cy="${y}" rx="9.5" ry="10.5" transform="rotate(${i % 2 ? 16 : -16} ${x} ${y})"/>`).join("")}
                <path d="M80 224 l6 -2 l5 16 l-8 0 Z"/></g><rect x="78" y="220" width="14" height="6" rx="3" fill="${line(c)}"/>` }
   };
+
+  // the light on hair, by kind: a band that follows the head on straight hair, small lights on each curl, one on a bun
+  const band = `<path d="M98 82 Q110 66 132 66" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" opacity=".15" fill="none"/><path d="M106 86 Q115 76 128 75" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" opacity=".1" fill="none"/>`;
+  const glints = pts => `<g stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" opacity=".16" fill="none">${pts.map(([x, y, w]) => `<path d="M${x} ${y} q${w / 2} -${w * .55} ${w} -${w * .35}"/>`).join("")}</g>`;
+  const SHINE = { none: "", bald: "", buzz: "", spiky: glints([[96, 62, 8], [112, 54, 8], [130, 53, 8], [144, 60, 7]]),
+    curly: glints([[79, 77, 9], [92, 60, 11], [112, 53, 12], [133, 59, 11], [148, 76, 8]]),
+    afro: glints([[68, 66, 10], [89, 39, 12], [111, 31, 13], [135, 38, 11], [158, 62, 9], [84, 70, 12]]),
+    bun: band + glints([[111, 41, 11]]), pony: band + glints([[160, 84, 10]]) };
 
   // ---- headwear (drawn instead of, or over, the hair) ----
   const COVER = {
@@ -9881,22 +9958,32 @@ setInterval(() => { if(!state.user || document.hidden || $("dlgMsg").open) retur
     "introvert":[158, 186], "free-spirit":[202, 146], "go-getter":[150, 174], "all-rounder":[162, 170] };
 
   // ---- the face ----
+  // Mouths. A closed mouth has lips (a tint of the person's own skin toward red); an open one shows teeth as before.
+  const lipc = s => mix(s, "#B5473F", .5), lipl = s => shade(lipc(s), .58);
   const MOUTH = {
-    smile: `<path d="M108 136 Q120 146 132 136" stroke="${INK}" stroke-width="3.5" fill="none" stroke-linecap="round"/>`,
-    grin:  `<path d="M107 134 Q120 150 133 134 Z" fill="${INK}"/><path d="M111 136 Q120 142 129 136 Z" fill="#FFFFFF"/>`,
-    calm:  `<path d="M111 138 Q120 142 129 138" stroke="${INK}" stroke-width="3.5" fill="none" stroke-linecap="round"/>`,
-    laugh: `<path d="M106 133 Q120 131 134 133 Q132 150 120 150 Q108 150 106 133 Z" fill="${INK}"/><path d="M110 135 Q120 133.5 130 135 L129 139 Q120 137.5 111 139 Z" fill="#FFFFFF"/><path d="M113 146 Q120 141 127 146 Q120 150 113 146 Z" fill="#E0623E"/>`,
-    smirk: `<path d="M110 139 Q122 143 132 133" stroke="${INK}" stroke-width="3.5" fill="none" stroke-linecap="round"/>`
+    smile: s => `<path d="M107.5 135.5 Q120 147.4 132.5 135.5 Q120 141 107.5 135.5 Z" fill="${lipc(s)}"/><path d="M107 135.4 Q120 141.2 133 135.4" stroke="${lipl(s)}" stroke-width="2.3" fill="none" stroke-linecap="round"/>`,
+    grin:  s => `<path d="M107 134 Q120 150 133 134 Z" fill="${INK}"/><path d="M111 136 Q120 142 129 136 Z" fill="#FFFFFF"/><path d="M107 134 Q120 150 133 134" stroke="${lipl(s)}" stroke-width="2" fill="none" stroke-linecap="round"/>`,
+    calm:  s => `<path d="M110 137.6 Q120 145 130 137.6 Q120 140.6 110 137.6 Z" fill="${lipc(s)}"/><path d="M109.6 137.5 Q120 140.8 130.4 137.5" stroke="${lipl(s)}" stroke-width="2.3" fill="none" stroke-linecap="round"/>`,
+    laugh: s => `<path d="M106 133 Q120 131 134 133 Q132 150 120 150 Q108 150 106 133 Z" fill="${INK}"/><path d="M110 135 Q120 133.5 130 135 L129 139 Q120 137.5 111 139 Z" fill="#FFFFFF"/><path d="M113 146 Q120 141 127 146 Q120 150 113 146 Z" fill="#E0623E"/>
+             <path d="M106 133 Q108 150 120 150 Q132 150 134 133" stroke="${lipl(s)}" stroke-width="2" fill="none" stroke-linecap="round"/>`,
+    smirk: s => `<path d="M109.5 138.6 Q122.4 147 132.6 133.6 Q121.6 141.8 109.5 138.6 Z" fill="${lipc(s)}"/><path d="M109.2 138.6 Q121.6 142 132.9 133.3" stroke="${lipl(s)}" stroke-width="2.3" fill="none" stroke-linecap="round"/>`
   };
+  // Eyes. One eye: the white, the iris, the pupil, a light in it, and an upper lid whose edge just meets the top of the
+  // iris, so nobody stares. rx, ry: the white's size; ir: the iris; drop: how far the lid comes down over the iris.
+  const eye = (cx, s, rx, ry, ir, drop) => { const mid = 116.6 - ir + drop, c = (2 * mid - 115).toFixed(1);
+    return `<ellipse cx="${cx}" cy="116.4" rx="${rx}" ry="${ry}" fill="#FFFFFF"/><circle cx="${cx}" cy="116.6" r="${ir}" fill="${IRIS}"/><circle cx="${cx}" cy="116.6" r="${(ir * .5).toFixed(1)}" fill="${INK}"/>
+      <circle cx="${cx + 2.1}" cy="${(mid + 2.6).toFixed(1)}" r="1.8" fill="#FFFFFF"/>
+      <path d="M${cx - rx - .5} 115 Q${cx} ${(116.4 - ry - 4).toFixed(1)} ${cx + rx + .5} 115 Q${cx} ${c} ${cx - rx - .5} 115 Z" fill="${shade(s, .95)}"/>
+      <path d="M${cx - rx - .5} 115 Q${cx} ${c} ${cx + rx + .5} 115" stroke="${INK}" stroke-width="2.4" fill="none" stroke-linecap="round"/>`; };
+  const pair = (s, rx, ry, ir, drop) => eye(105, s, rx, ry, ir, drop) + eye(135, s, rx, ry, ir, drop);
   const EYES = {
-    dot:    `<ellipse cx="105" cy="116" rx="4.5" ry="5.5" fill="${INK}"/><ellipse cx="135" cy="116" rx="4.5" ry="5.5" fill="${INK}"/>`,
-    big:    `<ellipse cx="105" cy="116" rx="7.5" ry="8" fill="#FFFFFF"/><ellipse cx="135" cy="116" rx="7.5" ry="8" fill="#FFFFFF"/><circle cx="106" cy="117" r="4.6" fill="${INK}"/><circle cx="134" cy="117" r="4.6" fill="${INK}"/>
-             <circle cx="107.6" cy="115" r="1.5" fill="#FFFFFF"/><circle cx="135.6" cy="115" r="1.5" fill="#FFFFFF"/>`,
-    lash:   `<ellipse cx="105" cy="117" rx="4.5" ry="5.5" fill="${INK}"/><ellipse cx="135" cy="117" rx="4.5" ry="5.5" fill="${INK}"/>
-             <path d="M98 113 l-5 -4 M101 110 l-2 -5 M142 113 l5 -4 M139 110 l2 -5" stroke="${INK}" stroke-width="2.4" stroke-linecap="round"/>`,
-    happy:  `<path d="M99 118 Q105 110 111 118 M129 118 Q135 110 141 118" stroke="${INK}" stroke-width="3.5" fill="none" stroke-linecap="round"/>`,
-    sleepy: `<path d="M100 116 a5 5.5 0 0 0 10 0 Z M130 116 a5 5.5 0 0 0 10 0 Z" fill="${INK}"/><path d="M99 115.5 h12 M129 115.5 h12" stroke="${INK}" stroke-width="2.6" stroke-linecap="round"/>`
+    dot:    s => pair(s, 9, 7.6, 5.6, .5),
+    big:    s => pair(s, 10, 8.6, 6.6, .3),
+    lash:   s => pair(s, 9, 7.6, 5.6, .5) + `<path d="M95.4 114.2 l-4 -2.6 M97 110.8 l-2.8 -3.6 M144.6 114.2 l4 -2.6 M143 110.8 l2.8 -3.6" stroke="${INK}" stroke-width="2.2" stroke-linecap="round"/>`,
+    happy:  s => `<path d="M97 118.5 Q105 108.5 113 118.5 M127 118.5 Q135 108.5 143 118.5" stroke="${INK}" stroke-width="3.2" fill="none" stroke-linecap="round"/>`,
+    sleepy: s => pair(s, 9, 7.6, 5.6, 3.8)
   };
+  const NOSE = s => `<path d="M121 117 C118.6 123 116 128 118 131 Q120.6 133.4 124 131.6" stroke="${shade(s, .7)}" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="122.6" cy="124" rx="1.5" ry="4.2" fill="#FFFFFF" opacity=".22"/>`;
   const BROWS = {
     soft:     c => `<path d="M96 100 q9 -6 17 -1 M127 99 q8 -5 17 1" stroke="${c}" stroke-width="3.5" fill="none" stroke-linecap="round"/>`,
     straight: c => `<path d="M96 100 h17 M127 100 h17" stroke="${c}" stroke-width="3.8" fill="none" stroke-linecap="round"/>`,
@@ -9926,10 +10013,14 @@ setInterval(() => { if(!state.user || document.hidden || $("dlgMsg").open) retur
     hoops: `<g fill="none" stroke="#E2B93B" stroke-width="2.6"><circle cx="80" cy="133" r="6"/><circle cx="160" cy="133" r="6"/></g>`
   };
 
-  // ---- the body: one torso shape, arms at the sides, legs ----
-  const TORSO = "M76 196 C76 184 92 178 104 178 L136 178 C148 178 164 184 164 196 L160 296 C160 300 156 302 152 302 L88 302 C84 302 80 300 80 296 Z";
-  const ARM_L = "M73 200 C64 228 60 258 62 290", ARM_R = "M167 200 C176 228 180 258 178 290";
-  const SLEEVE_L = "M73 200 C69 212 66 224 64.5 234", SLEEVE_R = "M167 200 C171 212 174 224 175.5 234";
+  // ---- the body: one torso shape with sloping shoulders, arms hanging a little away from it, legs ----
+  // (19 Dec: the shoulders are 108 wide where they were 88, so the body carries the head; the waist is where it was,
+  // so every pair of bottoms still fits. SH_L and SH_R are the two shoulder lines every top starts from.)
+  const SH_L = "M66 205 C66 190 85 180 104 178", SH_R = "C155 180 174 190 174 205", SH_R2 = "M174 205 C174 190 155 180 136 178";
+  const TORSO = `${SH_L} L136 178 ${SH_R} L160 296 C160 300 156 302 152 302 L88 302 C84 302 80 300 80 296 Z`;
+  const ARM_L = "M68 208 C59 234 54 261 56 290", ARM_R = "M172 208 C181 234 186 261 184 290";
+  const SLEEVE_L = "M68 208 C64 219 61 230 59.5 240", SLEEVE_R = "M172 208 C176 219 179 230 180.5 240";
+  const HAND_L = 56, HAND_R = 184;
   // arms: "long" sleeves to the wrist (with a cuff), "short" sleeves and a bare arm, or "none" (bare from the shoulder)
   function arms(kind, c, skin, o = {}){
     const cuff = o.cuff || line(c), one = (side, arm, sl, hx) => {
@@ -9938,7 +10029,7 @@ setInterval(() => { if(!state.user || document.hidden || $("dlgMsg").open) retur
         : kind === "short" ? `<path d="${arm}" stroke="${skin}" stroke-width="17" fill="none" stroke-linecap="round"/>${hand}<path d="${sl}" stroke="${o.sleeve || c}" stroke-width="23" fill="none" stroke-linecap="round"/>`
         : `<path d="${arm}" stroke="${skin}" stroke-width="17" fill="none" stroke-linecap="round"/>${hand}`;
       return `<g class="arm-${side}">${g}</g>`; };
-    return (o.noLeft ? "" : one("l", ARM_L, SLEEVE_L, 62)) + (o.noRight ? "" : one("r", ARM_R, SLEEVE_R, 178));
+    return (o.noLeft ? "" : one("l", ARM_L, SLEEVE_L, HAND_L)) + (o.noRight ? "" : one("r", ARM_R, SLEEVE_R, HAND_R));
   }
   const hem = c => `<path d="M81 296 C81 300 84 302 88 302 L152 302 C156 302 159 300 159 296 L159.4 290 L80.6 290 Z" fill="${line(c)}"/>`;
   const neckHole = sk2 => `<path d="M105 178 Q120 196 135 178 Z" fill="${sk2}"/>`;
@@ -9958,25 +10049,25 @@ setInterval(() => { if(!state.user || document.hidden || $("dlgMsg").open) retur
       <path d="M103 178 Q120 198 137 178" stroke="${line(a.c)}" stroke-width="7" fill="none" stroke-linecap="round"/>
       <path d="M79 232 h82 M79 244 h82" stroke="${line(a.c)}" stroke-width="4" opacity=".55"/>` }),
     jacket: a => ({ sleeves: "long", body: `<path d="${TORSO}" fill="#F4F2EE"/>${neckHole(a.sk2)}<path d="M104 178 Q120 196 136 178" stroke="#D6D2CC" stroke-width="4" fill="none" stroke-linecap="round"/>
-      <path d="M76 196 C76 184 92 178 104 178 L108 178 L112 302 L88 302 C84 302 80 300 80 296 Z M164 196 C164 184 148 178 136 178 L132 178 L128 302 L152 302 C156 302 160 300 160 296 Z" fill="${a.c}"/>
+      <path d="${SH_L} L108 178 L112 302 L88 302 C84 302 80 300 80 296 Z ${SH_R2} L132 178 L128 302 L152 302 C156 302 160 300 160 296 Z" fill="${a.c}"/>
       <path d="M80.6 290 L111.6 290 L112 302 L88 302 C84 302 81 300 81 296 Z M159.4 290 L128.4 290 L128 302 L152 302 C156 302 159 300 159 296 Z" fill="${line(a.c)}"/>
       <path d="M109 182 L112 300 M131 182 L128 300" stroke="${line(a.c)}" stroke-width="2.5" stroke-linecap="round"/>` }),
     varsity: a => ({ sleeves: "long", sleeve: "#F3E9D8", cuff: a.c, body: `<path d="${TORSO}" fill="#F4F2EE"/>${neckHole(a.sk2)}<path d="M104 178 Q120 196 136 178" stroke="#D6D2CC" stroke-width="4" fill="none" stroke-linecap="round"/>
-      <path d="M76 196 C76 184 92 178 104 178 L108 178 L112 302 L88 302 C84 302 80 300 80 296 Z M164 196 C164 184 148 178 136 178 L132 178 L128 302 L152 302 C156 302 160 300 160 296 Z" fill="${a.c}"/>
+      <path d="${SH_L} L108 178 L112 302 L88 302 C84 302 80 300 80 296 Z ${SH_R2} L132 178 L128 302 L152 302 C156 302 160 300 160 296 Z" fill="${a.c}"/>
       <path d="M80.6 290 L111.6 290 L112 302 L88 302 C84 302 81 300 81 296 Z M159.4 290 L128.4 290 L128 302 L152 302 C156 302 159 300 159 296 Z" fill="#F3E9D8"/>
       <path d="M82 296 h28 M130 296 h28" stroke="${a.c}" stroke-width="2.5"/><path d="M104 180 L109 196 M136 180 L131 196" stroke="#F3E9D8" stroke-width="6" stroke-linecap="round"/>
       <path d="M138 222 v16 M138 222 h6 a4 4 0 0 1 0 8 h-6 M138 230 h7 a4 4 0 0 1 0 8 h-7" stroke="#F3E9D8" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>` }),
     blazer: a => ({ sleeves: "long", body: `<path d="${TORSO}" fill="#F4F2EE"/>${neckHole(a.sk2)}
       <path d="M104 177 L120 196 L136 177" stroke="#D6D2CC" stroke-width="3" fill="none" stroke-linejoin="round"/>
-      <path d="M76 196 C76 184 92 178 104 178 L120 262 L120 302 L88 302 C84 302 80 300 80 296 Z M164 196 C164 184 148 178 136 178 L120 262 L120 302 L152 302 C156 302 160 300 160 296 Z" fill="${a.c}"/>
+      <path d="${SH_L} L120 262 L120 302 L88 302 C84 302 80 300 80 296 Z ${SH_R2} L120 262 L120 302 L152 302 C156 302 160 300 160 296 Z" fill="${a.c}"/>
       <path d="M103 178 L120 262 L96 222 L104 214 L94 200 Z M137 178 L120 262 L144 222 L136 214 L146 200 Z" fill="${shade(a.c, lum(a.c) < 70 ? 1.45 : .88)}"/>
       <path d="M120 262 V302" stroke="${line(a.c)}" stroke-width="2.5"/><circle cx="120" cy="272" r="3" fill="${line(a.c)}"/>
       <path d="M88 268 h18" stroke="${line(a.c)}" stroke-width="2.5" stroke-linecap="round"/>` }),
-    kurta: a => ({ sleeves: "long", low: 352, body: `<path d="M76 196 C76 184 92 178 104 178 L136 178 C148 178 164 184 164 196 L163 346 C163 350 160 352 156 352 L84 352 C80 352 77 350 77 346 Z" fill="${a.c}"/>${neckHole(a.sk2)}
+    kurta: a => ({ sleeves: "long", low: 352, body: `<path d="${SH_L} L136 178 ${SH_R} L163 346 C163 350 160 352 156 352 L84 352 C80 352 77 350 77 346 Z" fill="${a.c}"/>${neckHole(a.sk2)}
       <path d="M103 177 Q120 197 137 177" stroke="${line(a.c)}" stroke-width="6" fill="none" stroke-linecap="round"/>
       <path d="M120 194 V252" stroke="${line(a.c)}" stroke-width="2.5" stroke-linecap="round"/>${[206, 222, 238].map(y => `<circle cx="120" cy="${y}" r="2.4" fill="${line(a.c)}"/>`).join("")}
       <path d="M90 322 V352 M150 322 V352" stroke="${line(a.c)}" stroke-width="2.5" stroke-linecap="round"/>` }),
-    dress: a => ({ sleeves: "short", low: 372, body: `<path d="M76 196 C76 184 92 178 104 178 L136 178 C148 178 164 184 164 196 L158 280 L178 366 Q120 380 62 366 L82 280 Z" fill="${a.c}"/>${neckHole(a.sk2)}
+    dress: a => ({ sleeves: "short", low: 372, body: `<path d="${SH_L} L136 178 ${SH_R} L158 280 L178 366 Q120 380 62 366 L82 280 Z" fill="${a.c}"/>${neckHole(a.sk2)}
       <path d="M104 178 Q120 198 136 178" stroke="${line(a.c)}" stroke-width="4" fill="none" stroke-linecap="round"/>
       <path d="M82 280 Q120 288 158 280" stroke="${line(a.c)}" stroke-width="5" fill="none" stroke-linecap="round"/>
       <path d="M96 300 L88 368 M144 300 L152 368 M120 302 V372" stroke="${line(a.c)}" stroke-width="2" stroke-linecap="round" opacity=".5"/>` })
@@ -10010,60 +10101,74 @@ setInterval(() => { if(!state.user || document.hidden || $("dlgMsg").open) retur
 
   // ---- one person, as layers. c: skin, mouth, eyes, brows, hair, hairColour, cover {kind, colour}, glasses (a style or
   // true), beard, beardColour, earrings, top (a colour), outfit (a top's style), bottoms, bottomsColour, shoes, shoesColour.
+  // o.key names this person's gradients (skin, hair, headwear, top, bottoms); defs holds them.
   function person(c, o = {}){
-    const skin = SKIN[c.skin] || c.skin || "#D6CBC3", sk2 = shade(skin, .86), hair = c.hairColour || INK, top = c.top || "#86A6E0";
+    const key = o.key, skin = SKIN[c.skin] || c.skin || "#D6CBC3", sk2 = shade(skin, .86), hair = c.hairColour || INK, top = c.top || "#86A6E0";
     const cov = c.cover ? COVER[c.cover.kind] : null, cc = c.cover && c.cover.colour, wrap = !!(cov && cov.wrap);
-    const h = HAIR[c.hair] || HAIR.short, t = (TOPS[c.outfit] || TOPS.tee)({ c: top, skin, sk2 });
-    const hairUnder = cov && cov.hair && h.back ? h.back(hair) : "";   // a beanie or a hat sits on the hair, which still shows below it
-    const glasses = c.glasses === true ? GLASSES.round : GLASSES[c.glasses] || "", beard = BEARD[c.beard] ? BEARD[c.beard](c.beardColour || hair) : "";
-    const legs = !o.legs ? "" : (t.low >= 372 ? bareLegs(skin, 350) : (BOTTOMS[c.bottoms] || BOTTOMS.jeans)(c.bottomsColour || "#4F6FA5", skin))
+    const h = HAIR[c.hair] || HAIR.short, t = (TOPS[c.outfit] || TOPS.tee)({ c: top, skin, sk2 }), bc = c.bottomsColour || "#4F6FA5";
+    const G = { sk: `sk-${key}`, hr: `hr-${key}`, cv: `cv-${key}`, tp: `tp-${key}`, bt: `bt-${key}` };
+    const hairBack = lit(h.back(hair), hair, G.hr), hairUnder = cov && cov.hair ? hairBack : "";   // a beanie or a hat sits on the hair, which still shows below it
+    const glasses = c.glasses === true ? GLASSES.round : GLASSES[c.glasses] || "", bcol = c.beardColour || hair;
+    const beard = BEARD[c.beard] ? lit(BEARD[c.beard](bcol), bcol === hair ? hair : "", G.hr) : "";
+    const shine = cov ? `<path d="M94 74 Q108 59 134 60" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" opacity=".16" fill="none"/>` : SHINE[c.hair] !== undefined ? SHINE[c.hair] : band;
+    const legs = !o.legs ? "" : lit(t.low >= 372 ? bareLegs(skin, 350) : (BOTTOMS[c.bottoms] || BOTTOMS.jeans)(bc, skin), bc, G.bt)
       + (SHOES[c.shoes] || SHOES.sneakers)(c.shoesColour || "#F4F2EE", skin);
+    const hk = lum(hair) > 150 ? 1.14 : lum(hair) > 90 ? 1.25 : 1.45;   // dark hair needs a stronger light than fair hair
     return { skin, sk2, top, sleeveColour: t.sleeve || top,
-      back: cov ? (wrap ? "" : hairUnder) + cov.back(cc) : h.back(hair),
-      legs, body: t.body,
-      arms: wrap && !o.legs ? "" : arms(t.sleeves, top, skin, { sleeve: t.sleeve, cuff: t.cuff, noLeft: o.noLeft, noRight: o.noRight }),
-      head: `${wrap ? cov.drape(cc, !!o.legs) : `<rect x="108" y="146" width="24" height="36" rx="10" fill="${sk2}"/>
+      defs: `<radialGradient id="${G.sk}" cx=".4" cy=".34" r=".78"><stop offset="0" stop-color="${shade(skin, 1.1)}"/><stop offset=".6" stop-color="${skin}"/><stop offset="1" stop-color="${shade(skin, .83)}"/></radialGradient>`
+        + ramp(G.hr, hair, hk, .78) + (cc ? ramp(G.cv, cc, 1.12, .84) : "") + fall(G.tp, top, 1.1, .82) + (o.legs ? fall(G.bt, bc, 1.06, .84) : ""),
+      back: cov ? (wrap ? "" : hairUnder) + lit(cov.back(cc), cc, G.cv) : hairBack,
+      legs,
+      // the top, lit from above, with the head's shadow on the chest and a light along one shoulder
+      body: lit(t.body, top, G.tp) + (wrap ? "" : `<ellipse cx="121" cy="190" rx="21" ry="6" fill="#000000" opacity=".1"/>`)
+        + `<path d="M74 199 C84 191 94 187 102 185" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" opacity=".14" fill="none"/>`,
+      arms: wrap && !o.legs ? "" : arms(t.sleeves, top, skin, { sleeve: t.sleeve || `url(#${G.tp})`, cuff: t.cuff || line(top), noLeft: o.noLeft, noRight: o.noRight }),
+      head: `${wrap ? lit(cov.drape(cc, !!o.legs), cc, G.cv) : `<rect x="107" y="144" width="26" height="40" rx="10" fill="${sk2}"/><path d="M107 151 h26 v11 q-13 10 -26 0 Z" fill="#000000" opacity=".15"/>
     <ellipse cx="82" cy="118" rx="8" ry="11" fill="${sk2}"/><ellipse cx="158" cy="118" rx="8" ry="11" fill="${sk2}"/>${EARRING[c.earrings] || ""}`}
-    <ellipse cx="120" cy="112" rx="${wrap ? 34 : 38}" ry="${wrap ? 42 : 44}" fill="${skin}"/>
+    <path d="${FACE}"${wrap ? ' transform="translate(120 112) scale(.895 .955) translate(-120 -112)"' : ""} fill="url(#${G.sk})"/>
     <g class="face">
-      ${(BROWS[c.brows] || BROWS.soft)(c.cover && !(cov && cov.hair) ? INK : hair === "#E4DFDA" || hair === "#9C9590" ? shade(hair, .7) : hair)}
-      <g class="eyes">${EYES[c.eyes] || EYES.dot}</g>
-      <path d="M120 120 q-4 8 1 10" stroke="${sk2}" stroke-width="3" fill="none" stroke-linecap="round"/>
-      <circle cx="96" cy="132" r="7" fill="#E0623E" opacity=".22"/><circle cx="144" cy="132" r="7" fill="#E0623E" opacity=".22"/>
-      ${MOUTH[c.mouth] || MOUTH.smile}
+      <g transform="translate(0 -4.5)">${(BROWS[c.brows] || BROWS.soft)(c.cover && !(cov && cov.hair) ? INK : hair === "#E4DFDA" || hair === "#9C9590" ? shade(hair, .7) : hair)}</g>
+      <g class="eyes">${(EYES[c.eyes] || EYES.dot)(skin)}</g>
+      ${NOSE(skin)}
+      <circle cx="95" cy="132" r="8" fill="#E0623E" opacity=".17"/><circle cx="145" cy="132" r="8" fill="#E0623E" opacity=".17"/>
+      ${(MOUTH[c.mouth] || MOUTH.smile)(skin)}
     </g>
     ${beard}
-    ${cov ? cov.front(cc) : h.front(hair)}
+    ${cov ? lit(cov.front(cc), cc, G.cv) : lit(h.front(hair), hair, G.hr)}${cov && !cov.hair ? shine : cov ? "" : shine}
     ${glasses}`,
-      over: !cov && h.over ? h.over(hair) : "" };
+      over: !cov && h.over ? lit(h.over(hair), hair, G.hr) : "" };
   }
+  // the arm that waves: drawn only on a person who moves (a still one never shows it)
+  const wave = p => `<g class="wave"><path d="M70 210 C54 212 46 201 45 179" stroke="${p.sleeveColour}" stroke-width="20" fill="none" stroke-linecap="round"/><circle cx="45" cy="169" r="11" fill="${p.skin}"/></g>`;
 
-  // The round one: head and shoulders in a circle, on the flatmate type's scene, holding its prop.
+  // The round one: head and shoulders in a circle, on the flatmate type's scene, holding its prop. The person is the
+  // same drawing as the whole person below, brought a little closer so the face is larger in the circle; the prop and
+  // the hand that holds it keep the place they were drawn for.
   function avatar(c){
-    const [gx, gy] = GRIP[c.prop] || [170, 196], prop = !c.bare && PROPS[c.prop];
-    const p = person(c, { noRight: !!prop });
+    const key = c.key || "a" + (++seq), [gx, gy] = GRIP[c.prop] || [170, 196], prop = !c.bare && PROPS[c.prop];
+    const p = person(c, { noRight: !!prop, key });
     return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" class="fm-av${c.still ? " still" : ""}" role="img" aria-label="${c.label || "Avatar"}">
-<defs><clipPath id="clip-${c.key}"><circle cx="120" cy="120" r="120"/></clipPath></defs>
-<g clip-path="url(#clip-${c.key})">
+<defs><clipPath id="clip-${key}"><circle cx="120" cy="120" r="120"/></clipPath>${p.defs}</defs>
+<g clip-path="url(#clip-${key})">
   <g class="scene">${SCENES[c.bare || !SCENES[c.rhythm] ? "neutral" : c.rhythm]()}</g>
-  <g class="who">
+  <g transform="translate(120 156) scale(1.15) translate(-120 -156)"><g class="who">
     ${p.back}
     ${p.arms}
     ${p.body}
     ${p.head}
     ${p.over}
-    <g class="wave"><path d="M74 204 C58 206 50 196 49 174" stroke="${p.sleeveColour}" stroke-width="20" fill="none" stroke-linecap="round"/><circle cx="49" cy="164" r="11" fill="${p.skin}"/></g>
-    ${prop ? `<path d="M164 204 C172 214 ${gx - 4} ${gy + 8} ${gx} ${gy}" stroke="${p.sleeveColour}" stroke-width="18" fill="none" stroke-linecap="round"/>` : ""}
-  </g>
-  ${prop ? PROPS[c.prop] + `<circle class="hand" cx="${gx}" cy="${gy}" r="10" fill="${p.skin}"/>` : ""}
+    ${c.still ? "" : wave(p)}
+  </g></g>
+  ${prop ? `<path d="M177 216 C182 222 ${gx - 4} ${gy + 8} ${gx} ${gy}" stroke="${p.sleeveColour}" stroke-width="20" fill="none" stroke-linecap="round"/>` + PROPS[c.prop] + `<circle class="hand" cx="${gx}" cy="${gy}" r="10" fill="${p.skin}"/>` : ""}
 </g></svg>`;
   }
 
   // The whole person, standing. o.box: a viewBox to crop to (the studio's small pictures of one part).
   function figure(c){
-    const p = person(c, { legs: true });
+    const key = c.key || "a" + (++seq), p = person(c, { legs: true, key });
     return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${c.box || "0 0 240 440"}" class="fm-av fm-fig${c.still ? " still" : ""}" role="img" aria-label="${c.label || "Avatar"}">
-  <ellipse class="floor" cx="120" cy="424" rx="64" ry="9" fill="#1C1917" opacity=".1"/>
+  <defs>${p.defs}</defs>
+  <ellipse class="floor" cx="121" cy="425" rx="70" ry="9.5" fill="#1C1917" opacity=".08"/><ellipse cx="120" cy="424" rx="46" ry="6.5" fill="#1C1917" opacity=".1"/>
   <g class="who">
     ${p.back}
     ${p.legs}
@@ -10071,7 +10176,7 @@ setInterval(() => { if(!state.user || document.hidden || $("dlgMsg").open) retur
     ${p.body}
     ${p.head}
     ${p.over}
-    <g class="wave"><path d="M74 204 C58 206 50 196 49 174" stroke="${p.sleeveColour}" stroke-width="20" fill="none" stroke-linecap="round"/><circle cx="49" cy="164" r="11" fill="${p.skin}"/></g>
+    ${c.still ? "" : wave(p)}
   </g></svg>`;
   }
 
@@ -14370,7 +14475,7 @@ const Geo = {
         setView: (p, z) => { m.setCenter(p); if(z) m.setZoom(z); },
         center: () => { const c = m.getCenter(); return { lat: c.lat(), lng: c.lng() }; },
         onMove: cb => m.addListener("idle", () => { const c = m.getCenter(); cb({ lat: c.lat(), lng: c.lng() }); }),
-        circle: (p, r) => { const c = new Circle({ map: m, center: p, radius: r, strokeColor: "#E2461B", strokeWeight: 2, fillColor: "#E2461B", fillOpacity: .12, clickable: false }); return { remove: () => c.setMap(null) }; },
+        circle: (p, r) => { const c = new Circle({ map: m, center: p, radius: r, strokeColor: "#C2410C", strokeWeight: 2, fillColor: "#C2410C", fillOpacity: .12, clickable: false }); return { remove: () => c.setMap(null) }; },
         pins: (list, onClick) => { overlays.forEach(o => o.setMap(null)); overlays = list.map(x => { const o = new HtmlPin(x, x.html, () => onClick(x)); o.setMap(m); return o; }); },
         fit: (pts, maxZoom) => { if(!pts.length) return; const b = new google.maps.LatLngBounds(); pts.forEach(p => b.extend(p)); m.fitBounds(b, 40);
           google.maps.event.addListenerOnce(m, "idle", () => { if(m.getZoom() > maxZoom) m.setZoom(maxZoom); }); },
@@ -14386,7 +14491,7 @@ const Geo = {
       setView: (p, z) => m.setView([p.lat, p.lng], z || m.getZoom()),
       center: () => { const c = m.getCenter(); return { lat: c.lat, lng: c.lng }; },
       onMove: cb => m.on("moveend", () => { const c = m.getCenter(); cb({ lat: c.lat, lng: c.lng }); }),
-      circle: (p, r) => { const c = L.circle([p.lat, p.lng], { radius: r, color: "#E2461B", weight: 2, fillOpacity: .12, interactive: false }).addTo(m); return { remove: () => c.remove() }; },
+      circle: (p, r) => { const c = L.circle([p.lat, p.lng], { radius: r, color: "#C2410C", weight: 2, fillOpacity: .12, interactive: false }).addTo(m); return { remove: () => c.remove() }; },
       pins: (list, onClick) => { layer.clearLayers(); list.forEach(x => L.marker([x.lat, x.lng], { icon: L.divIcon({ className: "lpin", html: `<div class="gpin">${x.html}</div>`, iconSize: [0, 0] }) })
         .on("click", () => onClick(x)).addTo(layer)); },
       fit: (pts, maxZoom) => { if(pts.length) m.fitBounds(L.latLngBounds(pts.map(p => [p.lat, p.lng])), { padding: [40, 40], maxZoom }); },
@@ -15019,25 +15124,27 @@ function wrapLines(x, text, max){
 }
 function roundRect(x, l, t, w, h, r, fill){ x.beginPath(); x.roundRect(l, t, w, h, r); x.fillStyle = fill; x.fill(); }
 // The share pictures' lettering and colours: Urbanist with the serif for titles (the look of 16 Nov 2026), on the
-// deep warm brown inside a thin orange frame, with white words and white panels (the look of 17 Nov; cardBackdrop).
+// near-black inside a thin frame of the logo's orange, with white words and white panels (cardBackdrop; the look of
+// 19 Dec: it was a warm brown from 17 Nov and a charcoal from 22 Nov).
 const CARD_F = '"Urbanist", "Plus Jakarta Sans", system-ui, sans-serif', CARD_SERIF = '"DM Serif Display", Georgia, "Times New Roman", serif';
-const CARD = { brown: "#2C3138", glow: ["#46566B", "#3A4657", "#51627A"], ink: "#24272C", ink2: "#4F545C", orange: "#E2461B", lt: "#FFB19C", pale: "#FFF1EC",
-  tints: ["#FFF1EC", "#F3F5F8", "#FFF1EC", "#F3F5F8", "#FFF1EC"], confetti: ["#FFB19C", "#FFFFFF", "#FDE698", "#CCE3F5", "#D1E5E4"] };   // "brown" is the charcoal since 22 Nov
-// The backdrop of a picture people share (the look of 17 Nov 2026): a deep warm brown with soft glows, inside a thin
-// orange frame, as on the reels' last scene. White words read on it at 5:1 or better everywhere.
+const CARD = { brown: "#1C1917", glow: ["#44403C", "#292524", "#57534E"], ink: "#1C1917", ink2: "#57534E", orange: "#C2410C", lt: "#FDBA74", pale: "#EEEDEB",
+  tints: ["#EEEDEB", "#F5F5F4", "#EEEDEB", "#F5F5F4", "#EEEDEB"], confetti: ["#FDBA74", "#FFFFFF", "#FDE698", "#CCE3F5", "#D1E5E4"] };   // "brown" is the near-black since 19 Dec (the charcoal from 22 Nov)
+// The backdrop of a picture people share: the near-black with soft grey glows, inside a thin frame of the logo's
+// orange (the shape is from the look of 17 Nov; the colours are the look of 19 Dec). White words read on it at 5:1
+// or better everywhere.
 function cardBackdrop(x, W, H){
   x.fillStyle = CARD.brown; x.fillRect(0, 0, W, H);
   for(const [cx, cy, r, col] of [[W * .1, H * .12, W * .7, CARD.glow[0]], [W * .96, H * .3, W * .62, CARD.glow[1]], [W * .55, H * 1.04, W * .85, CARD.glow[2]]]){
-    const g = x.createRadialGradient(cx, cy, 0, cx, cy, r); g.addColorStop(0, col); g.addColorStop(1, "rgba(44,49,56,0)"); x.fillStyle = g; x.fillRect(0, 0, W, H); }
+    const g = x.createRadialGradient(cx, cy, 0, cx, cy, r); g.addColorStop(0, col); g.addColorStop(1, "rgba(28,25,23,0)"); x.fillStyle = g; x.fillRect(0, 0, W, H); }
   x.save(); x.lineWidth = 12; x.strokeStyle = CARD.orange; x.beginPath(); x.roundRect(20, 20, W - 40, H - 40, 30); x.stroke(); x.restore();
 }
 const cardFonts = () => Promise.race([Promise.all(['800 60px "Urbanist"', '700 32px "Urbanist"', '500 32px "Urbanist"', '400 92px "DM Serif Display"'].map(f => document.fonts.load(f))).catch(() => {}),
   new Promise(r => setTimeout(r, 2500))]);
 // The Vibe Card's colours (the contrast audit in p13 checks every text colour on every background here).
-const VC_PALETTE = { bg: { "Early Bird": "#DDECF8", "Midnight": "#DDECF8", "Night Owl": "#DDECF8", "": "#DDECF8" }, ink: "#24272C", ink2: "#4F545C", panel: "#FFFFFF",
-  tints: ["#FFF1EC", "#F3F5F8", "#FFF1EC", "#F3F5F8", "#FFF1EC", "#F3F5F8"] };
+const VC_PALETTE = { bg: { "Early Bird": "#F5F5F4", "Midnight": "#F5F5F4", "Night Owl": "#F5F5F4", "": "#F5F5F4" }, ink: "#1C1917", ink2: "#57534E", panel: "#FFFFFF",
+  tints: ["#EEEDEB", "#F5F5F4", "#EEEDEB", "#F5F5F4", "#EEEDEB", "#F5F5F4"] };
 async function drawVibeCard(t, name, stat, av){
-  // On the pale blue of Profile's band, whatever the rhythm (the cream until 22 Nov), dark ink text, the type's name in
+  // On the soft grey of Profile's band, whatever the rhythm (a pale blue until 19 Dec), dark ink text, the type's name in
   // the serif, the logo and wordmark, and your avatar large where the type's emoji was. Same words as before.
   const W = 1080, H = 1920, c = document.createElement("canvas"), F = CARD_F,
     E = '"Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif';
@@ -15527,7 +15634,7 @@ addEventListener("scroll", () => {
   if(on !== headShade){ headShade = on; const h = $("appHead"); if(h) h.classList.toggle("scrolled", on); }
   bandApply();
 }, { passive: true });
-// The home band (phones; Kamal, 15 Nov): while the greeting's pastel band is under the top bar, the bar takes the
+// The home band (phones; Kamal, 15 Nov): while the greeting's band is under the top bar, the bar takes the
 // band's colour, so the two read as one layer. Once the sheet below reaches the bar, it goes back to the page's.
 // bandSync measures (when a screen shows, its words arrive or the phone turns); bandApply only compares numbers.
 const PHONE_WIDE = matchMedia("(max-width:720px)");
@@ -15543,9 +15650,10 @@ function bandApply(){
   if(h.classList.contains("on-band") !== on) h.classList.toggle("on-band", on);
   barApply();
 }
-// The strip above the page takes the colour of the top of the screen (the look of 22 Nov: each screen's band is its own
-// pastel, so one fixed colour would leave a seam): the band's pastel while the band runs under the top bar, the first
-// page's blue while that is at the top, and white otherwise and under any sheet. On the website it is the browser's bar
+// The strip above the page takes the colour of the top of the screen (since the look of 22 Nov, when each screen's
+// band had its own pastel; in the look of 19 Dec every band is one soft grey, and a fixed white would still leave a
+// seam above it): the band's colour while the band runs under the top bar, the first page's while that is at the
+// top, and white otherwise and under any sheet. On the website it is the browser's bar
 // (the theme-color tag); in the Android app the strip behind the clock (MainActivity paints it on a "bars" message).
 // Like the band: barMeasure measures (when a screen or a sheet shows or hides), barApply only compares numbers.
 var barGeo = null, barKey = null, barQueued = false;   // var: bandApply can run before this line is reached, and then does nothing here

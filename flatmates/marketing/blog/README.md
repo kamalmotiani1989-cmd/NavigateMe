@@ -89,7 +89,7 @@ And the boxes. Each starts with `:::name` and ends with `:::` on its own line:
 
 ```
 :::note Good to know (or any title)
-A cream panel with a dark "i".
+A soft grey panel with a dark "i".
 :::
 
 :::tip Worth doing

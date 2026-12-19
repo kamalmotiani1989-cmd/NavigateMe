@@ -106,13 +106,13 @@ const accept = p => p.evaluate(async () => {
     return { cls: box.className, x: box.style.getPropertyValue('--pill-x'), left: cur.offsetLeft + 'px', bg: getComputedStyle(cur).backgroundColor, pill: getComputedStyle(box, '::before').backgroundColor, look: cur.dataset.look,
       ids: [...document.querySelectorAll('#view-discover .card[data-id]')].map(c => c.dataset.id) }; });
   ok(moving, 'change what you are looking for: the homes that stay slide from where they were');
-  ok(before.cls === 'ds-look' && before.pos === 'static' && before.bg === 'rgb(36, 39, 44)' && /m-glide/.test(lk.cls) && lk.look === '' && lk.x === lk.left && lk.bg === 'rgba(0, 0, 0, 0)' && lk.pill === 'rgb(36, 39, 44)',
+  ok(before.cls === 'ds-look' && before.pos === 'static' && before.bg === 'rgb(28, 25, 23)' && /m-glide/.test(lk.cls) && lk.look === '' && lk.x === lk.left && lk.bg === 'rgba(0, 0, 0, 0)' && lk.pill === 'rgb(28, 25, 23)',
     'and the dark pill of "Looking for" glides to the choice: ' + JSON.stringify({ x: lk.x, pill: lk.pill }));
   await p.waitForTimeout(900);
   const rest = await p.evaluate(() => ({ anims: document.getAnimations().filter(a => a.effect && a.effect.target && a.effect.target.matches && a.effect.target.matches('#view-discover .card') && a.playState === 'running').length,
     moved: [...document.querySelectorAll('#view-discover .card[data-id]')].filter(c => getComputedStyle(c).transform !== 'none').length,
     look: $('dsLook').className, pos: getComputedStyle($('dsLook')).position, bg: getComputedStyle(document.querySelector('#dsLook [aria-pressed="true"]')).backgroundColor }));
-  ok(!rest.anims && !rest.moved && lk.ids.length >= before.ids.length && rest.look === 'ds-look' && rest.pos === 'static' && rest.bg === 'rgb(36, 39, 44)',
+  ok(!rest.anims && !rest.moved && lk.ids.length >= before.ids.length && rest.look === 'ds-look' && rest.pos === 'static' && rest.bg === 'rgb(28, 25, 23)',
     'under a second later every home is at rest in its place and the choice wears its own dark background: ' + JSON.stringify(rest));
   await p.click('#dsLook [data-look="room"]'); await p.waitForTimeout(900);
 
@@ -282,7 +282,7 @@ const accept = p => p.evaluate(async () => {
   const c1 = await p.evaluate(() => ({ rings: document.querySelectorAll('.ring-wrap.m-wait, .ring-wrap.m-run, .ring-wrap[data-mr], .ring-wrap[data-m]').length, nav: $('nav').className, look: $('dsLook').className,
     navBg: getComputedStyle(document.querySelector('#nav [aria-current="true"]')).backgroundColor, lookBg: getComputedStyle(document.querySelector('#dsLook [aria-pressed="true"]')).backgroundColor,
     h1: getComputedStyle(document.querySelector('#view-discover .home-band h1')).animationName, text: document.querySelector('.lcard svg.ring text').textContent }));
-  ok(!c1.rings && c1.nav === 'nav' && c1.look === 'ds-look' && c1.navBg !== 'rgba(0, 0, 0, 0)' && c1.lookBg === 'rgb(36, 39, 44)' && c1.h1 === 'none' && +c1.text > 0,
+  ok(!c1.rings && c1.nav === 'nav' && c1.look === 'ds-look' && c1.navBg !== 'rgba(0, 0, 0, 0)' && c1.lookBg === 'rgb(28, 25, 23)' && c1.h1 === 'none' && +c1.text > 0,
     'reduce motion: the scores are simply there, each tab and choice keeps its own background, the headline does not move: ' + JSON.stringify(c1));
   await p.waitForTimeout(1200); await closeDlgs(p);
   await p.click('#dsLook [data-look=""]'); await p.waitForTimeout(120);

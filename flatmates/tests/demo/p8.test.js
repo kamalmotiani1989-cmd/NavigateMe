@@ -5,6 +5,8 @@
 // green text on pale green, then for red text on pink). Since the look of 17 Nov 2026 the pale tints were all one cream,
 // on which the logo's orange read at 4.8:1. Since the look of 22 Nov 2026 (white, an orange-red and pastels) small orange
 // words are a deeper shade of the buttons' orange-red, and the hint grey is a cooler one that reads on every pastel.
+// Since the look of 19 Dec 2026 (clean white) small orange words are the logo's orange a shade deeper, and the hint grey
+// is the wordmark's own grey, which reads on white, on the soft grey and on the tint.
 const { chromium } = require('playwright');
 const O = process.argv[2], ok = (c, m) => console.log((c ? 'PASS ' : 'FAIL ') + m), errs = [];
 (async () => {
@@ -28,13 +30,13 @@ const O = process.argv[2], ok = (c, m) => console.log((c ? 'PASS ' : 'FAIL ') + 
   const city = await p.evaluate(() => { const c = $('city').getBoundingClientRect(), q = document.querySelector('.w-card').getBoundingClientRect(); return { w: Math.round(c.width), quiz: Math.round(q.width) }; });
   ok(city.w > 300 && city.w >= city.quiz, 'visitor: the picture is full width on a phone, not squashed: ' + JSON.stringify(city));
   await p.screenshot({ path: O + '/p8-welcome.png' });
-  // hints and small print: the grey reads at 4.5:1 or better on white, the page, the quiet grey, the palest pink, the pink highlight and the blue band
+  // hints and small print: the grey reads at 4.5:1 or better on white, the page, the soft grey, the tint, the highlight and the band
   const grey = await p.evaluate(() => { const v = getComputedStyle(document.documentElement).getPropertyValue('--text-3').trim();
     const lum = h => { const c = [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255).map(x => x <= .03928 ? x / 12.92 : ((x + .055) / 1.055) ** 2.4); return .2126 * c[0] + .7152 * c[1] + .0722 * c[2]; };
     const ratio = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((m, n) => n - m); return Math.round((x + .05) / (y + .05) * 100) / 100; };
     const tok = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
     return { v, white: ratio(v, '#FFFFFF'), page: ratio(v, tok('--bg')), offWhite: ratio(v, tok('--surface-2')), soft: ratio(v, tok('--orange-soft')), tint: ratio(v, tok('--hi')), band: ratio(v, tok('--lav')) }; });
-  ok(grey.v.toUpperCase() === '#5F656D' && grey.white >= 4.5 && grey.page >= 4.5 && grey.offWhite >= 4.5 && grey.soft >= 4.5 && grey.tint >= 4.5 && grey.band >= 4.5, 'visitor: the hint grey reads at 4.5:1 or better on every surface: ' + JSON.stringify(grey));
+  ok(grey.v.toUpperCase() === '#57534E' && grey.white >= 4.5 && grey.page >= 4.5 && grey.offWhite >= 4.5 && grey.soft >= 4.5 && grey.tint >= 4.5 && grey.band >= 4.5, 'visitor: the hint grey reads at 4.5:1 or better on every surface: ' + JSON.stringify(grey));
   // the WhatsApp button: darker green, white text at 4.5:1 or better; the sign-in card's controls are the same
   const wa = await p.evaluate(() => { const bt = document.querySelector('#loginForm .btn-wa'), cs = getComputedStyle(bt);
     const lum = rgb => { const c = rgb.match(/\d+/g).slice(0, 3).map(x => x / 255).map(x => x <= .03928 ? x / 12.92 : ((x + .055) / 1.055) ** 2.4); return .2126 * c[0] + .7152 * c[1] + .0722 * c[2]; };

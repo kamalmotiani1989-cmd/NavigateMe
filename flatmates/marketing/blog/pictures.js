@@ -3,7 +3,8 @@
 //                                                                                 title, key word, topic or cover changed)
 //                        node flatmates/marketing/blog/build.js --pictures --all  (every one, after a change of look)
 // Needs Playwright (Chromium) and python3 with Pillow, like tests/demo/og-image.js, whose recipe this follows: the
-// deep warm brown inside a thin orange frame, white serif words, the key word in light orange with the hand-drawn
+// near-black with soft grey glows inside a thin frame of the logo's orange (the look of 19 Dec 2026; a deep warm
+// brown until then), white serif words, the key word in light orange with the hand-drawn
 // line, our cartoon people, the logo as it is. Everything that matters sits in the middle 630 px, because some apps
 // crop to a square. WhatsApp shows a link's picture reliably only when the file is small, so each one is reduced to
 // 256 colours and held under 300 KB (p35 checks).
@@ -27,7 +28,7 @@ function page(p, { NAME, topicName, COVERS, ICONS, avatar, avatarCss }){
 @font-face{font-family:"DM Serif Display"; font-weight:400; src:url(/vendor/fonts/dm-serif-display-latin-400-normal.woff2) format("woff2")}
 *{box-sizing:border-box} html, body{margin:0}
 body{position:relative; width:1200px; height:630px; overflow:hidden; display:flex; flex-direction:column; align-items:center; text-align:center; color:#fff; font-family:"Urbanist", sans-serif;
-  background:radial-gradient(62% 56% at 14% 18%, #9A5B00 0, transparent 72%), radial-gradient(58% 60% at 92% 30%, #7A3410 0, transparent 72%), radial-gradient(80% 62% at 55% 108%, #B45309 0, transparent 70%), #5C2408}
+  background:radial-gradient(62% 56% at 14% 18%, #44403C 0, transparent 72%), radial-gradient(58% 60% at 92% 30%, #292524 0, transparent 72%), radial-gradient(80% 62% at 55% 108%, #57534E 0, transparent 70%), #1C1917}
 body::after{content:""; position:absolute; inset:18px; border:10px solid #C2410C; border-radius:26px}
 .brand{position:relative; margin-top:54px; display:flex; align-items:center; gap:14px}
 .brand .m{width:50px; height:50px} .brand .w{height:23px; width:auto; display:block}
@@ -39,10 +40,10 @@ h1{position:relative; margin:10px 0 0; max-width:960px; font-family:"DM Serif Di
 .okw svg{position:absolute; left:-4%; bottom:-.14em; width:108%; height:.3em; overflow:visible}
 .okw path{fill:none; stroke:#FDBA74; stroke-width:9; stroke-linecap:round}
 .row{position:absolute; left:0; right:0; bottom:66px; display:flex; align-items:center; justify-content:center}
-.av{display:block; flex:none; width:118px; height:118px; border-radius:50%; overflow:hidden; background:#fff; box-shadow:0 0 0 6px #fff, 0 14px 30px rgba(20,8,0,.35)}
+.av{display:block; flex:none; width:118px; height:118px; border-radius:50%; overflow:hidden; background:#fff; box-shadow:0 0 0 6px #fff, 0 14px 30px rgba(0,0,0,.35)}
 .av svg{display:block; width:100%; height:100%}
 .av + .av{margin-left:-16px}
-.disc{position:relative; z-index:1; flex:none; display:grid; place-items:center; width:108px; height:108px; margin:0 -16px; border-radius:50%; background:#1C1917; color:#fff; box-shadow:0 0 0 6px #fff, 0 14px 30px rgba(20,8,0,.4)}
+.disc{position:relative; z-index:1; flex:none; display:grid; place-items:center; width:108px; height:108px; margin:0 -16px; border-radius:50%; background:#1C1917; color:#fff; box-shadow:0 0 0 6px #fff, 0 14px 30px rgba(0,0,0,.4)}
 .disc svg{width:54%; height:54%} .disc .a{stroke:#FDBA74} .disc .af{fill:#FDBA74}
 ${avatarCss}
 .fm-av, .fm-av *{animation:none !important}

@@ -3,10 +3,11 @@
     <color name="brand">#C2410C</color>
     <color name="page">#FFFFFF</color>
     <color name="teal">#1C1917</color>
-    <!-- The look of 22 Nov 2026: "brand" is the logo's orange, "page" the white page (the window, the navigation bar
-         and, until the page says otherwise, the strip behind the clock, all with dark icons), and "teal" (the name is
-         from an older look) the app's near-black. The strip behind the clock then takes the colour of the top of the
-         screen, which the page reports (MainActivity, paintBars). -->
+    <!-- Since the look of 22 Nov 2026, and unchanged by the clean-white look of 19 Dec: "brand" is the logo's orange,
+         "page" the white page (the window, the navigation bar and, until the page says otherwise, the strip behind
+         the clock, all with dark icons), and "teal" (the name is from an older look) the app's near-black. The strip
+         behind the clock then takes the colour of the top of the screen, which the page reports (MainActivity,
+         paintBars): the band's soft grey at the top of a screen, white once you scroll. -->
     <style name="AppTheme" parent="@android:style/Theme.Material.Light.NoActionBar">
         <item name="android:colorPrimary">@color/teal</item>
         <item name="android:colorPrimaryDark">@color/page</item>

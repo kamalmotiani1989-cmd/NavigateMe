@@ -10,10 +10,14 @@
 // the pastels of Kamal's screenshots, lighter at the top and deeper at the foot (blue Discover, mint Tribe, yellow Parties,
 // pink Flatsplits, apricot FlatMart), the white page comes up over its foot with round corners, the top bar takes the
 // band's top colour while the greeting is under it and is the white page, frosted, once you scroll past.
+// Since the look of 19 Dec 2026 (clean white: Kamal, of three directions drawn over the real screens, "Portrait and
+// look 3") every band is one soft grey, a shade deeper at its foot; the white page still comes up over it, the top
+// bar still takes the band's top colour while the greeting is under it, and the place you are on is a pill a step
+// deeper than the band, with its icon in the logo's own orange.
 const { chromium } = require('playwright');
 // each band: its name in the markup, its colour at the top and at the foot
-const PASTEL = { lav: ['rgb(221, 236, 248)', 'rgb(204, 227, 245)'], butter: ['rgb(252, 229, 194)', 'rgb(253, 221, 172)'], mint: ['rgb(231, 243, 243)', 'rgb(209, 229, 228)'],
-  blush: ['rgb(255, 233, 227)', 'rgb(254, 220, 210)'], sun: ['rgb(254, 240, 190)', 'rgb(253, 230, 152)'] };
+// (five pastels from 22 Nov to 19 Dec; one soft grey since, whichever the screen: the names are still in the markup)
+const GREY = ['rgb(245, 245, 244)', 'rgb(239, 238, 236)'], PASTEL = { lav: GREY, butter: GREY, mint: GREY, blush: GREY, sun: GREY };
 const isBand = (L, name) => L.band && L.name === name && L.bandBg === PASTEL[name][0] && /linear-gradient/.test(L.img) && L.img.includes(PASTEL[name][0]) && L.img.includes(PASTEL[name][1]);
 const O = process.argv[2], ok = (c, m) => console.log((c ? 'PASS ' : 'FAIL ') + m), errs = [], U = 'http://localhost:8765/';
 const vibe = { sleep:2, clean:1, food:1, cook:1, smoke:0, drinks:1, guests:1, noise:0, social:1, sharing:1, work:0, pets:1, gen:'z' };
@@ -62,11 +66,11 @@ const bar = p => p.evaluate(() => { const tok = n => { const d = document.create
   let { ctx, p } = await open(b, seeker, 390, 844, 'discover');
   let L = await look(p);
   ok(isBand(L, 'lav') && L.page === 'rgb(255, 255, 255)' && L.left === 0 && L.right === L.W && Math.abs(L.gap) <= 1,
-    'Discover: the greeting sits on its band, a pale blue that deepens towards its foot (the page\'s cream, flat, from 17 to 22 Nov), over a white page, edge to edge, straight under the top bar: ' + JSON.stringify({ bg: L.bandBg, left: L.left, right: L.right, gap: L.gap }));
+    'Discover: the greeting sits on its band, a soft grey that deepens towards its foot (a pale blue from 22 Nov to 19 Dec), over a white page, edge to edge, straight under the top bar: ' + JSON.stringify({ bg: L.bandBg, left: L.left, right: L.right, gap: L.gap }));
   ok(L.onBand && L.headBg === L.bandBg, 'the top bar is part of the band (the colour of its top): ' + L.headBg);
   ok(L.sheet && L.sheetBg === L.page && L.sheetR === '30px' && L.toFirst >= 40 && L.toFirst <= 64, 'the white page comes up over the band\'s foot again as a sheet with round corners: the search starts ' + L.toFirst + 'px under the greeting\'s last line');
   ok(L.colours.every(c => c === L.text || c === L.ink) && L.kw.join() === 'get along' && L.kwColours.join() === L.orange && L.minPlain >= 4.5 && L.minRatio >= 3 && L.pill === 'rgb(255, 255, 255)',
-    'words on the band are charcoal (lowest contrast ' + L.minPlain.toFixed(2) + ':1), but for the one key word of the headline ("' + L.kw.join() + '") in the orange-red, which is big and reads at ' + L.minRatio.toFixed(2) + ':1; the contacts pill is white');
+    'words on the band are near-black (lowest contrast ' + L.minPlain.toFixed(2) + ':1), but for the one key word of the headline ("' + L.kw.join() + '") in the logo\'s orange, which is big and reads at ' + L.minRatio.toFixed(2) + ':1; the contacts pill is white');
   ok(L.h1 && /DM Serif/.test(L.h1.fam) && L.h1.size >= 30 && L.h1.size <= 36 && L.h1.lines <= 3, 'the headline on the band is the serif at ' + (L.h1 && L.h1.size) + 'px on a phone (26px until 17 Nov), on ' + (L.h1 && L.h1.lines) + ' lines');
   const first = await p.evaluate(() => { const v = $('vibeRow'), c = document.querySelector('#cards .card'); return { row: v && !v.hidden ? Math.round(v.getBoundingClientRect().top) : null, card: c ? Math.round(c.getBoundingClientRect().top) : null }; });
   ok((first.row !== null ? first.row : first.card) < 844 - 120, 'homes still start on the first screen: ' + JSON.stringify(first));
@@ -83,13 +87,13 @@ const bar = p => p.evaluate(() => { const tok = n => { const d = document.create
   let B = await bar(p);
   ok(B.radius >= 30 && B.alpha >= .7 && B.alpha < 1 && B.blur && B.left >= 12 && B.right >= 12 && B.bottom >= 10, 'bottom bar: a frosted pill floating above the edge: ' + JSON.stringify({ radius: B.radius, alpha: B.alpha, blur: B.blur, left: B.left, right: B.right, bottom: B.bottom }));
   ok(B.names.join() === 'Discover,Tribe,Parties,Splits,Market' && B.icons && !B.cut.length, 'every place keeps its icon and its name (Passes left the bar on 15 Nov: p29): ' + B.names.join(' · '));
-  ok(B.cur.view === 'discover' && B.cur.bg === B.tok.soft && B.tok.soft === 'rgb(255, 241, 236)' && B.cur.color === B.tok.orangeText && B.cur.icon === B.tok.orange && B.cur.radius >= 24 && B.idle === B.tok.inkSoft, 'the screen you\'re on is a pill of the palest pink in the white bar, with its icon and its name in the orange (not a black button): ' + JSON.stringify(B.cur));
-  // other screens: the same pill on the tab; the band at the top of each screen is its own pastel (all were the page's cream from 17 to 22 Nov; p27 walks every band)
+  ok(B.cur.view === 'discover' && B.cur.bg === B.tok.soft && B.tok.soft === 'rgb(238, 237, 235)' && B.cur.color === B.tok.orangeText && B.cur.icon === B.tok.orange && B.cur.radius >= 24 && B.idle === B.tok.inkSoft, 'the screen you\'re on is a pill of soft grey in the white bar (a step deeper than a band), with its icon and its name in the orange (not a black button): ' + JSON.stringify(B.cur));
+  // other screens: the same pill on the tab; the band at the top of each screen is the same soft grey (its own pastel from 22 Nov to 19 Dec; p27 walks every band)
   for(const [view, name, col] of [['tribe', 'Tribe', 'mint'], ['parties', 'Parties', 'sun'], ['splits', 'Splits', 'blush'], ['market', 'Market', 'butter']]){
     await p.goto(U + '#' + view); await p.waitForTimeout(1100); await closeDlgs(p); await p.waitForTimeout(250);
     B = await bar(p); L = await look(p);
     ok(B.cur && B.cur.view === view && B.cur.bg === B.tok.soft && B.cur.icon === B.tok.orange && B.cur.color === B.tok.orangeText && isBand(L, col) && L.onBand && L.headBg === PASTEL[col][0] && L.sheet && L.minPlain >= 4.5 && L.kw.length === 1 && L.kwColours.join() === B.tok.orange && L.minRatio >= 3,
-      name + ': the tab is the pale pink pill with the orange icon and name; the band and the top bar are this screen\'s pastel (' + col + ', ' + L.bandBg + '), one key word in the orange: "' + L.kw.join() + '"');
+      name + ': the tab is the soft grey pill with the orange icon and name; the band and the top bar are the soft grey (' + col + ', ' + L.bandBg + '), one key word in the orange: "' + L.kw.join() + '"');
     if(view === 'market') await p.screenshot({ path: O + '/p26-bar-market.png' }); }
   // Saved and Tribe changed places (Kamal, 15 Nov): Saved is the heart in the top bar, Tribe is in the bottom bar
   await p.goto(U + '#saved'); await p.waitForTimeout(1100); await closeDlgs(p); await p.waitForTimeout(250); L = await look(p);
@@ -104,7 +108,7 @@ const bar = p => p.evaluate(() => { const tok = n => { const d = document.create
   await p.goto(U + '#discover'); await p.waitForTimeout(1100); await closeDlgs(p); await p.waitForTimeout(250); L = await look(p);
   ok(L.onBand && isBand(L, 'lav') && L.headBg === L.bandBg, 'back on Discover: the band and the bar\'s colour return');
   // the strip above the page (the browser's bar; in the Android app the strip behind the clock, which is told through the
-  // native bridge) takes the colour of the top of the screen: the band's pastel, or white once scrolled and under a sheet
+  // native bridge) takes the colour of the top of the screen: the band's grey, or white once scrolled and under a sheet
   await p.evaluate(() => { window.__bars = []; window.FlatmatesNative = { postMessage: s => { const m = JSON.parse(s); if(m.type === 'bars') window.__bars.push(m.color); } }; });
   const strip = () => p.evaluate(() => document.querySelector('meta[name="theme-color"]').content), seen = [await strip()];
   await p.evaluate(() => scrollTo(0, 600)); await p.waitForTimeout(400); seen.push(await strip());
@@ -113,20 +117,20 @@ const bar = p => p.evaluate(() => { const tok = n => { const d = document.create
   await closeDlgs(p); await p.waitForTimeout(500); seen.push(await strip());
   await p.goto(U + '#parties'); await p.waitForTimeout(1200); await closeDlgs(p); await p.waitForTimeout(400); seen.push(await strip());
   const told = await p.evaluate(() => window.__bars.join());
-  ok(seen.join() === '#DDECF8,#FFFFFF,#DDECF8,#FFFFFF,#DDECF8,#FEF0BE' && told.startsWith('#FFFFFF,#DDECF8,#FFFFFF,#DDECF8') && told.endsWith('#FEF0BE'),
-    'the strip above the page follows the top of the screen: Discover\'s blue, white once scrolled past the band, blue again at the top, white under a home\'s page, blue when it closes, Parties\' yellow; and the Android app is told each change: ' + seen.join(' ') + ' | told ' + told);
+  ok(seen.join() === '#F5F5F4,#FFFFFF,#F5F5F4,#FFFFFF,#F5F5F4,#F5F5F4' && told.startsWith('#FFFFFF,#F5F5F4,#FFFFFF,#F5F5F4') && told.endsWith('#F5F5F4'),
+    'the strip above the page follows the top of the screen: the band\'s grey on Discover, white once scrolled past the band, grey again at the top, white under a home\'s page, grey when it closes, grey on Parties; and the Android app is told each change: ' + seen.join(' ') + ' | told ' + told);
   await ctx.close();
 
   // ------------------------------------------------------------ an owner, on a phone
   ({ ctx, p } = await open(b, owner, 390, 844, 'mine'));
   L = await look(p); B = await bar(p);
   ok(isBand(L, 'butter') && L.onBand && L.headBg === L.bandBg && L.left === 0 && L.right === L.W && L.sheet && L.colours.every(c => c === L.text || c === L.ink) && L.kw.join() === 'live' && L.kwColours.join() === L.orange && L.minPlain >= 4.5 && L.minRatio >= 3,
-    'My flat: an apricot band with the top bar in it and the white page over its foot, charcoal words (lowest contrast ' + L.minPlain.toFixed(2) + ':1) and the key word ("' + L.kw.join() + '") in the orange (' + L.minRatio.toFixed(2) + ':1)');
-  ok(B.n === 6 && B.names.join() === 'My flat,Escape,Post,Parties,Splits,Market' && !B.cut.length && B.cur.view === 'mine' && B.cur.bg === B.tok.soft && B.cur.icon === B.tok.orange, 'owner: six places fit, My flat is the pale pink pill: ' + B.names.join(' · '));
+    'My flat: the soft grey band with the top bar in it and the white page over its foot, near-black words (lowest contrast ' + L.minPlain.toFixed(2) + ':1) and the key word ("' + L.kw.join() + '") in the orange (' + L.minRatio.toFixed(2) + ':1)');
+  ok(B.n === 6 && B.names.join() === 'My flat,Escape,Post,Parties,Splits,Market' && !B.cut.length && B.cur.view === 'mine' && B.cur.bg === B.tok.soft && B.cur.icon === B.tok.orange, 'owner: six places fit, My flat is the soft grey pill: ' + B.names.join(' · '));
   await p.screenshot({ path: O + '/p26-home-owner.png' });
   for(const [view, col] of [['escape', 'mint'], ['post', 'butter']]){
     await p.goto(U + '#' + view); await p.waitForTimeout(1100); await closeDlgs(p); await p.waitForTimeout(250); B = await bar(p); L = await look(p);
-    ok(B.cur && B.cur.view === view && B.cur.bg === B.tok.soft && isBand(L, col) && L.onBand, view + ': the tab is the pale pink pill; the band is this screen\'s pastel (' + col + ')'); }
+    ok(B.cur && B.cur.view === view && B.cur.bg === B.tok.soft && isBand(L, col) && L.onBand, view + ': the tab is the soft grey pill; the band is the soft grey (' + col + ')'); }
   await ctx.close();
   // six places still fit on small phones, names whole
   for(const w of [320, 360]){ ({ ctx, p } = await open(b, owner, w, 700, 'mine')); B = await bar(p);
