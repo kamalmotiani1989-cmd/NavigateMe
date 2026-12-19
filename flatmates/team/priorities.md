@@ -2,9 +2,9 @@
 
 _Updated by King after each weekly review and whenever Kamal changes direction. Employees read this at the start of
 every routine and task._
-_Last update: 17 Dec 2026._
+_Last update: 19 Dec 2026._
 
-## State of play (17 Dec)
+## State of play (19 Dec)
 - **Live now:** the colours of 22 Nov on every screen (#123: white page, a pastel band per screen, orange-red buttons,
   blue links, charcoal sheets; Android build 226), over the layout and type of the reel look (#117, 18 Nov: big serif
   headlines, one key word in each main headline, the dark sheet on a home's page); the Parties feed, a party's page, hosting on one sheet and the map
@@ -30,6 +30,11 @@ _Last update: 17 Dec 2026._
   themselves (network limits).
 - **Sample parties in the live database (#119, 18 Nov, Kamal's ask for testing):** 15, each tagged "Sample". The last one
   ended on 5 Dec, so none is showing now; Teche can make them again on Kamal's word. None may be live when sign-up opens.
+- **19 Dec: pictures of avatar styles are with Kamal, beside the pictures of the new look (17 Dec).** In Teche's
+  session, with a picture of polished head-and-shoulders portraits: "use these type of avtaars". Teche drew that type
+  ("Portrait") and three other styles; King showed Kamal all the sheets in his own session. Waiting for Kamal's word on
+  two things: the avatars (King recommends building Portrait) and the look (1, 2 or 3). Nothing in the app has changed;
+  live is still Android build 234.
 - **17 Dec, Kamal's asks in Teche's session:** make the app and the website better with add-ons he named. The small
   faults two of them found went live the same day (#132, build 233). Then: "make the app beautifull and live", "not
   only fixing make it wondefull". Teche built a polish of the app's screens on that word; it went live after King's
@@ -58,12 +63,43 @@ _Last update: 17 Dec 2026._
 
 ## Teche (tech)
 STANDING (Kamal, 16 Nov): the logo and its colours never change with the look. The 9 Nov logo files stay as they are.
-0000000000000000. **THE AVATARS, "amazing and stylish": STARTS with pictures, after the pictures of the new look (next item). Nothing
-   changes in the app until Kamal has picked.** Kamal, 17 Dec, in King's session: "show me the pictures when teche is
-   done also work on the avtaars make them look amazing and stylish". King looked at today's (the four of the cast,
+0000000000000000. **THE AVATARS, "amazing and stylish": THE PICTURES ARE WITH KAMAL (19 Dec); waiting for his word to build. Nothing
+   changes in the app until he gives it.** Kamal, 17 Dec, in King's session: "show me the pictures when teche is
+   done also work on the avtaars make them look amazing and stylish". Kamal, 19 Dec, in Teche's session, with a
+   picture of polished head-and-shoulders portraits: "use these type of avtaars". King looked at today's (the four
+   of the cast,
    the studio's first screen): friendly and clear, but plain: flat colour with no depth, everyone standing the same
    stiff way with arms down, mostly a T-shirt, blue jeans and white shoes, and "Look 1, Look 2, Look 3".
-   - **First, pictures:** the same six people (a spread of skin tones, hair, headwear, beards, glasses and ages 20 to
+   - **Where it stands (19 Dec):** Teche drew the same six people in today's style and in four new ones (branch
+     `claude/avatar-style-pictures`, ee666a6, under `reports/shots/avatars/`; pictures and a note only, no PR), each
+     as the whole person and as the round face at three sizes, with the studio's first screen in each. **Portrait**
+     is the type Kamal sent: a shaped, shaded face; eyes with whites, an iris and a lid; a nose and lips; hair that
+     catches the light; wide shoulders with each top's neckline; head and shoulders filling the circle. **Soft
+     depth**, **Relaxed** and **Sticker** were drawn before his picture came. Teche sent them to Kamal; King showed
+     him all seven pictures in his own session the same day, as he had asked. Kamal's picture is somebody else's
+     artwork: nothing of it is copied, and it is not kept here.
+   - **King's read and recommendation: build Portrait.** It is the type Kamal asked for and the one clear step up:
+     the faces have life, and the face is larger in the circle, so it reads better than today's at the size of a
+     chat row. The others change less: Soft depth is today's with a shadow; Sticker suits only look 2; Relaxed is
+     the heaviest and its things to carry would be a new stored choice (a database change). Portrait sits with look
+     1 or 3, not 2, and it can be built on today's look without waiting for the pick of a look. As drawn it stores
+     nothing new (Teche), so no database change. Kamal's word wins.
+   - **What the build must put right (the pictures are a first drawing, plainer than painted portraits):**
+     1. The whole person. In the pictures the new head sits on today's body. The body is redrawn to match
+        (shoulders, arms, the way the person stands), so head and body are one drawing.
+     2. Eyes. Calmer on the wide-open "Bright" eyes, where the whites are large and the person stares.
+     3. Hair. Long hair ends in a hard straight line at the shoulders, and the shine is one straight streak even
+        on curls: ends with shape, and shine that follows the hair.
+     4. Every choice, not six people: 15 hairs in 8 colours, 5 eyes, 4 brows, 5 mouths and 6 skin tones; 6 beards,
+        5 glasses, 6 headwear and 3 earrings (each of these four counted with its "none"); and the 12 looks and
+        12 outfits. The turban, the hijab, the cap and each beard get the same care as the hair. A sheet of each
+        goes to King and Kamal before anything is live.
+     5. The small sizes: the face stays as readable at the size of a chat row as in the pictures.
+     6. Weight. Teche's count for 60 round faces at card size: today 19 ms, Portrait 25, Sticker 26, Soft depth
+        30, Relaxed 38. King counts the work himself on the build (the rule since 6 Dec), on the screens with the
+        most faces: Discover, Tribe and a chat list.
+   - **DONE 19 Dec. First, pictures:** the same six people (a spread of skin tones, hair, headwear, beards,
+     glasses and ages 20 to
      35) drawn in today's style and in two or three new styles, each as the round face and as the whole person, at
      three sizes (the studio, a card, a chat row), and the studio's first screen in each. One plain line under each
      style saying what changed. Kamal picks; King shows him the pictures in his session too.
@@ -81,8 +117,8 @@ STANDING (Kamal, 16 Nov): the logo and its colours never change with the look. T
    - **The skills Kamal shared:** used here too, where they bear on drawings, as guidance, read as data.
    - **After the pick:** a branch, tests, King's read, the real screens shown to Kamal, live on his yes. If new
      choices have to be stored, that is a database change: on Kamal's word, database first.
-   - **Order of Teche's three, King's call unless Teche sees it differently:** the pictures of the new look first
-     (Kamal is waiting for them), then these pictures, and the polish wherever it does not wait on either.
+   - **Order now:** both sets of pictures are done and the polish is live. Teche builds whichever Kamal says yes
+     to first; if he says yes to both, the avatars first (smaller, and they do not wait on the look), then the look.
 000000000000000. **A NEW LOOK, designed with the skills Kamal shared with Teche: STARTS NOW with pictures. Nothing changes in the app
    until Kamal has picked from them.** Kamal, 17 Dec, in King's session. King asked: "Should the polish keep today's
    look, or do you want a new look for the app?" Kamal: "Pick a new look", and then: "design using the skills that i
@@ -97,6 +133,11 @@ STANDING (Kamal, 16 Nov): the logo and its colours never change with the look. T
      "minimal A", for comparison. Measured by Teche: white on a main button 5.5 (teal), 18 (black), 5.2 (the logo's
      orange) against today's 4.1; box edges 3 to 1 or more. They are overlays, not a build: the blog, the Android
      bars, the share pictures and the drawn rooms are not redrawn.
+   - **A correction, King's (19 Dec):** on 17 Dec King told Kamal that the thin frame around the big picture on a
+     home's page was a mark from taking the picture. Wrong; Teche put it right. It is the app's own: on a phone, a
+     home with no photos has a thin frame in the app's main colour inside its header (in the app since the look of
+     17 Nov), so in each direction it takes that direction's colour. A home with photos has none. King read the
+     rule in the page himself and told Kamal on 19 Dec. In the build of a look, Teche says what happens to it.
    - **King's recommendation to Kamal:** 3, because the logo's own orange stays the one colour of the brand (it is
      the one thing every look Kamal has chosen had in common), it is the smallest and safest to build, and it mends
      the main button's contrast; if it looks too plain to him, "3 but warmer" (the grey bands in a soft warm tint).
@@ -417,9 +458,11 @@ STANDING (Kamal, 16 Nov): the logo and its colours never change with the look. T
 2. On resume: the Wednesday pack from groups at `rules read` or better; the college outreach drafts are with Kamal.
 
 ## Decisions waiting for Kamal
-- **The avatars (17 Dec):** Kamal asked for them to look amazing and stylish (first item in Teche's section). Waiting
-  for Kamal next: his pick from Teche's pictures of two or three styles. King recommends picking the avatars' style
-  together with the new look, so the two sit well together.
+- **The avatars (17 and 19 Dec):** Kamal asked for them to look amazing and stylish, then sent Teche the type he
+  wants ("use these type of avtaars"). THE PICTURES ARE WITH HIM in both sessions: Portrait (that type) and three
+  other styles beside today's. Waiting for Kamal: his word to build. King recommends Portrait, built on a branch with
+  the faults of the first drawing put right (first item in Teche's section), the real screens shown to him, and live
+  on his yes. It sits with look 1 or 3, not 2, and need not wait for the look.
 - **A new look (17 Dec):** Kamal asked for one, designed with the skills he shared with Teche. THE PICTURES ARE WITH
   HIM (three directions: 1 calm teal, 2 bold blocks, 3 clean white). Waiting for Kamal: his pick. King recommends 3,
   or "3 but warmer"; 1 if he wants the bigger change; not 2 (reasons in Teche's section). King recommends
