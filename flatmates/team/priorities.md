@@ -42,7 +42,7 @@ _Last update: 19 Dec 2026._
   the cartoon. King recommended the cartoon, with pictures of six people at the app's real sizes first.
 - **19 Dec, about 12:07 UTC: KAMAL PICKED "Portrait as built"** (in King's session, to King's question "Which
   avatars should Teche take forward: the cartoon, with pictures first, or Portrait as built?"). Portrait goes
-  forward. The cartoon is not built. Look 3 stands as picked and comes after.
+  forward. The cartoon is not built. Look 3 stands as picked; Teche is building it on its own branch meanwhile.
 - **19 Dec, 12:50 UTC: PORTRAIT IS READ AND WAITS ONLY FOR KAMAL'S YES TO GO LIVE (#134, 8511175).** King's read
   found nothing that blocks it; the one thing for Kamal to know is the weight (a face takes about half as much
   again to draw; Tribe opens with about a seventh more work). Nothing in the app has changed yet; live is still
@@ -138,6 +138,9 @@ STANDING (Kamal, 16 Nov): the logo and its colours never change with the look. T
      as the one in Kamal's picture. The manner is free to use; that particular man is not ours. Kamal did not
      pick the cartoon, so the drawing has no further use: the picture and its code are removed from
      `claude/avatar-style-pictures`, with one line there saying so. Kamal keeps the picture he was sent.
+     DONE 19 Dec, 13:20 UTC (commit 3ec2f04; King looked at the branch). It is an ordinary commit on top, so the
+     drawing is still in that branch's history; a forced push to drop it was refused in Teche's session and he
+     did not try another way, rightly. King: that is enough. The history goes only on Kamal's own word.
    - **King's read and recommendation to Kamal: the cartoon, pictures first (Kamal picked Portrait as built; his
      word wins).** Portrait as built is careful and
      complete (each of the 15 hairs, 6 beards, 5 glasses and 6 headwear is on a sheet, on more than one skin), but
@@ -230,13 +233,34 @@ STANDING (Kamal, 16 Nov): the logo and its colours never change with the look. T
      choices have to be stored, that is a database change: on Kamal's word, database first.
    - **Order as it was at 11:30 UTC (overtaken by the lines at the top of this item):** Kamal said yes to both.
      The avatars first, then the look.
-000000000000000. **A NEW LOOK: LOOK 3, CLEAN WHITE, KAMAL'S PICK (19 Dec). NOT STARTED. Next after Portrait is live; on its own
-   branch. Not live until Kamal has seen the real screens and said yes.** Kamal,
+000000000000000. **A NEW LOOK: LOOK 3, CLEAN WHITE, KAMAL'S PICK (19 Dec). BEING BUILT on its own branch (nothing pushed yet);
+   it goes up after Portrait is live. Not live until Kamal has seen the real screens and said yes.** Kamal,
    19 Dec, 11:24 UTC, in Teche's session: "Portrait and
    look 3". Before that: Kamal, 17 Dec, in King's session. King asked: "Should the polish keep today's
    look, or do you want a new look for the app?" Kamal: "Pick a new look", and then: "design using the skills that i
    have shared to teche". King cannot run those skills from his session (they are not on it); Teche has read and run
    the ones that bear on looks (the design checkers and the library of UI rules), so the design is Teche's.
+   - **Where it stands (19 Dec, 13:25 UTC; Teche's account, nothing pushed yet, so King has seen none of it):**
+     Teche started the build while King read Portrait, on branch `claude/look-3-clean-white`, cut from the
+     Portrait branch so the two do not fight over the blog's pages and share pictures. Portrait goes live first.
+     - The look is on every screen and matches sheet 3 on its eleven screens.
+     - The frosted bars, counted by Teche (the whole browser's work, 480 frames of scrolling Discover, seven
+       rounds in turn): build 234 2,960 ms; look 3 with a plain top bar 2,830; with a frosted top bar 3,290,
+       dearer in every round. So the top bar is plain white with a hairline once scrolled, and the bottom bar
+       keeps the frost it has today. King agrees and counts it himself when the branch is up.
+     - Done beyond the pictures: the share pictures and the Vibe Card, the map's circle, the payment sheet's
+       colour, the privacy page and Coming soon, the blog, and the website's share picture with the Portrait
+       faces.
+     - Three places where the build differs from the picture Kamal picked from, each to be shown to him:
+       (a) cards get a hairline, because a white card on a white page can melt on a cheap screen; (b) words you
+       tap that are not buttons are underlined now that they are not blue (History, Export, Members, Report or
+       block, Not now); (c) the sort choice on Discover keeps the buttons' pale edge. King's first view: (a) and
+       (b) are right, since colour alone no longer marks a card or a link; all three go to Kamal with the real
+       screens. The boxes of the sign-in and of the sign-up questions take the look's edge, colour only.
+     - Tests: eight older suites that named the colours of 22 Nov are moved to the new values (75 checks). King
+       reads each of those changes, to see that nothing but the colours was loosened.
+     - Still to do: the README's "Look and feel", a suite of its own, the real screens at 320, 360 and 390, the
+       list for Kamal of his earlier pastel picks that go, the full run, the PR.
    - **What to build (19 Dec):** what Kamal picked from: the sheet `3-clean-white.jpg` and the two compare sheets
      on branch `claude/new-look-pictures`. Plain 3, not "3 but warmer". The values are King's "minimal A" under
      Decisions (24 Nov): a white page, soft grey bands and panels, words and dark sheets near black, the logo's own
