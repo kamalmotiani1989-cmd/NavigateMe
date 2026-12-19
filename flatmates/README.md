@@ -947,8 +947,8 @@ not kept here. What the app's own drawing code now does, for every person and ev
   change); an avatar somebody made before means what it meant; the flatmate type's scene and prop; the movement
   (breathing, the blink, the wave) and "reduce motion"; no photos; nothing loaded from outside.
 - **Weight:** light is a handful of gradients a person (five at most), with no mask and no filter. Sixty round
-  faces at card size take 29 ms of the page's work in a test browser where they took 18 ms. A person drawn still
-  is drawn without the waving arm.
+  faces at card size take about 27 ms of the page's work in a test browser where they took about 17 ms (about 1.6
+  times). A person drawn still is drawn without the waving arm.
 - **The blog** draws its covers from the same module, so its pages and share pictures were built again.
 - Not built: Relaxed (a hand on the hip, things to carry), Soft depth and Sticker, which were drawn as pictures
   beside it. A thing to carry would be a new stored choice.
