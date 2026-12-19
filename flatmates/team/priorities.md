@@ -43,7 +43,7 @@ _Last update: 19 Dec 2026._
 - **19 Dec, about 12:07 UTC: KAMAL PICKED "Portrait as built"** (in King's session, to King's question "Which
   avatars should Teche take forward: the cartoon, with pictures first, or Portrait as built?"). Portrait goes
   forward. The cartoon is not built. Look 3 stands as picked and comes after.
-- **19 Dec, 12:55 UTC: PORTRAIT IS READ AND WAITS ONLY FOR KAMAL'S YES TO GO LIVE (#134, 8511175).** King's read
+- **19 Dec, 12:50 UTC: PORTRAIT IS READ AND WAITS ONLY FOR KAMAL'S YES TO GO LIVE (#134, 8511175).** King's read
   found nothing that blocks it; the one thing for Kamal to know is the weight (a face takes about half as much
   again to draw; Tribe opens with about a seventh more work). Nothing in the app has changed yet; live is still
   Android build 234.
@@ -76,7 +76,7 @@ _Last update: 19 Dec 2026._
 ## Teche (tech)
 STANDING (Kamal, 16 Nov): the logo and its colours never change with the look. The 9 Nov logo files stay as they are.
 0000000000000000. **THE AVATARS: PORTRAIT AS BUILT, KAMAL'S PICK (19 Dec, about 12:07 UTC, in King's session: "Portrait as built").
-   #134, branch `claude/portrait-avatars`, 8511175. KING HAS READ IT (19 Dec, 12:55 UTC): nothing blocks it. IT WAITS
+   #134, branch `claude/portrait-avatars`, 8511175. KING HAS READ IT (19 Dec, 12:50 UTC): nothing blocks it. IT WAITS
    ONLY FOR KAMAL'S YES TO GO LIVE; his pick was of which to take forward, not yet that yes. The cartoon is not
    built.** Before that: Kamal, 19 Dec, 11:57 UTC, in Teche's session, after
    four real screens of the Portrait build, with three pictures of one person in three styles: "cant you create an
@@ -133,6 +133,11 @@ STANDING (Kamal, 16 Nov): the logo and its colours never change with the look. T
      hair with strands, a jacket, a circle in two colours), large, at card and chat-row size and in three
      colourings: `cartoon-first-drawing.jpg` on branch `claude/avatar-style-pictures` (43bee31). Kamal's three
      pictures are somebody else's artwork: not kept, nothing copied.
+   - **The cartoon proof comes off the public branch (King to Teche, 19 Dec, 12:53 UTC).** Teche drew every curve
+     himself and traced nothing, but to let Kamal compare like with like he drew a man of the same description
+     as the one in Kamal's picture. The manner is free to use; that particular man is not ours. Kamal did not
+     pick the cartoon, so the drawing has no further use: the picture and its code are removed from
+     `claude/avatar-style-pictures`, with one line there saying so. Kamal keeps the picture he was sent.
    - **King's read and recommendation to Kamal: the cartoon, pictures first (Kamal picked Portrait as built; his
      word wins).** Portrait as built is careful and
      complete (each of the 15 hairs, 6 beards, 5 glasses and 6 headwear is on a sheet, on more than one skin), but
