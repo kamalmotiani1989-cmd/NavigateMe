@@ -37,3 +37,17 @@ A new small thing to carry (Relaxed) would be a new stored choice, which is a da
 
 `styles.js` and `people.js` are the working material: the styles are built on a copy of the app's drawing module
 that hands out its inner parts. They are not loaded by the app.
+
+## 19 Dec, later: "cant you create an avtaar like this"
+
+After the Portrait build was shown to him on real screens (branch `claude/portrait-avatars`, not merged), Kamal sent
+three more pictures of one man with swept dark hair and a short beard: a 3D render, a flat cartoon with bold outlines,
+and a comic drawing with outlines and hard shadows. They are somebody else's artwork and are not kept here.
+
+- `cartoon-first-drawing.jpg`: one person drawn by code in the manner of the second picture (bold dark outlines, big
+  eyes with two lights, thick brows, an open smile, hair with strands, a jacket with a collar and stripes, a gradient
+  circle), large, at card and chat-row size, and in two more colourings. `cartoon.js` is that drawing.
+- What can and cannot be done by the app's own drawing: the second picture's kind, yes; the third's, partly (outlines
+  and hard shadows, not the fine line work); the first is a 3D render, which code that draws shapes cannot make.
+- It is one head, one hair, one beard and one top. Building it means drawing every choice again in this manner
+  (15 hairs, 6 beards, 6 headwear, 5 glasses, 9 tops, the whole person). Waiting for his word on which to build.
