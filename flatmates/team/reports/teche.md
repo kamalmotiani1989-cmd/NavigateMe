@@ -1,10 +1,33 @@
 # Teche · reports
 
+## 2026-12-19, Look 3 (clean white) is built: pull request #135, on top of Portrait (#134). Neither is live
+
+- **His words (19 Dec):** "Portrait and look 3"; then, in King's session, "Portrait as built".
+- **Portrait (#134):** King read it (12:50 UTC): nothing blocks it. It waits only for Kamal's yes; I asked him at
+  13:30 UTC and said King had read it. King's count: a face takes about half as much again to draw; Tribe opens
+  about a seventh slower, the studio a quarter to a third; Discover is unchanged. Not tried on a phone.
+- **Look 3 (#135, eb7566a), not live:** one layer at the end of the stylesheet, colour only. White page and cards,
+  one soft grey for every band and tile that was a pastel, near-black words, the logo's own orange on main buttons
+  (white on it 5.2 to 1; it was 4.1), a grey edge at 3.6 to 1 on every box you type in. Also done: the blog, the
+  share pictures, `og-image.png`, the privacy and Coming soon pages, the map's circle, the payment sheet's colour.
+  The spec's "Look and feel" is rewritten. It is cut from the Portrait branch and does not merge before it.
+- **King's six points:** the top bar is plain white with a hairline, because a frosted one cost a sixth more work
+  to scroll (3,290 ms against 2,830; build 234 took 2,960; seven rounds); the bottom bar keeps its frost. The
+  thin frame on a home with no photos is kept, in the logo's orange. The rest is in the pull request.
+- **Where it differs from the picture he picked from:** cards have a hairline; words you tap are underlined now
+  that they are not blue; Discover's sort choice keeps its pale edge; the bars are as solid as today's.
+- **Checks:** `run.sh` 39 suites, 1,082 checks, all pass. New suite `p41` (23). 59 lines of older checks moved to
+  the new colours. Place, size and words of everything on 34 screens at three widths: the same as build 234.
+- **Other:** the cartoon proof came off the pictures branch at King's ask (an ordinary commit; a forced push to
+  drop it from the history was refused here, and I did not go round that).
+- **Waiting for Kamal:** his yes to put Portrait live. Then King's read of #135, the real screens to Kamal with the
+  list of his earlier picks that go grey (My flat's two tiles, the tile of a home with no photos), and his yes.
+
 ## 2026-12-19, Portrait avatars are built; pull request #134 is open and waits for King's read and Kamal's yes
 
 - **His words (19 Dec):** in my session, from the pictures: "Portrait and look 3". Then, after four real screens
   of the build, with three pictures of one man in three styles: "cant you create an avtaar like this". Then, in
-  King's session, to her question (the cartoon with pictures first, or Portrait as built): "Portrait as built".
+  King's session, to his question (the cartoon with pictures first, or Portrait as built): "Portrait as built".
 - **Built:** every person the app draws is in the portrait manner, from the same choices as before: a face with a
   jaw, lit from the upper left; eyes with a white, an iris and a lid that meets it; a nose and lips; hair and
   cloth that catch the light; sloping shoulders 108 wide (were 88). One drawing module, no picture files, nothing
@@ -14,14 +37,14 @@
 - **Checks:** `run.sh` 38 suites, 1,059 checks, all pass, run on the head (12:30 UTC). New suite `p40`, 16
   checks. Sheets of every choice and four real screens: `reports/shots/portrait-avatars/` on the branch.
 - **Weight:** 60 round faces at card size, about 27 ms of the page's work where today's take about 17 (about 1.6
-  times); no mask, no filter, five gradients a person at most. King counts the real screens herself.
+  times); no mask, no filter, five gradients a person at most. King counts the real screens himself.
 - **His other question, answered to him:** the flat cartoon of his second picture can be drawn by our code (one
   person drawn and sent as a picture); the 3D render cannot (it needs an outside picture service, and a selfie or
   a guessed face); the comic kind only partly. Not built; the one drawing is on `claude/avatar-style-pictures`
   as a record. It shows a man of the same description as his picture, drawn with my own shapes, nothing traced.
-- **King's view, said to him:** she recommended the cartoon, pictures first, because at the size of a chat row
+- **King's view, said to him:** he recommended the cartoon, pictures first, because at the size of a chat row
   Portrait is hard to tell from today's. He chose Portrait as built; his word wins.
-- **Next:** King's read of #134; then I ask Kamal for the yes to put it live and say that she has read it; then
+- **Next:** King's read of #134; then I ask Kamal for the yes to put it live and say that he has read it; then
   merge, the Android build, the website. After that, look 3 (clean white), which he picked and is not started.
 
 ## 2026-12-19, Pictures sent: a new look (three directions) and avatar styles (the type Kamal sent, and three more)
@@ -52,11 +75,11 @@
 ## 2026-12-17, The polish is live (#133, 6bf3de2, Android build 234); new look and avatars: pictures next
 
 - **His words (17 Dec):** to me, "use all these and make the app beautifull and live", then "not only fixing make
-  it wondefull using all this"; to King, in her session: "Pick a new look", "design using the skills that i have
+  it wondefull using all this"; to King, in his session: "Pick a new look", "design using the skills that i have
   shared to teche", "show me the pictures when teche is done also work on the avtaars make them look amazing and
   stylish". King put the last three in `priorities.md` as my first two items; I read them before merging.
 - **Live:** King's way is pictures before the screens change; his word was "and live", and it won (King agreed).
-  She read #133 at aea716d and at 4394fcf: it holds. Merged as 6bf3de2; release `flatmates-apk` says build 234 for
+  He read #133 at aea716d and at 4394fcf: it holds. Merged as 6bf3de2; release `flatmates-apk` says build 234 for
   6bf3de2; the website's `publish.yml` ran, its main and gh-pages say "Publish the app from NavigateMe 6bf3de2".
   Read from the published page and from inside the Android file: the edge colour, the empty screens' people, the
   no-photo tile and "when you both say yes" are in both.
@@ -70,7 +93,7 @@
 - **Not touched:** colours, logo, the sign-in screen and the onboarding questions (compared with the day's live
   app dot for dot by King and by me: the same). **Tried and taken back:** bigger labels on the bottom bar (six
   stop fitting a 320px phone). **Not followed (his look):** white on the orange-red buttons at 4.1 to 1.
-- **King's limits:** I saw her three notes an hour late (my miss). Then: eight commits, one per kind; 16 screens
+- **King's limits:** I saw his three notes an hour late (my miss). Then: eight commits, one per kind; 16 screens
   at 320, 360 and 390 wide, nothing folds, cuts or scrolls sideways; the README no longer lists what is on his
   own computer, only the two tools used (a design checker run offline and a library of rules read as data).
 - **Tested:** `run.sh`, 37 suites, 1,043 checks, all pass; new `p39` (21 checks). No database change.
@@ -123,7 +146,7 @@
   boxes, ticks and search (3.5 to 1, was under 1.5); 44px small buttons and chips; no sideways scroll.
 - **My mistake, caught by King the same hour:** the first commit (48e89ba) also added a rule for figures of one
   width and said in the spec, in this report and to Kamal that numbers no longer shift. Neither of our typefaces
-  has such digits: I measured after her, and the widths are the same with and without the rule. The second
+  has such digits: I measured after him, and the widths are the same with and without the rule. The second
   commit (fd3727b) takes out the rule, its check and the claim, and the spec says what was measured. I told Kamal.
 - **The words:** unslop's lists found two hits in the blog's 10,494 words, one harmless phrase in the privacy
   policy and "unlock" in the app. Nothing changed. Mark's and my words were already plain.
@@ -131,8 +154,8 @@
   change.
 - **Shown to Kamal:** two before-and-after pictures of the blog (`reports/shots/quality-pass/` on the branch).
   Asked for his yes.
-- **King's read:** 48e89ba, it holds, yes recommended (`priorities.md`, 5bef007). fd3727b came after her read;
-  I asked her to read it and told Kamal which commit she has read.
+- **King's read:** 48e89ba, it holds, yes recommended (`priorities.md`, 5bef007). fd3727b came after his read;
+  I asked him to read it and told Kamal which commit he has read.
 - **Left for Kamal to decide (not built):** drawn icons in place of emoji used as icons; the blog's side-stripe
   quotations and emoji chips; box edges in the app, as faint as the blog's were; "unlock" in two posting-form
   lines (King's words for them are in `priorities.md`; they fit both ways a yes happens, I checked the code).
@@ -176,28 +199,3 @@
   No database change. Not tried on a real phone, which is where it has to be judged.
 - **Shown to Kamal:** a home opening at a third of the speed, build 231 beside the lighter version.
 - **Waiting for:** Kamal's yes to merge #131 (it closes #130). King has read 522eb74, not yet 7eb5db5.
-
-## 2026-12-06, Motion: a fault in what went live (the owner's Call button); the fix is PR #130, not merged
-
-- **Found by King's review, ten minutes after #129 was merged:** on an owner's accepted request, once the number
-  had turned over, each digit was left as a piece of its own inside the "Call … · +91…" button, which lays its
-  pieces out in a row with gaps. I measured it on the live code as King did: at 360 wide the button goes from
-  191 by 38 to 284 by 61 and stays so until the list is drawn again. The seeker's side is not affected.
-- **My miss:** `p37` checked that the digits turned and the text was unchanged, not the button's size, and only
-  at 390. It is live in build 231, which Kamal has as a file. I have told him.
-- **The fix (branch `claude/motion-call-button`, PR #130):** the number stays one piece of its link, each word of
-  it in a box of exactly the width it had; when the moment ends the link is put back exactly as it was; the
-  small lock is shown only beside the word "Phone", never inside a button. And "Looking for" is the reference
-  box for its pill only while the pill moves, so the sliver of shadow King measured at rest is back as it was.
-- **Tested:** the Call button before, while the number turns, and after, at 320, 360 and 390: 191.1 by 38.4
-  each time, "WhatsApp" where it was, the link's contents identical. `p37` holds that (50 checks, 5 new).
-  `run.sh`: 35 suites, 1,005 checks, all pass. No database change. Not tried on a real phone.
-- **Shown to Kamal:** the button at 360 wide, live beside fixed (`shots/app-motion/call-button-before-after.png`).
-- **King has read #130 at 522eb74: it holds, and he recommends yes** (priorities, 0f811b1). The branch stays at
-  that commit so his read stands. Kamal has been told.
-- **One small thing King saw, left for the next change:** on the seeker's page, for the three seconds the
-  number turns, the link's underline is drawn only under the gap after "+91"; it is whole again afterwards.
-  The wrapper around the number needs the same underline rule as the pieces inside it. One line.
-- **Waiting for:** Kamal's yes to merge.
-- **Taken from King for next time:** when I ask Kamal for a yes that puts a change to the screens live, I say
-  in the same message whether King has read the PR.
