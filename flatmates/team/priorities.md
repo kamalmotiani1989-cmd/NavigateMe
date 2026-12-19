@@ -42,8 +42,11 @@ _Last update: 19 Dec 2026._
   the cartoon. King recommended the cartoon, with pictures of six people at the app's real sizes first.
 - **19 Dec, about 12:07 UTC: KAMAL PICKED "Portrait as built"** (in King's session, to King's question "Which
   avatars should Teche take forward: the cartoon, with pictures first, or Portrait as built?"). Portrait goes
-  forward: a PR, King's read of 5571a05 (started at once), then live on Kamal's yes. The cartoon is not built. Look 3
-  stands as picked and comes after. Nothing in the app has changed yet; live is still Android build 234.
+  forward. The cartoon is not built. Look 3 stands as picked and comes after.
+- **19 Dec, 12:55 UTC: PORTRAIT IS READ AND WAITS ONLY FOR KAMAL'S YES TO GO LIVE (#134, 8511175).** King's read
+  found nothing that blocks it; the one thing for Kamal to know is the weight (a face takes about half as much
+  again to draw; Tribe opens with about a seventh more work). Nothing in the app has changed yet; live is still
+  Android build 234.
 - **17 Dec, Kamal's asks in Teche's session:** make the app and the website better with add-ons he named. The small
   faults two of them found went live the same day (#132, build 233). Then: "make the app beautifull and live", "not
   only fixing make it wondefull". Teche built a polish of the app's screens on that word; it went live after King's
@@ -73,8 +76,8 @@ _Last update: 19 Dec 2026._
 ## Teche (tech)
 STANDING (Kamal, 16 Nov): the logo and its colours never change with the look. The 9 Nov logo files stay as they are.
 0000000000000000. **THE AVATARS: PORTRAIT AS BUILT, KAMAL'S PICK (19 Dec, about 12:07 UTC, in King's session: "Portrait as built").
-   Branch `claude/portrait-avatars` (5571a05). NEXT: Teche opens the PR; King reads it in full (started 12:10 UTC);
-   live on Kamal's yes. His pick is of which to take forward; it is not yet the yes to go live. The cartoon is not
+   #134, branch `claude/portrait-avatars`, 8511175. KING HAS READ IT (19 Dec, 12:55 UTC): nothing blocks it. IT WAITS
+   ONLY FOR KAMAL'S YES TO GO LIVE; his pick was of which to take forward, not yet that yes. The cartoon is not
    built.** Before that: Kamal, 19 Dec, 11:57 UTC, in Teche's session, after
    four real screens of the Portrait build, with three pictures of one person in three styles: "cant you create an
    avtaar like this" (King read the line and the stop before it in that session's record). Before that: Kamal,
@@ -84,6 +87,44 @@ STANDING (Kamal, 16 Nov): the logo and its colours never change with the look. T
    head-and-shoulders portraits: "use these type of avtaars". King looked at today's (the four of the cast, the
    studio's first screen): friendly and clear, but plain: flat colour with no depth, everyone standing the same
    stiff way with arms down, mostly a T-shirt, blue jeans and white shoes, and "Look 1, Look 2, Look 3".
+   - **King's read of #134 (19 Dec; the page and the tests at 5571a05, and 8511175 changes one line of the spec
+     only). What held:**
+     1. The tests, run by King: 38 suites, 1,059 checks, all pass (p40 is new, 16 checks). The blog's own check:
+        7 articles, 12 files, all up to date.
+     2. Every choice. 833 people (each hair in each colour; each eye and mouth on each skin; beards, a grey one
+        too; glasses; headwear in each colour over four hairs; earrings; tops, bottoms and shoes in each colour;
+        the 12 looks, the 12 outfits, the 36 flatmate types; avatars saved before the studio; the cast), each as
+        the round face and the whole person, still and moving: 3,332 drawings. All of them parse; nothing is
+        missing; every gradient a person uses is in that person's own picture; no name is in a page twice, so a
+        colour cannot leak from one person to the next. What would be saved passes the app's own check every time.
+     3. The screens. 35 screens at 320, 360 and 390 wide, today's app beside the branch: no sideways scroll,
+        nothing cut off, no tap taken by a neighbour, every avatar in the same place at the same size, every page
+        the same height. A screen with no face is dot for dot the same.
+     4. Saved avatars: nothing new is stored, so no database change; an avatar saved the old way and the new way
+        both draw; a person with no avatar gets the same plain picture as today.
+     5. Movement: the same parts move on the same screens (breathing, the blink, the wave), and with "reduce
+        motion" nothing moves, in both. A still face no longer carries a hidden waving arm.
+     6. No word in the app changed: the change is inside the drawing module. The README says what was built.
+   - **The weight, King's own count (the rule since 6 Dec).** A face takes about half as much again to draw. On
+     a quiet page, 60 round faces at card size: 44 ms of the page's work today, 65 with Portrait; with the
+     processor held back four times, 189 and 298. Teche's count agrees in proportion (17 and 27). On real screens
+     at full speed, the middle of 20 rounds: opening Tribe 207 ms and 235 (about a seventh more); the studio a
+     quarter to a third more (opening it 127 and 158; a tab 97 and 120); Discover 151 and 156, which is noise.
+     The real-screen figures swing a lot between rounds; the quiet-page ones do not. For scale: motion felt
+     heavy on Kamal's phone at two fifths more work and was fine at a tenth more. This is a cost paid once when
+     a screen with faces is drawn, and while the studio's figure moves; screens with no face cost what they did.
+     If Tribe or the studio feels heavy on Kamal's phone, King's order to lighten: the studio's small tiles drawn
+     flat first, then the small faces in lists; the big figure keeps its light.
+   - **Small things, none of which holds it back (sent to Teche):**
+     1. The website's own share picture (`og-image.png`) still shows four faces drawn the old way. Teche's PR
+        already says it is redrawn with look 3; King agrees.
+     2. A bald or covered head still carries the makings of a hair gradient it never uses, and a dress the
+        makings of one for the bottoms: about 200 letters a face. Harmless; tidy when convenient.
+     3. "Classic" and "Bright" eyes are now hard to tell apart on the studio's tiles, and so, less, are Smile,
+        Smirk and Calm. Taste, not a fault; Kamal picked it as built.
+     4. As today, not from this change: the smiling eyes and dark brows are hard to see on the darkest skin.
+     5. Not seen by King: a chat row with another person's face (his demo set-up has no chats); it is the same
+        round drawing as Tribe's rows, and Teche's chat suite passes (66 checks). Not tried by anyone: a phone.
    - **Where it stood at 12:05 UTC, before Kamal's pick.** Portrait: built to King's six points; sheets of every choice and four
      real screens are on its branch under `reports/shots/portrait-avatars/`; Teche's run: 38 suites, 1,059 checks,
      all pass (p40 is new); his count for 60 round faces: about 29 ms against 18. King has looked at the sheets and
@@ -119,7 +160,7 @@ STANDING (Kamal, 16 Nov): the logo and its colours never change with the look. T
      files to store, and either a selfie (Kamal's own rule of 15 Nov: no photos, no selfie scan) or a face that is
      guessed ("You choose everything; nothing is guessed"). A decision for Kamal after sign-up opens, if he still
      wants it.
-   - **Order now (19 Dec, 12:10 UTC):** Portrait first (the PR, King's read, live on Kamal's yes), then look 3.
+   - **Order now (19 Dec):** Portrait first (read; live on Kamal's yes), then look 3.
    - **THE RECORD OF PORTRAIT, below. Teche's plan for the build (19 Dec), to King's six points; King agreed:** the
      body is redrawn inside
      the app's own drawing module (wider sloping shoulders, shaped arms, the way the person stands), so the round
@@ -547,8 +588,10 @@ STANDING (Kamal, 16 Nov): the logo and its colours never change with the look. T
 - **The avatars: PICKED (Kamal, 19 Dec, in King's session: "Portrait as built").** He had asked for another kind
   after seeing Portrait on real screens ("cant you create an avtaar like this", with three pictures); Teche drew a
   cartoon by code; King recommended the cartoon with pictures first, and no to the 3D kind for now. Kamal chose
-  Portrait as built. Waiting for Kamal next: his yes to put it live, after King's read. The cartoon and the 3D kind
-  stay only as a record (first item in Teche's section).
+  Portrait as built. KING HAS READ IT (#134, 8511175): nothing blocks it. Waiting for Kamal: his yes to put it
+  live. King recommends yes, and a try of Tribe and the avatar studio on his own phone after, since a face now
+  takes about half as much again to draw. The cartoon and the 3D kind stay only as a record (first item in Teche's
+  section).
 - **The look: PICKED (Kamal, 19 Dec, in Teche's session: "Portrait and look 3").** Look 3, clean white; not started.
   Waiting for Kamal later: a look at the real screens, and his yes to go live. After it is live King recommends
   leaving it alone until sign-up opens. This closes the look questions of 24 Nov below, which stay only as a record.
