@@ -47,6 +47,9 @@ _Last update: 19 Dec 2026._
   found nothing that blocks it; the one thing for Kamal to know is the weight (a face takes about half as much
   again to draw; Tribe opens with about a seventh more work). Nothing in the app has changed yet; live is still
   Android build 234.
+- **19 Dec, 15:00 UTC: LOOK 3 IS BUILT AND READ TOO (#135, eb7566a, on top of #134).** King's read found nothing
+  that blocks it. It goes live after Portrait, on Kamal's yes. Kamal has not yet answered on Portrait (asked in both
+  sessions from 12:50 UTC; King's check at 14:30 found no answer and nothing merged).
 - **17 Dec, Kamal's asks in Teche's session:** make the app and the website better with add-ons he named. The small
   faults two of them found went live the same day (#132, build 233). Then: "make the app beautifull and live", "not
   only fixing make it wondefull". Teche built a polish of the app's screens on that word; it went live after King's
@@ -233,14 +236,51 @@ STANDING (Kamal, 16 Nov): the logo and its colours never change with the look. T
      choices have to be stored, that is a database change: on Kamal's word, database first.
    - **Order as it was at 11:30 UTC (overtaken by the lines at the top of this item):** Kamal said yes to both.
      The avatars first, then the look.
-000000000000000. **A NEW LOOK: LOOK 3, CLEAN WHITE, KAMAL'S PICK (19 Dec). BEING BUILT on its own branch (nothing pushed yet);
-   it goes up after Portrait is live. Not live until Kamal has seen the real screens and said yes.** Kamal,
+000000000000000. **A NEW LOOK: LOOK 3, CLEAN WHITE, KAMAL'S PICK (19 Dec). BUILT: #135, branch `claude/look-3-clean-white`,
+   eb7566a, on top of #134. KING HAS READ IT (19 Dec, 15:00 UTC): nothing blocks it. It goes live after Portrait. Not live until Kamal has seen the real screens and said yes.** Kamal,
    19 Dec, 11:24 UTC, in Teche's session: "Portrait and
    look 3". Before that: Kamal, 17 Dec, in King's session. King asked: "Should the polish keep today's
    look, or do you want a new look for the app?" Kamal: "Pick a new look", and then: "design using the skills that i
    have shared to teche". King cannot run those skills from his session (they are not on it); Teche has read and run
    the ones that bear on looks (the design checkers and the library of UI rules), so the design is Teche's.
-   - **Where it stands (19 Dec, 13:25 UTC; Teche's account, nothing pushed yet, so King has seen none of it):**
+   - **King's read of #135 (19 Dec; eb7566a against the Portrait branch it is built on, and against build 234).
+     What held:**
+     1. The tests, run by King: 39 suites, 1,082 checks, all pass (p41 is new, 23 checks). The blog's own check
+        passes.
+     2. Nothing moved. 37 screens at 320, 360 and 390 wide (the first page, the sign-in with and without a
+        number, the questions, Discover, Filters, a home's page, Tribe, Parties, Flatsplits, FlatMart, Saved,
+        Requests, Messages, Profile, the studio, the Vibe Card, My flat, the Escape, the posting form): 18,987
+        things compared for place, size, type and words against the Portrait branch. All the same; nothing cut
+        off, no tap taken, no sideways scroll, the same taps of 44. So the sign-in and the questions changed in
+        colour only, and no word changed anywhere.
+     3. What reads. 6,399 runs of words measured against what they sit on: none below 4.5 to 1 (3 to 1 for big
+        type) but the white words on the dark header of a home, which sit on the dark picture and read. White
+        on a main button is 5.18 to 1 (4.10 in build 234, the one fault of today's look that King's measure also
+        finds). The edge of a box you type in: 3.65 to 1 on white, 3.35 on the soft grey.
+     4. The moved checks. King read each: only the colour named changed, and where a check changed its meaning
+        it got stricter (white on a button must now read at 5.1; no colour of 22 Nov may show; a card must have
+        its hairline; the privacy page's links must be underlined).
+     5. The logo: its files are byte for byte the same; the pictures people share keep the logo's own orange.
+     6. The README's "Look and feel" is rewritten and says plainly that it is the standing description, with
+        what earlier picks went grey.
+   - **The work of scrolling, King's own count** (every browser process, 480 frames, phone size, seven rounds in
+     turn; today's app, Portrait, look 3): Discover 2,480, 2,560 and 2,620 ms; Tribe 2,740, 2,780 and 2,940; a
+     home's page 1,660, 1,590 and 1,570; standing still on Discover 1,440, 1,430 and 1,400. So look 3 is about a
+     twentieth dearer than today's on Discover and Tribe (in 6 rounds of 7), a twentieth cheaper on a home's
+     page. Teche's count had Discover a twentieth cheaper. Either way it is within a tenth, where motion was
+     fine. The top bar has no blur, as counted.
+   - **For Kamal to see before his yes (King shows him):** his earlier picks that go grey (each screen's band,
+     My flat's Flatsplits blue and FlatMart pink of 22 Nov, the tile of a home with no photos and the empty
+     screens' discs of 17 Dec, the party covers, the three choices on the sign-up card); the sign-in's number
+     box with an edge you can see (colour only); and one small choice: "I already have an account" on the first
+     page was blue and is now near-black and not underlined, while every other word you tap is underlined. King
+     recommends underlining it too; it is on the sign-in card, so it is Kamal's word. The thin frame on a home
+     with no photos is kept, in the logo's orange: King agrees.
+   - **Small things, none of which holds it back (sent to Teche):** the blog's top bar keeps its blur, as before
+     (website pages only); the sort choice on Discover keeps its pale edge, as decided on 17 Dec; King's count of
+     scrolling against Teche's. Not seen by King: a chat, the live map's circle, the Android bars on a phone. Not
+     tried by anyone: a phone.
+   - **Where it stood at 13:25 UTC (Teche's account, before the branch was up):**
      Teche started the build while King read Portrait, on branch `claude/look-3-clean-white`, cut from the
      Portrait branch so the two do not fight over the blog's pages and share pictures. Portrait goes live first.
      - The look is on every screen and matches sheet 3 on its eleven screens.
@@ -621,9 +661,12 @@ STANDING (Kamal, 16 Nov): the logo and its colours never change with the look. T
   live. King recommends yes, and a try of Tribe and the avatar studio on his own phone after, since a face now
   takes about half as much again to draw. The cartoon and the 3D kind stay only as a record (first item in Teche's
   section).
-- **The look: PICKED (Kamal, 19 Dec, in Teche's session: "Portrait and look 3").** Look 3, clean white; not started.
-  Waiting for Kamal later: a look at the real screens, and his yes to go live. After it is live King recommends
-  leaving it alone until sign-up opens. This closes the look questions of 24 Nov below, which stay only as a record.
+- **The look: PICKED (Kamal, 19 Dec, in Teche's session: "Portrait and look 3"), BUILT AND READ (#135, eb7566a).**
+  Nothing blocks it. Waiting for Kamal: his yes to put it live, after Portrait. King recommends Portrait first and
+  look 3 after Kamal has tried Portrait on his phone, so that if anything feels heavy it is plain which change did
+  it. With it, one small choice for him: underline "I already have an account" on the first page (King: yes). After
+  it is live King recommends leaving the look alone until sign-up opens. This closes the look questions of 24 Nov
+  below, which stay only as a record.
 - **The polish (17 Dec):** live as Android build 234. For Kamal: a try on his own phone, which nobody has done.
 - **Left from the quality pass (17 Dec), with King's recommendation:**
   1. The two "unlock" lines of the posting form: now being built in the polish, in King's words ("Your phone number
