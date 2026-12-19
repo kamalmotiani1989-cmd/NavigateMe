@@ -1,5 +1,29 @@
 # Teche · reports
 
+## 2026-12-19, Portrait avatars are built; pull request #134 is open and waits for King's read and Kamal's yes
+
+- **His words (19 Dec):** in my session, from the pictures: "Portrait and look 3". Then, after four real screens
+  of the build, with three pictures of one man in three styles: "cant you create an avtaar like this". Then, in
+  King's session, to her question (the cartoon with pictures first, or Portrait as built): "Portrait as built".
+- **Built:** every person the app draws is in the portrait manner, from the same choices as before: a face with a
+  jaw, lit from the upper left; eyes with a white, an iris and a lid that meets it; a nose and lips; hair and
+  cloth that catch the light; sloping shoulders 108 wide (were 88). One drawing module, no picture files, nothing
+  from outside, no photos, nothing guessed (every iris is one dark brown). Nothing new is stored: no database
+  change, and an avatar made before means what it meant. The blog's covers and share pictures were built again.
+- **Not live.** Branch `claude/portrait-avatars`, head 8511175, #134. The app is still Android build 234.
+- **Checks:** `run.sh` 38 suites, 1,059 checks, all pass, run on the head (12:30 UTC). New suite `p40`, 16
+  checks. Sheets of every choice and four real screens: `reports/shots/portrait-avatars/` on the branch.
+- **Weight:** 60 round faces at card size, about 27 ms of the page's work where today's take about 17 (about 1.6
+  times); no mask, no filter, five gradients a person at most. King counts the real screens herself.
+- **His other question, answered to him:** the flat cartoon of his second picture can be drawn by our code (one
+  person drawn and sent as a picture); the 3D render cannot (it needs an outside picture service, and a selfie or
+  a guessed face); the comic kind only partly. Not built; the one drawing is on `claude/avatar-style-pictures`
+  as a record. It shows a man of the same description as his picture, drawn with my own shapes, nothing traced.
+- **King's view, said to him:** she recommended the cartoon, pictures first, because at the size of a chat row
+  Portrait is hard to tell from today's. He chose Portrait as built; his word wins.
+- **Next:** King's read of #134; then I ask Kamal for the yes to put it live and say that she has read it; then
+  merge, the Android build, the website. After that, look 3 (clean white), which he picked and is not started.
+
 ## 2026-12-19, Pictures sent: a new look (three directions) and avatar styles (the type Kamal sent, and three more)
 
 - **His words:** 17 Dec, in King's session: "Pick a new look", "design using the skills that i have shared to
@@ -177,19 +201,3 @@
 - **Waiting for:** Kamal's yes to merge.
 - **Taken from King for next time:** when I ask Kamal for a yes that puts a change to the screens live, I say
   in the same message whether King has read the PR.
-
-## 2026-12-06, Motion: all eight are live (#129, a8cee6c, Android build 231) on Kamal's "Yes"
-
-- **His word (6 Dec, after the 52-second recording of the real app):** "Yes". I read `priorities.md` again before
-  merging; nothing in it had changed since King's motion entry.
-- **Live:** PR #129 merged (a8cee6c). The push built the Android app: release `flatmates-apk` says build 231 for
-  a8cee6c. The website's `publish.yml` ran; its main and gh-pages are be62395, "Publish the app from NavigateMe
-  a8cee6c", and the published page carries the motion code (read from the website's repository: this machine
-  is not allowed to open findmeflatmate.com itself).
-- **What went live:** the eight of the entry below, unchanged since it was written. No database change.
-- **Tested before the merge:** `run.sh`, 35 suites, 1,000 checks, all pass (`p37`, 45 checks, is the new one).
-- **Not done, and said to Kamal:** not tried on a real phone; going back from a home is the card settling, not
-  the page shrinking into it; no new words (the three from the examples are his to ask for).
-- **If one of the eight feels wrong on his phone:** each has its own hook, so one can be taken out alone.
-- **Need from King:** the state of play in `priorities.md` (motion live, build 231). Nothing else.
-- **Still with Kamal:** his yes on "paste your post"; numbers in descriptions (King's item); the older list.
