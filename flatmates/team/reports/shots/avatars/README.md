@@ -44,10 +44,10 @@ After the Portrait build was shown to him on real screens (branch `claude/portra
 three more pictures of one man with swept dark hair and a short beard: a 3D render, a flat cartoon with bold outlines,
 and a comic drawing with outlines and hard shadows. They are somebody else's artwork and are not kept here.
 
-- `cartoon-first-drawing.jpg`: one person drawn by code in the manner of the second picture (bold dark outlines, big
-  eyes with two lights, thick brows, an open smile, hair with strands, a jacket with a collar and stripes, a gradient
-  circle), large, at card and chat-row size, and in two more colourings. `cartoon.js` is that drawing.
+- One proof was drawn by code in the manner of the second picture, shown to him and to King, and not picked: he
+  chose Portrait as built (19 Dec, in King's session). The proof showed a person of the same description as his
+  picture, so the drawing and its code were taken off this branch the same day. Nothing of it is in the app.
 - What can and cannot be done by the app's own drawing: the second picture's kind, yes; the third's, partly (outlines
   and hard shadows, not the fine line work); the first is a 3D render, which code that draws shapes cannot make.
 - It is one head, one hair, one beard and one top. Building it means drawing every choice again in this manner
-  (15 hairs, 6 beards, 6 headwear, 5 glasses, 9 tops, the whole person). Waiting for his word on which to build.
+  (15 hairs, 6 beards, 6 headwear, 5 glasses, 9 tops, the whole person). Not built.
