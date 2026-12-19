@@ -4,6 +4,9 @@
 // empty screens with our drawn people, a home with no photos on one of the app's pastels, headings in order, and the
 // two lines of the posting form that said "unlock". The sign-in screen and the onboarding questions are not touched:
 // the first checks hold that. Demo mode, port 8765.
+// Since the look of 19 Dec 2026 (clean white) the colours here are that look's: the edge of a box is its grey, the
+// boxes of the sign-in screen and of the questions take it too (colour only; their sizes and taps are still held
+// below), Discover's search bar is white with that edge, and the five pastels of a home with no photos are one soft grey.
 const { chromium } = require('playwright');
 const fs = require('fs'), path = require('path');
 const O = process.argv[2], ok = (c, m) => console.log((c ? 'PASS ' : 'FAIL ') + m), errs = [], U = 'http://localhost:8765/';
@@ -52,8 +55,8 @@ const FIELDS = 'input[type=text], input[type=tel], input[type=number], input[typ
   await p.click('#lgHave'); await p.waitForTimeout(600); await p.evaluate(() => document.activeElement && document.activeElement.blur()); await p.waitForTimeout(200);   // at rest, not while typing
   const si = await p.evaluate(inPage + `(() => { const box = document.querySelector('.ph-in'), have = document.querySelector('#lgHave'), app = [...document.querySelectorAll('#view-welcome .btn-sm')].filter(seen)[0];
     return { edge: edgeOf(box), boxSeen: seen(box), haveAfter: getComputedStyle(have, '::after').content, havePos: getComputedStyle(have).position, small: app ? Math.round(app.getBoundingClientRect().height) : null }; })()`);
-  ok(si.boxSeen && si.edge === 'rgb(230, 233, 237)' && si.haveAfter === 'none' && si.havePos === 'static' && (si.small === null || si.small === 38),
-    'the sign-in screen keeps what it had: the number box its pale edge, "I already have an account" no added tap area, the small button its 38px: ' + JSON.stringify(si));
+  ok(si.boxSeen && si.edge === 'rgb(138, 133, 129)' && si.haveAfter === 'none' && si.havePos === 'static' && (si.small === null || si.small === 38),
+    'the sign-in screen keeps its sizes and its taps: the number box has the look\'s clear edge (its colour only, since 19 Dec; a pale one until then), "I already have an account" no added tap area, the small button its 38px: ' + JSON.stringify(si));
   await ctx.close();
   ({ ctx, p } = await open(b, Object.assign({}, seeker, { onboarded:{}, vibe:null, vibeCardSeen:false }), ''));
   const ob = await p.evaluate(inPage + `(() => { const v = document.querySelector('#view-onboard'); if(!v || v.hidden) return { shown:false };
@@ -86,16 +89,16 @@ const FIELDS = 'input[type=text], input[type=tel], input[type=number], input[typ
       tints: [...new Set([...document.querySelectorAll('.card .nophoto')].map(e => e.dataset.tint))].sort(), npBg: nps ? nps.backgroundImage.slice(0, 15) : '', npText: np ? np.textContent.trim() : '', npIcon: np ? !!np.querySelector('.np-ic svg') : false,
       npWords: np ? +ratio(nps.color, getComputedStyle(document.documentElement).getPropertyValue('--p-apricot-b').trim().replace(/^#(..)(..)(..)$/, (m, a, c, d) => 'rgb(' + parseInt(a, 16) + ',' + parseInt(c, 16) + ',' + parseInt(d, 16) + ')')).toFixed(2) : 0,
       tab: [...document.querySelectorAll('.nav .tab')].filter(seen).map(e => getComputedStyle(e).fontSize), skips: skips(), logo: document.querySelector('.app-head a.logo, a.logo').getAttribute('aria-label') }; })()`);
-  ok(dis.bar === 'rgb(203, 214, 226)' && dis.barBg === 'rgb(224, 233, 242)' && dis.look.length === 4 && dis.look.every(h => h >= 44),
-    'Discover: the search bar keeps the pale blue-grey and the edge of the look of 22 Nov, and each of the four choices is 44 tall: ' + JSON.stringify({ bar: dis.bar, look: dis.look }));
-  ok(dis.sort === dis.filt && dis.sort === 'rgb(230, 233, 237)', 'the sort choice keeps the edge of the buttons it sits between (' + dis.sort + ' / ' + dis.filt + ')');
+  ok(dis.bar === 'rgb(138, 133, 129)' && dis.barBg === 'rgb(255, 255, 255)' && dis.look.length === 4 && dis.look.every(h => h >= 44),
+    'Discover: the search bar is white with the look\'s clear edge (the pale blue-grey of 22 Nov until 19 Dec), and each of the four choices is 44 tall: ' + JSON.stringify({ bar: dis.bar, look: dis.look }));
+  ok(dis.sort === dis.filt && dis.sort === 'rgb(231, 229, 228)', 'the sort choice keeps the edge of the buttons it sits between (' + dis.sort + ' / ' + dis.filt + ')');
   ok(dis.heart === 36 && dis.around.every(Boolean), 'the heart on a card looks as it did (36px) and takes a tap 3px outside it on every side: ' + JSON.stringify(dis.around));
   ok(dis.npText === 'No photos yet' && dis.npIcon && /gradient/.test(dis.npBg) && dis.tints.length >= 2 && dis.tints.every(t => /^[0-4]$/.test(t)) && dis.npWords >= 4.5,
-    'a home with no photos still says "No photos yet", on one of five pastels (here ' + dis.tints.join(', ') + ') with a drawing, and its words are ' + dis.npWords + ' to 1 on the deepest of them');
+    'a home with no photos still says "No photos yet", on a soft grey tile with a drawing (one of five pastels until 19 Dec; a tile still carries its number, here ' + dis.tints.join(', ') + '), and its words are ' + dis.npWords + ' to 1 on the tile\'s deepest shade');
   ok(dis.tab.length === 5 && dis.tab.every(s => s === '11.5px') && dis.logo === 'FindMeFlatMate, home' && !dis.skips.length, 'the bottom bar\'s labels keep their 11.5px, the logo link has a name, and Discover skips no heading level: ' + JSON.stringify(dis.skips));
-  // the same home gets the same pastel every time
+  // the same home gets the same number every time (its pastel, until 19 Dec)
   const again = await p.evaluate(() => { const l = { id: 'abc-123', kind: 'flat' }, m = { id: 'abc-123', kind: 'room' }; return [noPhoto(l), noPhoto(l), noPhoto(m)].map(h => (/data-tint="(\d)"/.exec(h) || [])[1] + (/M3 19v-7/.test(h) ? ' bed' : ' other')); });
-  ok(again[0] === again[1] && again[0].endsWith('other') && again[2].endsWith('bed') && again[0][0] === again[2][0], 'a home always gets the same pastel, and the drawing follows what is on offer (a bed for a room): ' + again.join(' | '));
+  ok(again[0] === again[1] && again[0].endsWith('other') && again[2].endsWith('bed') && again[0][0] === again[2][0], 'a home always gets the same number, and the drawing follows what is on offer (a bed for a room): ' + again.join(' | '));
   await ctx.close();
 
   // ------------------------------------------------------------ 4. empty screens and headings

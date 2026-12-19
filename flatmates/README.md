@@ -335,8 +335,8 @@ the room comes second.
     Tests: `flatmates/tests/db/run.sh` (schema applied twice, then every function and refusal) and demo suite p9.
 
     **Parties is a section of its own** (Kamal, 15 Nov: "Make parties near by a seperate section all together and
-    an amazing one"): a **Parties** tab in the bottom bar (top bar on a computer) for everyone, on a yellow band (`data-band="sun"`)
-    since 22 Nov (the cream every screen had from 17 Nov, and its own pale orange tint, `--butter`, before that). Nearby parties no longer show inside Splits; Account keeps the switch as a setting.
+    an amazing one"): a **Parties** tab in the bottom bar (top bar on a computer) for everyone, on its own band (`data-band="sun"`: the soft grey
+    of every band since 19 Dec; yellow from 22 Nov, the cream every screen had from 17 Nov, and its own pale orange tint, `--butter`, before that). Nearby parties no longer show inside Splits; Account keeps the switch as a setting.
     - **Before it's switched on:** what it is in three lines (what, when and how far, never the address; ask to
       join and the host decides; once in, the address, the host's number and a check-in code), the switch, and
       "Off until you switch it on. 21 and over. You pick a place once; we don't follow your location."
@@ -351,7 +351,7 @@ the room comes second.
     a hangouts app: "Take the idea for parties nearby dont copy but make it awesome", "Also check how the party is
     created", "Check how the search happens on parties own discover page through maps. Can we build this also").
     The ideas are taken; the look, the words and the rules are ours. No photo is asked for anywhere.
-    - **A party is a card with a cover.** The cover is drawn: a pastel panel (blue, apricot, pink or mint since 22 Nov), a string of lights and the kind's
+    - **A party is a card with a cover.** The cover is drawn: a soft grey panel (one of four pastels from 22 Nov to 19 Dec), a string of lights and the kind's
       emoji (`pnCoverHtml`; the same party always gets the same cover). On it: **when, the way people say it**
       ("Tonight · 8 pm", "Tomorrow · 7:30 pm", "Saturday · 8 pm", from a week out "Sat, 28 Nov · 8 pm";
       `nearWhenChip`) and a **heart** that keeps the party on this phone (`state.partySaved`; nothing about it
@@ -899,7 +899,7 @@ saction more advanced"). It replaces the one-screen maker of 13 Nov.
   figure as you tap; undo and redo; complete outfits; and a "ready" moment at the end.
 - **Not taken:** the selfie that starts it there (an avatar here is never a photo, and nothing is guessed; reading
   a face would also mean handling face pictures), and that app's artwork. Ours is our own drawing, made richer.
-- **The screen** (`dlgAvatar`, the whole screen on a phone): Skip (or Cancel), the title and **Save** on a pastel
+- **The screen** (`dlgAvatar`, the whole screen on a phone): Skip (or Cancel), the title and **Save** on the
   band; the figure on the stage with **Undo**, **Redo** and **Surprise me**; under it a sheet with eleven tabs.
   The stage moves in on the face for Skin, Hair, Face, Beard, Glasses and Headwear, and shows the whole person
   for the rest. Every choice is drawn on your own figure, with its name under it.
@@ -1043,240 +1043,203 @@ and the sun, moon or stars moving a little.
   bottom. The filters themselves are the same as before.
 - **Not doing:** no photo is required anywhere, and no question about religion.
 
-**The look of 22 Nov 2026: white, an orange-red and pastels.** Kamal, with two screenshots of another app (a home
-screen with pastel tiles, a list with an orange button): "Use these colors and prepare some screens and show me",
-and of the eleven screens he was shown: "This looks cool change the colors of the app". It is a third layer at the
-end of the stylesheet, colour only: the layouts, the words, both fonts, the type sizes, the login, the questions and
-the logo are as they were. **Where the two sections under this one name a colour, this one wins**; what they say
-about type, shapes, layout and the logo still holds.
-- **White** (`--bg` #FFFFFF) is the page, and the cards are white too. A hairline (`--line` #E6E9ED) and a soft
-  grey shadow (`--card-shadow`) tell a card from the page. Inside a white card a panel is the palest pink
-  (`--cream` #FFF3EE) or the quiet grey (`--surface-2` #F3F5F8). The cream of 17 Nov is gone.
-- **The orange-red** (`--orange` #E2461B) is for the main buttons, badges, whatever is on or shows progress, and
-  the one key word of a main headline with its hand-drawn line. It is the screenshots' orange (#F65D34) made a
-  little deeper, the brightest that still reads at 3:1 as a key word on every band; white words on a button read at
-  4.1:1 (they were 5.2:1 on the logo's orange; Kamal was told before he chose). Small orange words (labels, counts,
-  the place you are on in the bottom bar) are a deeper shade, `--orange-text` #BC360F, which reads at 4.5:1 or
-  better wherever it is used.
-- **His pastels** (`--p-blue-a/b`, `--p-mint-…`, `--p-apricot-…`, `--p-pink-…`, `--p-yellow-…`: each from a
-  lighter top to a deeper foot):
-  - **the band at the top of each screen.** On a phone it runs from the top of the screen, top bar included, and
-    the white page comes up over its foot with round corners (as it did between 15 and 17 Nov). On a computer the
-    same pastels fill the rounded panels at the top of Tribe, Flatsplits, FlatMart, the Escape and Profile.
-    Blue (`data-band="lav"`): Discover, Profile, Requests. Mint: Tribe, the Escape, Messages. Yellow (`sun`):
-    Parties. Pink (`blush`): Flatsplits, Saved. Apricot (`butter`): FlatMart, My flat, Post, an owner's Requests.
-    Words on a band are charcoal; what sits on a band is white;
-  - the three choices on the sign-up card (blue, apricot, mint) and the four party covers (blue, apricot, pink,
-    mint);
-  - **My flat's two shortcuts** (Kamal, 22 Nov, of the white tiles with blue names: "Can u put tab colors to
-    flatsplit and flat mark matching the app"; and of the pink and apricot they first got: "Blue and pink will
-    look good. The colors from the app"): two tiles in the app's pastels, lighter at the top like a band.
-    Flatsplits is blue, FlatMart pink. The words are charcoal, as on a band, and the icon sits on white
-    (`.extras a`; checked in `p31`).
-- **The strip above the page follows the band** (`barMeasure`, `barApply`): on the website it is the browser's bar
-  (the `theme-color` tag), in the Android app the strip behind the clock (the page sends a `bars` message and
-  `MainActivity.paintBars` paints it). It is the band's pastel while the band runs under the top bar, the first
-  page's blue while that is at the top, and white once you scroll and under any sheet. One fixed colour would leave
-  a seam above every band.
-- **The pale blue-grey of his search bar** (`--search` #E0E9F2) is Discover's search box. **His blue** (`--link`
-  #2269C3) is for the words you tap that are not buttons ("I already have an account", "More", "Or try it with a
-  sample flat"); on a band they stay charcoal.
-- **Charcoal** (`--ink`, `--text` #24272C) is for words, what is picked, the score discs, the dark sheets ("Who
-  you'd live with", "Your flatmate type"), a home's header while it has no photo, the pictures people share and
-  `og-image.png` (charcoal with soft blue-grey glows inside a thin frame of the orange-red; the warm brown until
-  22 Nov). Secondary text is `--text-2` #4F545C; hints are `--text-3` #5F656D. On charcoal, ticks and the key word
-  are a light orange (`--orange-lt` #FFB19C).
-- **Unchanged:** green still means accepted, verified or "owes you", amber look twice, crimson danger; WhatsApp
-  keeps its green; the vibe score's ring keeps the colour that says how strong the match is; the compatibility
-  chart, the dots behind initials and the drawn people and rooms keep their own colours.
-- **The logo keeps its own orange** (#C2410C; Kamal, 16 Nov), which is deeper than the buttons' orange-red, so
-  two oranges meet on the first page and in the top bar. Kamal was told before he chose.
-- **Not changed yet:** the blog (website only) is still in the colours of 17 Nov.
-Checks: `p31` (the palette on every screen, no colour of 17 Nov left, every word readable, no panel melted into what
-it sits on, the first page's pastel choices and blue link, the search box, the pictures, the side pages, the Android
-files), `p26` and `p27` (each band's pastel, the white sheet over its foot, the strip above the page), `p8`, `p25`.
+**The look today: clean white (Kamal, 19 Dec 2026).** Of three directions drawn over the real screens (the sheets
+are on branch `claude/new-look-pictures`): "Portrait and look 3". Look 3 is a white page, one soft grey, near-black
+words and the logo's own orange. It is a fourth layer at the end of the stylesheet ("The look of 19 Dec 2026"),
+colour only: the layouts, the words, both fonts, the type sizes, the steps of the login, the questions and the logo
+are as they were. **This is the standing description of the app's colours.** What the earlier looks left standing
+(type, shapes, the band, the bars, the logo) follows it, and after that how the look got here, with Kamal's words.
+- **White** (`--bg`, `--surface` #FFFFFF) is the page and the cards. A card is told from the page by a hairline
+  (`--hair` #E7E5E4) and a light shadow, both carried by `--card-shadow`; the shadow alone is too faint to hold a
+  white card on a white page. A stronger line is `--line-2` #DEDCD9.
+- **One soft grey** (`--surface-2`, `--cream` #F5F5F4) is every quiet panel inside a white card, and the band at the
+  top of each screen, which runs a shade deeper to its foot (#EFEEEC). What is picked softly or highlighted (a
+  chosen row, a tag, the place you are on in the bottom bar, what you wrote in a chat) is a step deeper, #EEEDEB
+  (`--orange-soft`, `--hi`). **Every pastel of 22 Nov is that grey now.** The five `--p-…` pairs keep their names
+  and all hold #F5F5F4 to #EFEEEC, so these are grey: each screen's band (and the rounded panels that stand for it
+  on a computer), the three choices on the sign-up card, the party covers, My flat's two shortcuts (Flatsplits and
+  FlatMart, which Kamal had asked to be blue and pink on 22 Nov), the tile of a home with no photos and the discs
+  on an empty screen (both from the pass of 17 Dec). Words on a band are near-black; what sits on a band is white.
+- **Near-black** (`--ink`, `--text` #1C1917, the wordmark's own) is for words, what is picked (chips, the
+  kind-of-home switch, an answer in sign-up), the score discs, the help button, your initial, and the dark sheets:
+  "Who you'd live with" on a home's page, "Your flatmate type" on Profile, a home's header while it has no photo,
+  and the pictures people share. Secondary text and hints are the wordmark's grey (`--text-2`, `--text-3`
+  #57534E: 7.6:1 on white, 7.0:1 on the soft grey, 6.5:1 on the deeper tint). On a dark sheet the quiet words are
+  `--on-ink-2` #D6D3D1, chips are `--ink-chip` #292524, and ticks and the key word are a light orange
+  (`--orange-lt` #FDBA74).
+- **The logo's own orange** (`--orange` #C2410C) is the one accent: the main buttons (white words on it read at
+  5.2:1; they read at 4.1:1 on the orange-red of 22 Nov), badges and "new" dots, whatever is on or shows progress
+  (`--mark`: progress bars, the rent slider, switches, tick boxes, the ring round the box you are typing in), the
+  saved heart, the icon of the place you are on, and the one key word of a main headline with its hand-drawn line.
+  The logo and the buttons are one orange again. Small orange words (the labels over a section, counts, the name
+  of the place you are on) are a shade deeper, `--orange-text` #B23B0B, which reads at 6.0:1 on white, 5.5:1 on the
+  soft grey and 5.1:1 on the tint; `--orange-deep` #8F2F08 is for the letters on sign-up's discs and the words
+  picked out on the spare-room page. `p8` fails if any orange text reads below 4.5:1 (3:1 for big text).
+- **Words you tap that are not buttons are near-black and underlined** (`--link` #1C1917): "More", "History",
+  "Export", "Members", "Report or block", "Not now", "Or try it with a sample flat". They were blue from 22 Nov;
+  without a colour of their own it is the underline that says they can be tapped. My flat's two tiles are not
+  underlined (a tile is plainly a thing to tap), and the sign-in screen keeps what it had ("I already have an
+  account" plain, "Send it by SMS instead" underlined).
+- **A box you type in or choose from has an edge you can see** (`--edge` #8A8581: 3.6:1 on white, 3.3:1 on the
+  soft grey), the boxes of the sign-in card and of the questions included (their colour only; their sizes, places
+  and words are untouched). Discover's search bar is white with that edge (`--search`, `--search-line`). The sort
+  choice on Discover sits in a row of buttons and keeps their pale edge. The box you are typing in has a ring of
+  the orange.
+- **The bars.** The top bar is part of the band while the band is under it; once you scroll it is the white page
+  (96% solid) with a hairline under it. **It has no blur on a phone**: counted on Discover at phone size (every
+  browser process, 480 frames of scrolling, seven rounds in turn), a frosted top bar cost about a sixth more work
+  than a plain one (3,290 ms against 2,830; build 234 took 2,960), and build 231 had felt heavy on Kamal's phone.
+  The bottom bar keeps the frost it has had since 15 Nov; the place you are on is a pill of the deeper grey with
+  its icon in the orange.
+- **The strip above the page follows the top of the screen** (`barMeasure`, `barApply`): on the website it is the
+  browser's bar (the `theme-color` tag), in the Android app the strip behind the clock (the page sends a `bars`
+  message and `MainActivity.paintBars` paints it). It is the band's grey (#F5F5F4) while a band or the first
+  page's headline is at the top, and white once you scroll and under any sheet. The Android window and its
+  navigation bar are white with dark icons (`styles.xml`), as they were.
+- **Dark pictures.** A home's header while it has no photo, the pictures people share (`cardBackdrop`, `CARD`) and
+  `og-image.png` are the near-black with soft grey glows (`--dark-hero`) inside a thin frame of the orange, with
+  white words. The frame stays (it is what ties the three together, and it is now the logo's orange). The Vibe
+  Card sits on the band's soft grey (`VC_PALETTE`). The blog's share pictures are the same.
+- **Unchanged:** green still means accepted, verified or "owes you" (`--ok`), amber look twice (`--warn`, `--mid`),
+  crimson danger (`--danger` #BE123C: errors, a clash, Sign out); WhatsApp keeps its green (`--wa` #178741, white
+  words on it at 4.59:1, used only on the sign-in card); the vibe score's ring keeps the colour that says how
+  strong the match is (`ringColor`: green from 80, amber from 60, grey under); the compatibility chart's four
+  areas, the dots behind initials (`AV_COLORS`), the drawn people, rooms and things, and confetti keep their own.
+- **The pages beside the app and the blog** wear it too: the privacy policy (`privacy.html`), Coming soon
+  (`hold.html`) and the blog (white page, cards with a hairline, soft grey panels; see "Blog"). In an article the
+  links stay in the orange, underlined, where the app's are near-black: an article is a page of reading, and its
+  links never were blue.
+- **Where the build differs from the picture he picked from** (sheet `3-clean-white.jpg`; each shown to him with
+  the real screens): cards have the hairline; the words you tap are underlined; the sort choice keeps the pale
+  edge the pass of 17 Dec gave it; the bars are as solid as in build 234 (96% and 90%), where the picture drew them a
+  little more see-through.
+Checks: `p41` (this look on every screen: the palette, what reads, the edges, the bars, the tiles that were
+pastels, the sign-in screen and the questions changed in colour only), `p31` (every token, no colour of an older
+look left on any screen, 22 Nov's included, every word readable, no panel melted into what it sits on, the
+pictures, the side pages, the Android files, the logo's files byte for byte), `p26` and `p27` (each band's two
+greys, the white sheet over its foot, the strip above the page), `p8`, `p25`, `p35` (the blog), `p39`.
 
-**The look of 17 Nov 2026: the reels'.** Kamal, of the ten feature reels King made that day: "The colors are so
-amazing of the reels wht dont we use these for our app. Put your best efforts to pull these colors and font size and
-font colors and make the app and website awesome". It is a second style layer over the look of 16 Nov (below), at
-the end of the stylesheet; the layouts, the words, the login, the questions and the logo are as they were.
-- **Cream** (`--bg` #FFF4E8) is the page, everywhere: the app, the welcome page, the privacy and Coming soon pages,
-  the browser's bar, the installed app and the Android window, with the strip behind the clock (dark icons). The
-  band at the top of each screen is that same cream, flat.
-- **White** is for cards, sheets, inputs and the bottom bar, lifted off the cream by a soft warm shadow
-  (`--card-shadow`) and the hairline. One rule: **on cream a panel is white; inside a white card a panel is cream**
-  (or the quiet off-white, `--surface-2`). The old tint tokens (`--lav`, `--butter`, `--mint`, `--blush`,
-  `--orange-soft`, `--hi`) are all the cream now, so nothing peach is left; a panel that used to sit on the page as
-  a tint is a white card.
-- **The logo's orange** is for the main buttons, the small labels, links, and **one key word in a main headline**
-  (`.kw`, made by `kwHtml`): vibe (welcome); easy, live, like you, yes (the story); get along (Discover); people
-  (Tribe); Stay friends. (Flatsplits); nearby. (FlatMart); round the corner. (Parties); live (My flat); Escape (the
-  Empty Room Escape); meet you (an owner's requests). Other headlines have none. On the welcome page and the four
-  story screens the word also has **a line drawn under it by hand** (`.kw-ul`): it draws once in about half a
-  second, and is simply there for anyone who asked for less motion.
-- **Ink** (`--ink` #1C1917) is for text, what is selected, the score discs, and **dark sheets**: on a home's page
-  "Who you'd live with" and the household's answers sit on one ink sheet (`.ink-sheet`: a white serif title, one
-  small grey line, dark chips `--ink-chip`, and a light-orange tick `--orange-lt` #FDBA74 on the answers you
-  share), with the compatibility card white inside it; "Your flatmate type" on Profile is the other. At most one
-  on a screen. **The vibe score's ring is not part of the look:** it keeps the colour that says how strong the
-  match is (`ringColor`: green from 80, amber from 60, grey under), on its ink disc. For a few hours on 17 Nov
-  every ring was the light orange, and a strong match and a fair one looked the same (King's review, 18 Nov).
-- **A deep warm brown** (`--brown` #5C2408 with soft glows, `--dark-hero`) inside a thin orange frame is only for a
-  home's header while it has no photo, the pictures people share (`cardBackdrop`) and `og-image.png`. The words on
-  it are white, in the serif; on `og-image.png` the key word is light orange with the hand-drawn line.
+**What the earlier looks left standing.** None of this changed on 19 Dec; colours named here are today's.
+- **One key word in a main headline** (`.kw`, made by `kwHtml`) is in the orange: vibe (welcome); easy, live, like
+  you, yes (the story); get along (Discover); people (Tribe); Stay friends. (Flatsplits); nearby. (FlatMart);
+  round the corner. (Parties); live (My flat); Escape (the Empty Room Escape); meet you (an owner's requests).
+  Other headlines have none. On the welcome page and the four story screens the word also has **a line drawn
+  under it by hand** (`.kw-ul`): it draws once in about half a second, and is simply there for anyone who asked
+  for less motion.
+- **Dark sheets:** on a home's page "Who you'd live with" and the household's answers sit on one ink sheet
+  (`.ink-sheet`: a white serif title, one small grey line, dark chips, and a light-orange tick on the answers you
+  share), with the compatibility card white inside it; "Your flatmate type" on Profile is the other
+  (`--dark-card`). At most one on a screen. **The vibe score's ring is not part of the look:** for a few hours on
+  17 Nov every ring was the light orange, and a strong match and a fair one looked the same (King's review,
+  18 Nov).
+- **Type:** headings (`h1`, `h2`, a home's name on its page, the titles on share pictures) are in DM Serif Display,
+  a serif with one weight; they are never bold and never tightened. Everything else is Urbanist. The small labels
+  over a section (`.section-h`) are spaced capitals in the orange with a short orange line in front; a label that
+  runs to a second line starts it under its words. Every other caption in small capitals is one quiet style
+  (12.5px, bold, lightly spaced); the line over a headline ("Good morning, Neha") is in ordinary letters. Text is
+  12.5, 14, 16 or 21px (`--fs-xs`, `--fs-s`, `--fs-m` for body, `--fs-l`), or a heading or a rent. Icon circles and
+  badges smaller than 12 px keep their own sizes. Urbanist's heaviest cut in the app is 800, so bold inside bold
+  doesn't turn black. Names, card titles and buttons are Urbanist 800, chips 700. Both typefaces are part of the
+  app (`vendor/fonts`, see "Speed"), not fetched from Google Fonts.
 - **Type, on a phone:** the headline of the story and the Coming soon page is the serif at
   `clamp(40px, 11.5vw, 48px)`, line-height 1.04; the first page's is a step smaller, `clamp(38px, 10.2vw, 48px)`,
   so that it keeps to two lines from 390 wide; the headline on each tab's band `clamp(30px, 8.6vw, 36px)`;
   headings inside sheets 24px. Rent is in the serif: 28px on a home's card, 32px in the bar at the foot of a home's
   page ("/month" stays small and grey). Neither of our fonts has a rupee sign, so a phone borrows it from a font
   of its own; beside those big serif figures the sign is set small (16px) in the body face, where it looks meant
-  whichever font draws it (`inrBig`, `.rs`). Names, card titles and buttons are Urbanist 800, chips 700. Body text
-  is 16, small 14, captions 12.5, as before.
-- **Room:** with no sheet coming up over the band, the space kept for its round top went: the first thing on a
-  screen starts 17px higher on a 360 x 640 phone than it did, bigger headline included. No headline runs past
-  three lines at 320 wide. On the first page the same space above the sign-up card went, so the card, Continue
-  and "I already have an account" sit a little higher than they did at every phone size (19px at 390 wide), and
-  the help button is clear of Continue.
-- **Tribe's two white cards** (Kamal, 19 Nov, with two places circled on a screenshot of his phone: "This area
-  should have white backgroud which matches the app color"): the picture of the people around you (`.orbit`) sits
-  on a white card inside the cream band on a phone, and the four steps under the band (`.journey`) on another, at
-  every size. Both were straight on the cream, where the people's discs looked washed out and the steps still to
-  come could hardly be seen. By the one rule, what sits inside those cards is cream: the match label under each
-  person and the disc behind your letter. On a computer the picture was already inside the band's white card. On
-  a narrow phone the drawing keeps its shape, so the card has no empty strip above and below it. Until the list
-  has come in, neither card is there, as before (an empty one would show as a white pill).
-- Green still means accepted, verified or "owes you", amber look twice, crimson danger; WhatsApp keeps its green.
-Checks: `p31` (the palette on every screen, the key words, the underline, the ink sheet, the brown header and
-pictures, no panel melted into what it sits on, small phones, the Android bars, the rings' colours, Tribe's two
-white cards), `p8`, `p26`, `p27`.
-
-Under it is the look of 16 Nov 2026, the logo's own colours, set by Kamal in three steps:
-1. after looking at another app, "copy style and colors of dwelo. Change the orange color to light red color", and
-   once he had seen five pages of it, "Do it for the entire app and website". That gave the style: serif headings,
-   pill buttons, white cards, small labels in spaced capitals;
-2. "App and website logo to stay the same as earlier", "logo color to stay same as earlier" (see "Logo");
-3. "Also take the app color as the color of logo which was earlier and white. Plus check the font color
-   accordingly." So the light red and the deep aubergine of step 1 went, and the colours are the logo's own.
-
-It replaced the pastel look of 9 Nov. Every screen keeps its layout and words; the look lives in two style layers
-at the end of the stylesheet ("The look of 16 Nov 2026", then "The look of 17 Nov 2026"). What follows is that look
-as it stands today, with 17 Nov's cream where 16 Nov had a white page and peach tints.
-- **Cream and white:** the page (`--bg`) is cream and the cards (`--surface`) are white (on 16 Nov both were
-  white), told apart by warm hairlines (`--line` #EEE8E2) and soft shadows. Quiet fills inside cards (chips, a
-  home with no photo on its card, stat tiles) are a warm off-white (`--surface-2` #F7F3EF) or the cream. Words on
-  anything orange are white. The browser's bar, the installed app and the Android window are the cream; on Android
-  the strip behind the clock is the same cream with dark icons (the logo's near-black with white icons until
-  17 Nov).
-- **The logo's orange** (`--orange` #C2410C) is the one accent:
-  - the main buttons: orange **pills** with white words (5.2:1), like the logo's own white letters on its orange
-    tile. On hover they go a shade deeper (`--orange-2`). Quiet buttons are white with a thin outline;
-  - the short line and the words of the small labels, count badges and "new" dots (white numbers), links, the saved
-    heart, and the screen you're on in the bottom bar;
-  - whatever shows progress or that something is on (`--mark`): progress bars, the rent slider, switches, tick
-    boxes, the edge of a box that is picked softly, the edge of the box you're typing in, and focus rings;
-  - small orange text is that same orange (`--orange-text`): 5.2:1 on white, 4.8:1 on the cream, 4.7:1 on the
-    off-white. A deeper shade, `--orange-deep` #9A3412, came in on 16 Nov for the peach bands, where the logo's
-    orange read at only 4.3 to 4.5:1; it is still what the letters on sign-up's discs, the numbers of a party's
-    steps and the words picked out on the spare-room page use. `p8` fails if any orange text reads below 4.5:1
-    (3:1 for big text).
-- **The wordmark's near-black** (`--ink`, `--text` #1C1917) for text and the few dark pieces: what is picked
-  (chips, the kind-of-home switch, an answer in sign-up), the vibe-score discs, the help button, your initial,
-  the "Your flatmate type" card on Profile (`--dark-card`) and the ink sheet on a home's page. (A home's header
-  while it has no photo was the dark card too until 17 Nov; it is the brown now, `--dark-hero`.) Secondary text is
-  the wordmark's grey (`--text-2` #57534E); hints are `--text-3` #6B635D, which
-  reads at 4.5:1 or better on every surface.
-- **Bands and pale panels** were pale tints of the orange on 16 Nov, each with its own token: `--lav` (Discover,
-  Flatsplits, Account), `--butter` (FlatMart, parties, My flat), `--mint` (the Empty Room Escape, Tribe), `--blush`
-  (Saved), `--orange-soft` (something picked softly: a chosen row, a tag) and `--orange-tint` / `--hi` (a stronger
-  highlight). The tokens keep their names and are all the one cream, #FFF4E8, since 17 Nov, always with dark
-  text.
-- **What colours still mean:** green is a match or a check that passed (`--ok`); amber means look twice (`--warn`,
-  `--mid`: compromises, timers, a moving-out sale). **Danger is a crimson** (`--danger` #BE123C: errors, a clash,
-  Sign out), a clear step away from the orange. Until 16 Nov it was a red a few degrees from the logo's orange, and
-  an error could be taken for the brand. WhatsApp's button keeps WhatsApp's green.
-- **People and charts keep their own colours:** the cartoon people and the art for things without a photo, the
-  dots behind people's initials (`AV_COLORS`, warm and neutral), and the four areas of the compatibility chart
-  (`COMPAT_GROUPS`: slate, gold, the orange, dusty rose), each written in its own colour at 4.5:1 or better.
-- **Pictures people share** (a home, a FlatMart thing, a party): the deep warm brown inside a thin orange frame,
-  with white words and white panels (an orange card until 17 Nov). The Vibe Card is on the cream with dark words.
-  All carry the logo as supplied.
-- **Type:** headings (`h1`, `h2`, a home's name on its page, the titles on share pictures) are in DM Serif Display,
-  a serif with one weight; they are never bold and never tightened. Everything else is Urbanist. The small labels
-  over a section (`.section-h`) are spaced capitals in the orange with a short orange line in front; a label that
-  runs to a second line starts it under its words. Every other caption in small capitals is one quiet style (12.5px,
-  bold, lightly spaced); the line over a headline ("Good morning, Neha") is in ordinary letters. Text is 12.5, 14,
-  16 or 21px, or a heading or a rent. Urbanist's heaviest cut in the app is 800, so bold inside bold doesn't turn black.
-  Both typefaces are part of the app (`vendor/fonts`, see "Speed"), not fetched from Google Fonts.
-- **Shapes:** cards and panels have 28px corners (`--r-card`), inputs 18px, buttons and chips are pills.
+  whichever font draws it (`inrBig`, `.rs`). No headline runs past three lines at 320 wide.
+- **Shapes:** cards and panels have 28px corners (`--r-card`), inputs 18px, buttons and chips are pills. Quiet
+  buttons are white with a thin outline; a main button goes a shade deeper on hover (`--orange-2`).
 - **Logo** (Kamal's own files of 9 Nov, also kept in `marketing/`): an orange tile (#C2410C) with a white roof
   over "fm" (`icons/logo-icon.svg`), and the wordmark findme (#1C1917) + flatmate (#C2410C) + .com (#57534E)
   (`icons/wordmark.svg`; `wordmark-app.svg` without .com for small phones; `wordmark-light.svg` in white, light
   orange and grey for dark backgrounds). The tile is the logo itself: it never sits on another tile. All app and
   home-screen icons are that tile: `icons/*.png`, the Android launcher icons and the browser tab's icon.
-  - **The logo does not follow the look.** The look of 16 Nov recoloured it light red for a few hours; Kamal the
-    same day: "App and website logo to stay the same as earlier", "App and website logo color to stay same as
-    earlier". So the drawing and its colours stay as supplied, on every page, icon and share picture, whatever
-    the rest of the app looks like. Don't recolour, redraw or re-export these files; `p31` checks them against
-    the originals, byte for byte, and checks the icons' orange.
-  - Since later that day the app's accent is this same orange (see above), taken from the logo. The logo's files
-    still never change: if the look changes again, the logo stays.
-- **Top bar:** no background or line of its own; it sits on the cream page, and once you scroll it is that cream,
-  a little see-through, with a soft shade (on a phone it is part of the band until then, see "The band"). It was
-  white once scrolled until 18 Nov: a white strip across a cream page, on which the round white buttons lost
-  their edge. Requests (a bell), Messages and, on phones, Saved (a
+  - **The logo does not follow the look** (STANDING, Kamal, 16 Nov). The look of 16 Nov recoloured it light red
+    for a few hours; Kamal the same day: "App and website logo to stay the same as earlier", "App and website logo
+    color to stay same as earlier". So the drawing and its colours stay as supplied, on every page, icon and
+    share picture, whatever the rest of the app looks like. Don't recolour, redraw or re-export these files; `p31`
+    checks them against the originals, byte for byte, and checks the icons' orange.
+  - The app's accent is this same orange, taken from the logo (16 Nov, and again since 19 Dec; from 22 Nov to
+    19 Dec the buttons were a brighter orange-red and two oranges met in the top bar). If the look changes again,
+    the logo stays.
+- **Top bar:** no background or line of its own at rest. Requests (a bell), Messages and, on phones, Saved (a
   heart) are round white buttons with soft shadows, dark while you're on that screen; your initial is a dark
   circle; badges are orange with white numbers.
-- **Sign-up:** a serif headline; the three choices are cream tiles in the white card (I need a room and Posting a
-  flat or a room side by side; Just Flatsplits & FlatMart across), each with an ↗ corner that turns into a dark check when
+- **Sign-up:** a serif headline; the three choices are tiles in the white card (I need a room and Posting a flat or
+  a room side by side; Just Flatsplits & FlatMart across), each with an ↗ corner that turns into a dark check when
   picked. On phones the tiles show their titles and the picked one's explanation shows under them; the number is a
   pill with +91 in front; the trust line stays above the card. In the questions that follow, the back arrow is a
-  white disc with a dark arrow, each answer is a white card with its letter on a quiet cream disc, and the answer
-  you pick turns dark.
+  white disc with a dark arrow, each answer is a white card with its letter on a quiet disc, and the answer you
+  pick turns dark.
 - **The band on every main screen (phones)** (`.home-band`, `bandSync`). It came on 15 Nov as two layers (Kamal,
-  from another app's home screen: "The double color shade looks super amazing"): a tinted band filling the top of
-  the screen, top bar included, and the page coming up over it as a sheet with round corners. Since 17 Nov the
-  band is the page's own cream, flat, with no sheet over it, and its headline is bigger (above). Words on a band
-  are dark, but for the one key word.
-  - Each screen's band still names its old tint (`data-band`: lav, butter, mint or blush); all four are the cream.
+  from another app's home screen: "The double color shade looks super amazing"): a band filling the top of the
+  screen, top bar included, and the page coming up over its foot as a white sheet with round corners.
+  - Each screen's band still names its old tint (`data-band`: lav, butter, mint, blush or sun); all five are the
+    soft grey.
   - On the two home screens the band holds the greeting. On Splits, Market, Tribe, Escape and Account it
     is the panel that was already there, now edge to edge. On Saved, Requests, Post and Messages it holds the title.
-  - While you scroll, the top bar is part of the band until the band has gone under it, then it is the cream bar
-    with its soft shade. Inside a Splits group and on a home's page there is no band.
-  - Computers keep the plain greeting and the rounded panels inside the page.
+  - While you scroll, the top bar is part of the band until the band has gone under it, then it is the white bar
+    with its hairline. Inside a Splits group and on a home's page there is no band.
+  - Computers keep the plain greeting and the rounded panels inside the page, in the same grey; what sits on a
+    panel is white with a hairline.
+  - **Room:** on the first page the card, Continue and "I already have an account" sit close under the headline at
+    every phone size, and the help button is clear of Continue.
+- **Tribe's two white cards** (Kamal, 19 Nov, with two places circled on a screenshot of his phone: "This area
+  should have white backgroud which matches the app color"): the picture of the people around you (`.orbit`) sits
+  on a white card inside the band, and the four steps under the band (`.journey`) on another, at every size. What
+  sits inside those cards is the soft grey: the match label under each person and the disc behind your letter. On
+  a narrow phone the drawing keeps its shape, so the card has no empty strip above and below it. Until the list
+  has come in, neither card is there, as before (an empty one would show as a white pill).
 - **Bottom bar (phones)** (15 Nov, Kamal: "the bottom bar looks cool"): a floating frosted pill above the bottom
-  edge; what's behind it shows through softly. Every place keeps its icon and its name. The screen you're on is a
-  cream pill (`--orange-soft`) in the white bar, with an orange icon and dark words, the same on every screen.
-  (Until 16 Nov the pill took the screen's own pastel; until 15 Nov it was a black button.) With seven places (an owner without a pass) the
-  names are a size smaller on small phones. The help button sits just above the bar.
-- **A home's page (phones):** the photos run frameless, edge to edge from the top of the screen. Back and share float
-  over them as round white buttons, the title and area sit on the photo over a soft shade, and the details start on a
-  rounded sheet. A home with no photo yet has the deep warm brown inside a thin orange frame as its header, its
-  name in the white serif. Larger screens keep the framed photo.
-- **Pictures people share** (a home, a FlatMart thing, a party, the Vibe Card) are drawn in the same look: the
-  deep warm brown with soft glows inside a thin orange frame (`cardBackdrop`, `CARD`), white words, white panels
-  and the titles in the serif; the Vibe Card sits on the cream, whatever the rhythm (`VC_PALETTE`). `og-image.png`,
-  the picture shown with a shared link, is redrawn by `tests/demo/og-image.js` whenever the look changes (last on
-  17 Nov: the brown, the frame, the key word "vibe" in light orange with the line under it).
+  edge; what's behind it shows through softly. Every place keeps its icon and its name, the same on every screen.
+  With seven places (an owner without a pass) the names are a size smaller on small phones. The help button sits
+  just above the bar.
+- **A home's page (phones):** the photos run frameless, edge to edge from the top of the screen. Back and share
+  float over them as round white buttons, the title and area sit on the photo over a soft shade, and the details
+  start on a rounded sheet. A home with no photo yet has the dark header in its thin orange frame, its name in the
+  white serif. Larger screens keep the framed photo.
+- **Pictures people share** (a home, a FlatMart thing, a party, the Vibe Card) carry the logo as supplied, white
+  panels and the titles in the serif. `og-image.png`, the picture shown with a shared link, is redrawn by
+  `tests/demo/og-image.js` whenever the look changes (last on 19 Dec: the near-black, the frame, the key word
+  "vibe" in light orange with the line under it, and the portrait faces).
 - **Charts and dots:** the compatibility chart's four areas have their own colours (slate, gold, the orange, dusty
-  rose); each area's name is written in its colour, so each reads at 4.5:1 on white. The dots for the people in a
-  home are warm and neutral tones that carry white initials at 4.5:1 (`AV_COLORS`). `p31` checks both.
-- **Four text sizes:** `--fs-xs` 12.5, `--fs-s` 14, `--fs-m` 16 (body), `--fs-l` 21, and the headline `clamp()`.
-  Icon circles and badges smaller than 12 px keep their own sizes.
-- **Hints and small print** use `--text-3` #6B635D, which reads at 5.9:1 on white, 5.4:1 on the cream and 5.3:1
-  on the off-white.
-- **The WhatsApp button** on the sign-in card stays `--wa` #178741, so its white text reads at 4.59:1; it is the only
-  place WhatsApp green is used.
+  rose; `COMPAT_GROUPS`); each area's name is written in its colour, so each reads at 4.5:1 on white. The dots for
+  the people in a home are warm and neutral tones that carry white initials at 4.5:1 (`AV_COLORS`). `p31` checks
+  both.
 - **Icons are thin line icons** in navigation, badges, notices and empty states. Emoji stay only where people pick
   them (FlatMart and Flatsplits categories, group emoji, party occasions), in onboarding answers, Vibe types and
-  share images. Homes without photos say "No photos yet" (since 17 Dec on one of the app's five pastels, with a line
-  drawing of what is on offer; see "The visible pass"); sample homes keep their drawn room and a "Sample" label.
-- **The pages beside the app** wear the same look: the privacy policy (`privacy.html`) and Coming soon
-  (`hold.html`).
+  share images. Homes without photos say "No photos yet" (since 17 Dec with a line drawing of what is on offer;
+  see "The visible pass"); sample homes keep their drawn room and a "Sample" label.
 New screens use the tokens in `:root` rather than new colours. Every colour in the stylesheet is a token (`p8`
 checks): the main palette first, then the colours single screens use, named by hue and lightness (`--amber-92`).
-The cool tints of the older looks (`--teal-95` and the like) are set to warm ones in the last two layers. Drawn
-people and rooms keep their own colours; `p31` checks that nothing else still shows the old orange, lavender,
-butter, mint or teal, or the peach tints of 16 Nov.
+Tokens named for the cool tints of the oldest look (`--teal-95` and the like) hold this look's greys. Drawn
+people and rooms keep their own colours; `p31` checks that nothing else still shows a colour of an older look.
+
+**How the look got here.** Each look is a layer at the end of the stylesheet, over the one before.
+- **9 Nov:** pastels (lavender, butter, mint), with Kamal's logo files.
+- **16 Nov, the logo's colours,** in three steps: after looking at another app, "copy style and colors of dwelo.
+  Change the orange color to light red color", and once he had seen five pages of it, "Do it for the entire app
+  and website" (that gave the style: serif headings, pill buttons, white cards, small labels in spaced capitals);
+  then "App and website logo to stay the same as earlier", "logo color to stay same as earlier"; then "Also take
+  the app color as the color of logo which was earlier and white. Plus check the font color accordingly." Danger
+  became a crimson that day, a clear step from the orange.
+- **17 Nov, the reels':** of the ten feature reels King made that day, "The colors are so amazing of the reels wht
+  dont we use these for our app. Put your best efforts to pull these colors and font size and font colors and make
+  the app and website awesome". A cream page (#FFF4E8) with white cards, the key word, the ink sheet, bigger serif
+  headlines on a phone, and a deep warm brown inside a thin orange frame for a home's header and the pictures
+  people share.
+- **22 Nov, white, an orange-red and pastels:** with two screenshots of another app (a home screen with pastel
+  tiles, a list with an orange button), "Use these colors and prepare some screens and show me", and of the eleven
+  screens he was shown, "This looks cool change the colors of the app". A white page, an orange-red (#E2461B) on
+  buttons and the key word, a pastel band per screen with the white page over its foot again, a pale blue-grey
+  search bar, blue for the words you tap, charcoal for words and dark sheets. Of My flat's two shortcuts that day:
+  "Can u put tab colors to flatsplit and flat mark matching the app", and of the pink and apricot they first got,
+  "Blue and pink will look good. The colors from the app".
+- **17 Dec, the visible pass** (its own section below): edges you can see on boxes, taps of 44, drawn people on
+  empty screens, a home with no photos on a pastel tile.
+- **19 Dec, clean white** (above). The pastel tiles and bands of 22 Nov and of the pass of 17 Dec are grey; their
+  shapes, drawings and words stay.
 
 ## Motion (Kamal, 6 Dec 2026)
 Kamal asked for motion ("Can we build some motion in the app. Can u show me some examples") and, of eight examples he
@@ -1376,7 +1339,7 @@ theirs is in the repository and nothing of theirs loads on any page.
   places and changes nothing in any of them; none was added.
 - **Fixed in the blog:** see "Blog", "Made easier to read".
 - **Not followed, on purpose.** Most of what it flags is the look Kamal chose, not a fault: pure white (the look
-  of 22 Nov), the small capital labels and the one key word in a headline, the stamp, our spacing. It also asks for
+  since 22 Nov), the small capital labels and the one key word in a headline, the stamp, our spacing. It also asks for
   more sections on the website's first page, which is short by Kamal's decision of 15 Nov, and it counts the
   frosted bottom bar against us, which Kamal liked as it is (15 Nov).
 - **Left for Kamal on the morning of 17 Dec, and where each stands.** The edges of boxes in the app and the word
@@ -1438,6 +1401,13 @@ clear one is Kamal's to say.
 **Tried and taken back: bigger labels on the bottom bar.** They are 11.5px, under what both tools call small. At 12
 or 12.5px a lister's six labels stop fitting a 320px phone ("My fl...", "Mark..."), so they stay as they were.
 
+**Since the clean-white look of 19 Dec** (see "Look and feel"): the pass stands, in that look's colours. `--edge`
+is #8A8581 (3.6 to 1 on white, 3.3 to 1 on the soft grey). The boxes of the sign-in card and of the questions take
+it too, their colour only: Kamal picked the look from a picture that showed them so. Discover's search bar is white
+with that edge. White words on a main button read at 5.2 to 1, on the logo's own orange. The five pastels of a home
+with no photos are one soft grey: a tile still carries its number, the same one every time for the same home, and
+its line drawing. The words you tap are underlined now that they are not blue, with the same taps as before.
+
 Code: the block "The visible pass, 17 Dec 2026" at the end of the stylesheet; `emptyArt`, `noPhoto`, `npTint` and
 the `bed` icon in the script. Checks: `p39`.
 
@@ -1480,8 +1450,8 @@ links, the iPhone question) is hidden inside the Android app, which loads the pa
 
 **What a visitor sees is kept short on purpose** (Kamal, 15 Nov: "Reduce the information on the login page of
 website and app as people might copy the same. Make it more clean"). It is the same page in the app before sign-in:
-1. the headline and one line under it, on a pale blue band with the white page coming up under it (since 22 Nov;
-   the page was all cream from 17 Nov): dark words, with the key word "vibe" in the orange and a line drawn under
+1. the headline and one line under it, on the soft grey band with the white page coming up under it (grey since
+   19 Dec, a pale blue from 22 Nov; the page was all cream from 17 Nov): dark words, with the key word "vibe" in the orange and a line drawn under
    it by hand;
 2. the sign-up card (see "How it flows"), a white card under the headline; on a computer, beside it;
 3. a row of our cartoon people around a match ring. No photos, no pictures of the app's screens;
@@ -1600,11 +1570,11 @@ split by head, the rest by room; a room a size up or down counts for a fifth mor
 numbers can be changed by the reader, the amounts are whole tens of rupees that always add up to the rent, and the
 result can be copied or sent on WhatsApp. The percentages are ours, said to be ours, and offered as a start.
 
-**The look** is the app's look of 17 Nov (see "Look and feel"; the app itself changed colours on 22 Nov and the blog
-has not followed yet): the cream page, white cards, the logo's orange for the main
-buttons, the small labels and one key word in a headline, near-black text, one dark sheet with light-orange accents,
-the serif for headings, the app's four text sizes, and the rule that a panel on cream is white and a panel inside a
-white card is cream. No colour the app doesn't have. **Covers are drawn, never photos:** our cartoon people round a
+**The look** is the app's look of 19 Dec (see "Look and feel"; the blog kept the cream of 17 Nov until then): a
+white page, white cards told from it by a hairline and a light shadow, soft grey panels inside them, the logo's
+orange for the main buttons, the small labels and one key word in a headline, near-black text, one dark sheet with
+light-orange accents, the serif for headings and the app's four text sizes. A link inside an article stays in the
+orange, underlined. No colour the app doesn't have. **Covers are drawn, never photos:** our cartoon people round a
 dark disc, with two or three small words. They are drawn by the app's own avatar module, which the script reads out
 of `index.html`, so the blog cannot show a different drawing from the app. Movement is small (the line under the key
 word, cards coming up as they come into view, the cartoon people moving when you point at their card, the cover
@@ -1618,8 +1588,8 @@ travelling from the list to the article in browsers that can) and is absent for 
   at most, about 65 to 80 characters a line (it had been about 100). Urbanist is a narrow face, so the limit is set
   in pixels and `p38` counts the letters. Phones are as they were.
 - **Headings break evenly** (`text-wrap:balance`) and paragraphs avoid a last line of one word (`text-wrap:pretty`).
-- **Anything you type in or tick has an edge you can see:** `--edge` (`#8F8780`, 3.5 to 1 on white, 3.3 to 1 on the
-  cream page) round the calculator's boxes and choices, the tick boxes and the search box. The faint line stays
+- **Anything you type in or tick has an edge you can see:** `--edge` (`#8A8581`, 3.6 to 1 on white, 3.3 to 1 on the
+  soft grey) round the calculator's boxes and choices, the tick boxes and the search box. The faint line stays
   where it only decorates.
 - **Small buttons and the topic chips are 44px tall,** and the page cannot scroll sideways (`overflow-x:clip`).
 
@@ -1644,7 +1614,7 @@ when a law changes.
 **For search engines and shared links:** each page has its own title, description and address; the data search
 engines read (schema.org) names the blog and, for an article, its headline, dates, publisher and breadcrumb;
 `sitemap.xml` lists every article with the day it last changed; `blog/feed.xml` is a feed; and each article has a
-share picture (`blog/og/<address>.png`, 1200 x 630, drawn like `og-image.png`: the brown, the orange frame, the
+share picture (`blog/og/<address>.png`, 1200 x 630, drawn like `og-image.png`: the near-black, the orange frame, the
 title with its key word in light orange, the cartoon people) held under 300 KB so WhatsApp shows it. The old
 GitHub Pages address forwards each blog page to findmeflatmate.com.
 

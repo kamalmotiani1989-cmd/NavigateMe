@@ -260,7 +260,7 @@ document.documentElement.className = "js";</script>
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
 <meta name="robots" content="index, follow, max-image-preview:large">
-<meta name="theme-color" content="#FFF4E8">
+<meta name="theme-color" content="#FFFFFF">
 <link rel="canonical" href="${canonical}">
 <link rel="alternate" type="application/atom+xml" title="${NAME} blog" href="${BLOG}feed.xml">
 <link rel="icon" href="${up}icons/icon-192.png">

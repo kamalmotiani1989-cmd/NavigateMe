@@ -1,6 +1,7 @@
 // The blog (Kamal, 18 Nov 2026: "Build the blogs section in website. Only. Make it super cool. Give your best.
 // Research and then build"). Website only: plain pages under blog/, made from the articles in marketing/blog/posts by
-// marketing/blog/build.js. Nothing of it is in the Android app. The look is the app's (cream page, white cards, the
+// marketing/blog/build.js. Nothing of it is in the Android app. The look is the app's (since 19 Dec 2026 the clean white
+// one: a white page, white cards with a hairline, soft grey panels; it kept the cream page of 17 Nov until then; the
 // logo's orange for buttons, small labels and one key word, near-black text, one dark sheet, serif headings), and
 // the cartoon people on the covers are drawn by the app's own avatar module. Port 8765, like the other suites.
 const { chromium } = require('playwright'), fs = require('fs'), path = require('path'), { execFileSync } = require('child_process');
@@ -66,16 +67,16 @@ const png = f => { const b = fs.readFileSync(f); return { ok: b.slice(1, 4).toSt
     return { lang: document.documentElement.lang, title: document.title, desc: m('description'), canon: document.querySelector('link[rel=canonical]').href, og: m('og:image'), type: m('og:type'), robots: m('robots'), theme: m('theme-color'),
       feed: (document.querySelector('link[type="application/atom+xml"]') || {}).href, posts: blog && blog.blogPost.length, org: ld['@graph'].some(x => x['@type'] === 'Organization' && x.name === 'FindMeFlatMate') }; });
   ok(head.lang === 'en-IN' && /^Blog · sharing a flat, minus the drama · FindMeFlatMate$/.test(head.title) && head.desc.length > 80 && head.desc.length <= 165 && head.canon === SITE + 'blog/' && head.og === SITE + 'og-image.png' && head.type === 'website'
-    && /max-image-preview:large/.test(head.robots) && head.theme === '#FFF4E8' && head.feed === SITE + 'blog/feed.xml' && head.posts === slugs.length && head.org,
+    && /max-image-preview:large/.test(head.robots) && head.theme === '#FFFFFF' && head.feed === SITE + 'blog/feed.xml' && head.posts === slugs.length && head.org,
     'for search engines and shared links: a title, a description of ' + head.desc.length + ' characters, its own address, the feed, and data naming the blog and its ' + head.posts + ' articles');
   const look = await p.evaluate(async () => { await document.fonts.ready; const cs = e => getComputedStyle(e), h1 = document.querySelector('.b-hero h1'), kw = h1.querySelector('.kw'), card = document.querySelector('.b-feat'), ink = document.querySelector('.ink-sheet');
-    return { page: cs(document.body).backgroundColor, body: cs(document.body).fontFamily, serif: /DM Serif/.test(cs(h1).fontFamily), fonts: document.fonts.check('16px "Urbanist"') && document.fonts.check('40px "DM Serif Display"'),
+    return { page: cs(document.body).backgroundColor, hair: cs(card).boxShadow, body: cs(document.body).fontFamily, serif: /DM Serif/.test(cs(h1).fontFamily), fonts: document.fonts.check('16px "Urbanist"') && document.fonts.check('40px "DM Serif Display"'),
       kw: kw.textContent + ' ' + cs(kw).color, ul: !!kw.querySelector('svg.kw-ul path') && cs(kw.querySelector('path')).stroke, lines: Math.round(h1.getBoundingClientRect().height / parseFloat(cs(h1).lineHeight)),
       lab: cs(document.querySelector('.b-hero .lab')).color + ' ' + cs(document.querySelector('.b-hero .lab')).textTransform, card: cs(card).backgroundColor + ' ' + cs(card).borderRadius, btn: cs(card.querySelector('.btn-primary')).backgroundColor,
       ink: cs(ink).backgroundColor, inkKw: cs(ink.querySelector('.kw')).color, inks: document.querySelectorAll('.ink-sheet').length, logo: [...document.querySelectorAll('.logo img')].map(i => i.getAttribute('src')).join() }; });
-  ok(look.page === 'rgb(255, 244, 232)' && /Urbanist/.test(look.body) && look.serif && look.fonts && look.kw === 'drama rgb(194, 65, 12)' && look.ul === 'rgb(194, 65, 12)' && look.lab === 'rgb(194, 65, 12) uppercase'
+  ok(look.page === 'rgb(255, 255, 255)' && /^rgb\(231, 229, 228\) 0px 0px 0px 1px, rgba\(28, 25, 23, 0\.05\)/.test(look.hair) && /Urbanist/.test(look.body) && look.serif && look.fonts && look.kw === 'drama rgb(194, 65, 12)' && look.ul === 'rgb(194, 65, 12)' && look.lab === 'rgb(178, 59, 11) uppercase'
     && look.card === 'rgb(255, 255, 255) 28px' && look.btn === 'rgb(194, 65, 12)' && look.ink === 'rgb(28, 25, 23)' && look.inkKw === 'rgb(253, 186, 116)' && look.inks === 1 && look.logo === '../icons/logo-icon.svg,../icons/wordmark.svg',
-    'the look is the app\'s: a cream page, white cards, the serif headline with its key word "drama" in the orange and the line drawn under it, an orange label and button, one dark sheet with a light-orange word, and the logo as it is');
+    'the look is the app\'s: a white page, white cards told from it by a hairline and a light shadow (a cream page until 19 Dec), the serif headline with its key word "drama" in the orange and the line drawn under it, an orange label and button, one dark sheet with a light-orange word, and the logo as it is');
   ok(look.lines === 3 || look.lines === 2, 'the headline keeps to ' + look.lines + ' lines at 390 wide');
   const list = await p.evaluate(() => { const vis = e => !!e.offsetParent, cards = [...document.querySelectorAll('#bGrid > li')];
     return { feat: document.querySelector('#bFeat h2').textContent.trim(), featKw: (document.querySelector('#bFeat h2 .kw') || {}).textContent, shown: cards.filter(vis).length, all: cards.length, hiddenOne: cards.filter(c => !vis(c)).map(c => c.querySelector('h3').textContent.trim()).join(),
@@ -198,7 +199,7 @@ const png = f => { const b = fs.readFileSync(f); return { ok: b.slice(1, 4).toSt
   await p.evaluate(() => document.getElementById('names').scrollIntoView({ behavior: 'instant' })); await p.waitForTimeout(450);
   const spy = await p.evaluate(() => [...document.querySelectorAll('.a-toc a.on')].map(e => e.textContent).join());
   ok(desk.toc && !desk.tocm && desk.items === desk.h2 && desk.cols === 2 && spy === 'Whose name is on it', 'on a computer: the headline sits beside the cover, and "In this article" stays beside the words, marking the part you are reading ("' + spy + '")');
-  ok(desk.sheet === 'rgb(255, 255, 255)' && desk.note === 'rgb(255, 244, 232)' && desk.measure <= 700 && desk.measure >= 560, 'the words sit on a white sheet, a note inside it is cream (inside a white card a panel is cream), and a line is ' + desk.measure + 'px wide, a comfortable measure');
+  ok(desk.sheet === 'rgb(255, 255, 255)' && desk.note === 'rgb(245, 245, 244)' && desk.measure <= 700 && desk.measure >= 560, 'the words sit on a white sheet, a note inside it is the soft grey (inside a white card a panel is the soft grey), and a line is ' + desk.measure + 'px wide, a comfortable measure');
   await p.click('.a-share-row [data-share=copy]'); await p.waitForTimeout(250);
   const copied = await p.evaluate(async () => ({ clip: await navigator.clipboard.readText(), toast: (document.querySelector('.toast') || {}).textContent }));
   ok(copied.clip === SITE + 'blog/rent-agreement-basics/' && copied.toast === 'Link copied.', '"Copy link" copies the article\'s own address and says so');
