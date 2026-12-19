@@ -247,10 +247,11 @@ STANDING (Kamal, 16 Nov): the logo and its colours never change with the look. T
      What held:**
      1. The tests, run by King: 39 suites, 1,082 checks, all pass (p41 is new, 23 checks). The blog's own check
         passes.
-     2. Nothing moved. 37 screens at 320, 360 and 390 wide (the first page, the sign-in with and without a
+     2. Nothing moved. 35 screens at 320, 360 and 390 wide (the first page, the sign-in with and without a
         number, the questions, Discover, Filters, a home's page, Tribe, Parties, Flatsplits, FlatMart, Saved,
         Requests, Messages, Profile, the studio, the Vibe Card, My flat, the Escape, the posting form): 18,987
-        things compared for place, size, type and words against the Portrait branch. All the same; nothing cut
+        things compared for place, size, type and words against the Portrait branch (the first page was read
+        twice more by a slip in King's script, which is in that count). All the same; nothing cut
         off, no tap taken, no sideways scroll, the same taps of 44. So the sign-in and the questions changed in
         colour only, and no word changed anywhere.
      3. What reads. 6,399 runs of words measured against what they sit on: none below 4.5 to 1 (3 to 1 for big
