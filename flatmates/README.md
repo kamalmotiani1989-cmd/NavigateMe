@@ -925,6 +925,37 @@ saction more advanced"). It replaces the one-screen maker of 13 Nov.
   what every list, chat and the Vibe Card show, as before; the standing one is in the studio, at the "ready"
   moment and on your own Profile. Other people only see the round one.
 
+**The portrait manner (Kamal, 19 Dec 2026).** On 17 Dec he asked for avatars that look "amazing and stylish"; on
+19 Dec he sent a picture of polished head-and-shoulders portraits ("use these type of avtaars") and, from five styles
+drawn as pictures, picked **Portrait**. His picture is somebody else's artwork: nothing of it was copied, and it is
+not kept here. What the app's own drawing code now does, for every person and every choice:
+- **A face, lit:** an outline with a jaw (it was an oval), filled with soft light from the upper left; a nose; lips
+  on a closed mouth, in a tint of the person's own skin; a shadow under the chin.
+- **Eyes:** a white, an iris, a pupil and a light in it, under an upper lid whose edge just meets the top of the
+  iris, so nobody stares (the "Bright" eyes are larger, not wider open). The smiling eyes stay two curves; the
+  relaxed ones are half closed. **Every iris is the same dark brown:** eye colour is not a choice, and nothing is
+  guessed.
+- **Hair and headwear that catch the light:** each colour runs from lighter to darker, and the shine follows the
+  kind of hair (a band on straight hair, small lights on each curl, one on a bun, none on a bald head or a buzz
+  cut). Long hair falls in two locks in front of the shoulders and ends in a point; a bob ends rounded. The hijab,
+  the turban, the cap, the beanie and the hat are lit the same way, and a beard takes the hair's light.
+- **A body that carries the head:** sloping shoulders 108 wide (they were 88), arms that hang a little away from
+  the body, and tops and bottoms lit from above. The waist is where it was, so all nine tops, six bottoms and four
+  shoes are the shapes they were. **The round face is still a crop of the whole person,** now a little closer, so
+  the face is larger in the circle and reads better at the size of a chat row.
+- **What did not change:** every choice and its name; how an avatar is saved (nothing new is stored, so no database
+  change); an avatar somebody made before means what it meant; the flatmate type's scene and prop; the movement
+  (breathing, the blink, the wave) and "reduce motion"; no photos; nothing loaded from outside.
+- **Weight:** light is a handful of gradients a person (five at most), with no mask and no filter. Sixty round
+  faces at card size take 29 ms of the page's work in a test browser where they took 18 ms. A person drawn still
+  is drawn without the waving arm.
+- **The blog** draws its covers from the same module, so its pages and share pictures were built again.
+- Not built: Relaxed (a hand on the hip, things to carry), Soft depth and Sticker, which were drawn as pictures
+  beside it. A thing to carry would be a new stored choice.
+
+Code: the module `FMAvatar` in `index.html` (`FACE`, `EYES`, `MOUTH`, `NOSE`, `SHINE`, `SH_L`, `person`, `avatar`,
+`figure`). Checks: `p40`, and `p21` as before.
+
 **Where you make it:**
 - Seekers see it once, right after the reveal at the end of onboarding ("Show me"), and then go on to Discover. It
   adds no question to onboarding and never holds up sign-up.
