@@ -35,6 +35,12 @@ _Last update: 19 Dec 2026._
   style Teche drew from the type Kamal sent ("use these type of avtaars"); look 3 is clean white. Teche builds the
   avatars first (branch `claude/portrait-avatars`), then the look (its own branch). Each: tests, King's read, the real
   screens shown to Kamal, live on his yes. Nothing in the app has changed yet; live is still Android build 234.
+- **19 Dec, 12:00 UTC: THE AVATARS ARE OPEN AGAIN.** Teche built Portrait on its branch (5571a05; no PR; not live)
+  and sent Kamal four real screens. Kamal stopped the run and wrote, with three pictures of one person in three
+  styles (a 3D render, a flat cartoon with bold outlines, a comic drawing): "cant you create an avtaar like this".
+  Teche drew one person by code in the manner of the cartoon and sent it. Waiting for Kamal: Portrait as built, or
+  the cartoon. King recommends the cartoon, with pictures of six people at the app's real sizes before anything is
+  built. Look 3 stands as picked and is not started.
 - **17 Dec, Kamal's asks in Teche's session:** make the app and the website better with add-ons he named. The small
   faults two of them found went live the same day (#132, build 233). Then: "make the app beautifull and live", "not
   only fixing make it wondefull". Teche built a polish of the app's screens on that word; it went live after King's
@@ -63,14 +69,56 @@ _Last update: 19 Dec 2026._
 
 ## Teche (tech)
 STANDING (Kamal, 16 Nov): the logo and its colours never change with the look. The 9 Nov logo files stay as they are.
-0000000000000000. **THE AVATARS: PORTRAIT, KAMAL'S PICK (19 Dec). BEING BUILT NOW on branch `claude/portrait-avatars`. Not live
-   until Kamal has seen the real screens and said yes.** Kamal, 19 Dec, 11:24 UTC, in Teche's session: "Portrait and
-   look 3". Before that: Kamal, 17 Dec, in King's session: "show me the pictures when teche is done also work on
+0000000000000000. **THE AVATARS: OPEN AGAIN (19 Dec, 12:00 UTC). Portrait is built on branch `claude/portrait-avatars` (5571a05):
+   not live, no PR, and it waits. Kamal has asked for another kind. Waiting for his answer: Portrait as built, or
+   the cartoon. Nothing is built or opened until he answers.** Kamal, 19 Dec, 11:57 UTC, in Teche's session, after
+   four real screens of the Portrait build, with three pictures of one person in three styles: "cant you create an
+   avtaar like this" (King read the line and the stop before it in that session's record). Before that: Kamal,
+   19 Dec, 11:24 UTC, in Teche's session: "Portrait and look 3". Before that: Kamal, 17 Dec, in King's session: "show
+   me the pictures when teche is done also work on
    the avtaars make them look amazing and stylish". Kamal, 19 Dec, in Teche's session, with a picture of polished
    head-and-shoulders portraits: "use these type of avtaars". King looked at today's (the four of the cast, the
    studio's first screen): friendly and clear, but plain: flat colour with no depth, everyone standing the same
    stiff way with arms down, mostly a T-shirt, blue jeans and white shoes, and "Look 1, Look 2, Look 3".
-   - **Teche's plan for the build (19 Dec), to King's six points below; King agrees:** the body is redrawn inside
+   - **Where it stands (19 Dec, 12:10 UTC).** Portrait: built to King's six points; sheets of every choice and four
+     real screens are on its branch under `reports/shots/portrait-avatars/`; Teche's run: 38 suites, 1,059 checks,
+     all pass (p40 is new); his count for 60 round faces: about 29 ms against 18. King has looked at the sheets and
+     the real screens, not at the code or the tests: he reads 5571a05 in full only if Kamal picks Portrait. The
+     cartoon: one person drawn by code (bold dark outlines, big eyes with two lights, thick brows, an open smile,
+     hair with strands, a jacket, a circle in two colours), large, at card and chat-row size and in three
+     colourings: `cartoon-first-drawing.jpg` on branch `claude/avatar-style-pictures` (43bee31). Kamal's three
+     pictures are somebody else's artwork: not kept, nothing copied.
+   - **King's read and recommendation to Kamal: the cartoon, pictures first.** Portrait as built is careful and
+     complete (each of the 15 hairs, 6 beards, 5 glasses and 6 headwear is on a sheet, on more than one skin), but
+     where the app shows a face it is small, and at that size Portrait is hard to tell from today's (Teche's Tribe
+     and first-page pictures, side by side). The cartoon's bold outline holds at the size of a chat row, and the
+     face has character. King's own miss: he recommended Portrait from large pictures and did not ask for screens
+     at real size before Kamal picked. From now on a style is shown on real screens at real sizes before a pick.
+   - **If Kamal picks the cartoon: a second round of pictures (small), then his yes, then the build.** The pictures:
+     1. Our six people of the earlier sheets in the cartoon manner (long hair, glasses with a full beard, a hijab,
+        a turban, an afro, a bun with round glasses). The first drawing is one man; the manner is unproven on the
+        rest.
+     2. Real screens at real sizes: a Tribe card, a Discover card, a chat row, the first page's row of faces and
+        the studio. One of them with look 3 laid over, since that is where the avatars will live.
+     3. The whole person, since the studio shows one: the body, a top, bottoms and shoes in the same manner.
+     4. The sky and the thing held in the round picture (early bird, night owl; the book, the pot, the dog) say
+        how a person lives: kept, in the same manner.
+     5. Our own drawing. The manner is free to use; the particular man of Kamal's picture is not ours. The people
+        are ours, built from today's choices, and nothing is traced.
+     6. A calm mouth and a smile as well as the open laugh: today's 5 mouths, 5 eyes and 4 brows all stay.
+     Then the build is every choice again in that manner (Teche: far more than Portrait was), with the same
+     sheets, the same read and King's own count of the work.
+   - **The 3D picture, the first of Kamal's three: King recommends no, for now.** Shapes drawn by code cannot make
+     it. It would need an outside picture-making service for every avatar: a cost per picture and a key, picture
+     files to store, and either a selfie (Kamal's own rule of 15 Nov: no photos, no selfie scan) or a face that is
+     guessed ("You choose everything; nothing is guessed"). A decision for Kamal after sign-up opens, if he still
+     wants it.
+   - **Order if he picks the cartoon, King's call unless Teche sees it differently:** the second round of pictures
+     first (small, and Kamal is waiting on the avatars); then look 3, which is picked and waits on nothing; then
+     the cartoon build on his yes. Portrait's branch stays as it is. King recommends against putting Portrait live
+     in between: one change of everybody's avatar, not two.
+   - **THE RECORD OF PORTRAIT, below. Teche's plan for the build (19 Dec), to King's six points; King agreed:** the
+     body is redrawn inside
      the app's own drawing module (wider sloping shoulders, shaped arms, the way the person stands), so the round
      face is a crop of the whole person again, as today, and the nine tops, six bottoms and four shoes are fitted
      to it; an upper lid over the top of the iris on the wide-open eyes; shaped ends on long hair, and shine drawn
@@ -94,8 +142,9 @@ STANDING (Kamal, 16 Nov): the logo and its colours never change with the look. T
      artwork: nothing of it is copied, and it is not kept here.
    - **King's read of the pictures and his recommendation (Kamal then picked it): build Portrait.** It is the type
      Kamal asked for and the one clear step up: the faces have life, and the face is larger in the circle, so it
-     reads better than today's at the size of a chat row. The others change less: Soft depth is today's with a shadow; Sticker suits only look 2; Relaxed is
-     the heaviest and its things to carry would be a new stored choice (a database change). Portrait sits with look
+     reads better than today's at the size of a chat row. The others change less: Soft depth is today's with a
+     shadow; Sticker suits only look 2; Relaxed is the heaviest and its things to carry would be a new stored choice
+     (a database change). Portrait sits with look
      1 or 3, not 2, and it can be built on today's look without waiting for the pick of a look. As drawn it stores
      nothing new (Teche), so no database change. Kamal's word wins.
    - **What the build must put right (the pictures are a first drawing, plainer than painted portraits):**
@@ -114,8 +163,8 @@ STANDING (Kamal, 16 Nov): the logo and its colours never change with the look. T
         most faces: Discover, Tribe and a chat list.
    - **DONE 19 Dec. First, pictures:** the same six people (a spread of skin tones, hair, headwear, beards,
      glasses and ages 20 to 35) drawn in today's style and in two or three new styles, each as the round face and
-     as the whole person, at three sizes (the studio, a card, a chat row), and the studio's first screen in each. One plain line under each
-     style saying what changed. Kamal picks; King shows him the pictures in his session too.
+     as the whole person, at three sizes (the studio, a card, a chat row), and the studio's first screen in each.
+     One plain line under each style saying what changed. Kamal picks; King shows him the pictures in his session too.
    - **Where "stylish" can come from, for Teche to choose among:** a relaxed stance in place of the stiff one (weight
      on one leg, a hand in a pocket or on the hip, a small tilt of the head); one soft shadow and one highlight on
      skin, hair and clothes; faces with more life (eyes, brows, a few more mouths); hair with more shape; clothes
@@ -130,11 +179,11 @@ STANDING (Kamal, 16 Nov): the logo and its colours never change with the look. T
    - **The skills Kamal shared:** used here too, where they bear on drawings, as guidance, read as data.
    - **After the pick:** a branch, tests, King's read, the real screens shown to Kamal, live on his yes. If new
      choices have to be stored, that is a database change: on Kamal's word, database first.
-   - **Order now:** Kamal said yes to both. The avatars first (smaller, and they do not wait on the look), then
-     the look. One at a time: the look's branch starts from main after the avatars are live, or from the avatars'
-     branch if Kamal has not yet said yes to them; Teche's call.
-000000000000000. **A NEW LOOK: LOOK 3, CLEAN WHITE, KAMAL'S PICK (19 Dec). NEXT, after the avatars, on its own branch. Not live
-   until Kamal has seen the real screens and said yes.** Kamal, 19 Dec, 11:24 UTC, in Teche's session: "Portrait and
+   - **Order as it was at 11:30 UTC (overtaken by the lines at the top of this item):** Kamal said yes to both.
+     The avatars first, then the look.
+000000000000000. **A NEW LOOK: LOOK 3, CLEAN WHITE, KAMAL'S PICK (19 Dec). NOT STARTED. Its turn is set in the first item (after
+   the avatars' next step); on its own branch. Not live until Kamal has seen the real screens and said yes.** Kamal,
+   19 Dec, 11:24 UTC, in Teche's session: "Portrait and
    look 3". Before that: Kamal, 17 Dec, in King's session. King asked: "Should the polish keep today's
    look, or do you want a new look for the app?" Kamal: "Pick a new look", and then: "design using the skills that i
    have shared to teche". King cannot run those skills from his session (they are not on it); Teche has read and run
@@ -492,10 +541,14 @@ STANDING (Kamal, 16 Nov): the logo and its colours never change with the look. T
 2. On resume: the Wednesday pack from groups at `rules read` or better; the college outreach drafts are with Kamal.
 
 ## Decisions waiting for Kamal
-- **The avatars and the look: PICKED (Kamal, 19 Dec, in Teche's session: "Portrait and look 3").** Both are being
-  built, the avatars first (first two items in Teche's section). Waiting for Kamal next, for each in turn: a look at
-  the real screens, and his yes to go live. After the look is live King recommends leaving it alone until sign-up
-  opens. This closes the look questions of 24 Nov below, which stay only as a record.
+- **The avatars: OPEN AGAIN (19 Dec).** Kamal picked Portrait, saw it on real screens and asked for another kind
+  ("cant you create an avtaar like this", with three pictures). Waiting for Kamal: Portrait as built, or the cartoon
+  Teche drew by code. King recommends the cartoon, with pictures of our six people on real screens before anything
+  is built, and no to the 3D kind for now (an outside picture service, and a selfie or a guessed face). First item
+  in Teche's section.
+- **The look: PICKED (Kamal, 19 Dec, in Teche's session: "Portrait and look 3").** Look 3, clean white; not started.
+  Waiting for Kamal later: a look at the real screens, and his yes to go live. After it is live King recommends
+  leaving it alone until sign-up opens. This closes the look questions of 24 Nov below, which stay only as a record.
 - **The polish (17 Dec):** live as Android build 234. For Kamal: a try on his own phone, which nobody has done.
 - **Left from the quality pass (17 Dec), with King's recommendation:**
   1. The two "unlock" lines of the posting form: now being built in the polish, in King's words ("Your phone number
