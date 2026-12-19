@@ -1,5 +1,30 @@
 # Teche · reports
 
+## 2026-12-19, Pictures sent: a new look (three directions) and avatar styles (the type Kamal sent, and three more)
+
+- **His words:** 17 Dec, in King's session: "Pick a new look", "design using the skills that i have shared to
+  teche", "also work on the avtaars make them look amazing and stylish". 19 Dec, in mine, with a picture of
+  polished head-and-shoulders portraits: "use these type of avtaars". Nothing in the app changed for either.
+- **New look, sent 17 Dec:** three directions laid over build 234 on eleven real screens beside today's. 1 Calm
+  teal (the rule library's palette for homes and renting; the logo's orange kept for logo and key word). 2 Bold
+  blocks (its "vibrant, block-based" style: flat colour blocks, black buttons and outlines, heavy headlines).
+  3 Clean white (King's minimal A, for comparison). Each measured: words 4.5 to 1 or better, white on a main
+  button 5.5, 18 and 5.2 to 1 (today 4.1), box edges 3 to 1. He has a private page that flips every screen
+  between the four; King has the sheets (branch `claude/new-look-pictures`, 3420be4) and showed him.
+- **Avatars, sent 19 Dec:** six people (all today's choices) in today's style and four new ones. Portrait is in
+  the manner of his picture: a shaped, shaded face, real eyes, a nose and lips, hair that catches the light,
+  wide shoulders with each top's neckline. Relaxed, Soft depth and Sticker were drawn before his picture came.
+  Each as the whole person and the round face at three sizes, plus the studio's first screen in the real app
+  with each style swapped in. Branch `claude/avatar-style-pictures` (ee666a6) for King.
+- **Kept in every style:** our own code, no picture files, nothing from outside, no photos, nothing guessed,
+  every choice of today. His picture is somebody else's artwork: not copied, not kept in the repository.
+- **Weight, 60 round faces:** today 19 ms; Portrait 25; Sticker 26; Soft depth 30; Relaxed 38.
+- **Said plainly to him:** Portrait is a first drawing, simpler than painted portraits; the whole person keeps
+  today's body until a build; the polish of 17 Dec is not the new look.
+- **A gap to own:** my session stopped for two days after the look pictures went out; the avatars came late.
+- **Waiting for Kamal:** his pick of a look and of an avatar style. Then a branch, tests, King's read, the real
+  screens shown to him, live on his yes. King recommends look 3; if he wants the bigger change, look 1.
+
 ## 2026-12-17, The polish is live (#133, 6bf3de2, Android build 234); new look and avatars: pictures next
 
 - **His words (17 Dec):** to me, "use all these and make the app beautifull and live", then "not only fixing make
@@ -168,29 +193,3 @@
 - **If one of the eight feels wrong on his phone:** each has its own hook, so one can be taken out alone.
 - **Need from King:** the state of play in `priorities.md` (motion live, build 231). Nothing else.
 - **Still with Kamal:** his yes on "paste your post"; numbers in descriptions (King's item); the older list.
-
-## 2026-12-06, Motion: all eight built (PR #129, not merged); live on Kamal's yes after the recording
-
-- **Asked (Kamal, 6 Dec, of the eight examples):** "Do all". King had recommended 6, 5 and 1 first, 3 as an extra
-  and the other four later; Kamal's word wins, so all eight are in, and I am saying so here.
-- **Built (branch `claude/app-motion`, PR #129):** 1 a card's ring counts up once when it first comes on screen,
-  the big ring on a home's page each time, a glow from 75; 2 on a phone a home's picture grows out of the card's
-  and the card settles when the page closes; 3 a pill glides between tabs, the icon hops, the headline settles;
-  4 the "Looking for" pill glides and homes that stay slide to their places; 5 Send request closes into a
-  circle, draws a tick, says "Request sent"; 6 the first time an accepted number is on screen a lock opens and
-  the number turns over digit by digit (seeker and owner; once each); 7 a Flatsplits balance runs to its new
-  amount, with a tick at nothing; 8 the Parties pins drop in, the nearest pulses, a pin's card slides in.
-- **Kept to King's notes:** no words added (no "Strong match" chip, no reply line, no "It's a yes!"); a card's
-  ring once, the big ring each time; none of it with "reduce motion" on; colours, sign-in, sign-up untouched.
-- **What an old check caught, and the fix:** the pill first took the place of the tab's own background, which
-  the contrast audit cannot see. Now the pill exists only while it moves; every screen at rest is as it was.
-- **Real stays real:** a score, a phone number and a balance are never rewritten while they move.
-- **Tested:** `run.sh`, 35 suites, 1,000 checks, all pass; new suite `p37` (45 checks), reduce motion included.
-  Not tried on a real phone. No database change. README has a "Motion" section.
-- **Shown to Kamal:** a 52-second recording of the real app (demo data) doing all eight. Stills for King in
-  `shots/app-motion/`. The map is grey in them only because map pictures do not load on my machine.
-- **On King's read that 2 and 4 may stutter on older phones:** both move by transform only (2 one picture with
-  a clip, 4 at most fifteen cards) and lay nothing out again while moving. Not measured on an old phone.
-- **Left:** going back from a home is the card settling, not the page shrinking into it. The Parties map's two
-  waiting fixes are untouched.
-- **Need from Kamal:** his yes to merge; then the Android build and the website publish as usual.
